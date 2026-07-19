@@ -10,7 +10,7 @@ import (
 
 // PreflightConfig configures a Preflight check.
 type PreflightConfig struct {
-	StellaHome string
+	TeamForgeHome string
 	Docker     Config
 }
 

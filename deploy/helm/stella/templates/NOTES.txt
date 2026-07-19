@@ -1,4 +1,4 @@
-Stella has been deployed as release "{{ .Release.Name }}" in namespace "{{ .Release.Namespace }}".
+TeamForge has been deployed as release "{{ .Release.Name }}" in namespace "{{ .Release.Namespace }}".
 
 Single replica only (strategy: Recreate). Upgrades and restarts have a brief
 downtime window; this is by design — see "Why only one replica?" in the docs.
@@ -6,7 +6,7 @@ downtime window; this is by design — see "Why only one replica?" in the docs.
 Access
 ------
 {{- if .Values.ingress.enabled }}
-Ingress is enabled. Reach Stella at:
+Ingress is enabled. Reach TeamForge at:
 {{- range .Values.ingress.hosts }}
   - http{{ if $.Values.ingress.tls }}s{{ end }}://{{ .host }}
 {{- end }}
@@ -22,7 +22,7 @@ Make sure baseURL ({{ .Values.baseURL }}) matches the address users actually rea
 
 Secret
 ------
-Stella reads its vault key and database DSN from the Secret named
+TeamForge reads its vault key and database DSN from the Secret named
 "{{ .Values.secrets.existingSecret }}" (keys: {{ .Values.secrets.keys.vaultKey }},
 {{ .Values.secrets.keys.databaseURL }}). If that Secret does not exist yet, create it,
 for example (replace the placeholder values):
@@ -39,7 +39,7 @@ Sandbox
 -------
 sandbox.backend = {{ .Values.sandbox.backend }}
 {{- if eq (trim .Values.sandbox.backend) "none" }}
-  backend=none runs agent tools directly inside the Stella pod WITHOUT sandbox
+  backend=none runs agent tools directly inside the TeamForge pod WITHOUT sandbox
   isolation. It does not disable agent tools.
 {{- else }}
   backend=local (bubblewrap) is experimental and requires a cluster that permits

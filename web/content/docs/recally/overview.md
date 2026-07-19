@@ -2,13 +2,13 @@
 title: Recally Overview
 ---
 
-Recally is Stella's reading system. It helps you keep up with web pages, PDFs, RSS feeds, and the topics you care about.
+Recally is TeamForge's reading system. It helps you keep up with web pages, PDFs, RSS feeds, and the topics you care about.
 
 Use Recally when reading is not a one-off task. It is for ongoing attention: industry news, policies, research papers, competitor updates, engineering posts, product announcements, and anything else you do not want to miss.
 
 ## Save web pages and PDFs
 
-Save a page or PDF into Recally so it becomes part of your reading list. Stella can extract content, keep the source, and make it available for later reading and search.
+Save a page or PDF into Recally so it becomes part of your reading list. TeamForge can extract content, keep the source, and make it available for later reading and search.
 
 ## Get AI summaries
 
@@ -34,7 +34,7 @@ This turns reading from passive collection into active understanding.
 
 ## Automatic polling and digests require a subscription
 
-> **Upgrading from an earlier version?** Automatic RSS polling and daily digest broadcasts have been removed. After upgrading, Stella stops polling your feeds and generating digests until you subscribe manually. Each user must create their own subscription:
+> **Upgrading from an earlier version?** Automatic RSS polling and daily digest broadcasts have been removed. After upgrading, TeamForge stops polling your feeds and generating digests until you subscribe manually. Each user must create their own subscription:
 >
 > 1. Open any agent → **Tasks** tab → **New Schedule** → **From template**.
 > 2. Select **recally-rss** to resume periodic feed polling, or **recally-digest** for daily digests.

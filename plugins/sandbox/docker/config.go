@@ -22,12 +22,12 @@ type Config struct {
 	// Image is the container image to use. Required.
 	Image string
 
-	// StellaHome is the stella-process-view home directory. When stellad runs
+	// TeamForgeHome is the stella-process-view home directory. When stellad runs
 	// inside a container this is the in-container path; when it runs on the host
 	// this is the host path. Used for orphan cleanup scoping, preflight checks,
 	// DooD path translation, and resolving user tool binaries from the plugins
 	// manifest.
-	StellaHome string
+	TeamForgeHome string
 
 	// RuntimeMode declares how the Docker daemon can access STELLA_HOME. Normally
 	// auto-derived from STELLA_DOCKER_SANDBOX_MODE by NewFactory.
@@ -40,13 +40,13 @@ type Config struct {
 	ContainerPathPrefix string
 	HostPathPrefix      string
 
-	// StellaHomeVolume is the Docker named volume that backs STELLA_HOME.
+	// TeamForgeHomeVolume is the Docker named volume that backs STELLA_HOME.
 	// Set this (via STELLA_HOME_VOLUME env) when stella runs inside a container
 	// whose STELLA_HOME is a Docker named volume. Sandbox sessions then use
 	// volume subpath mounts (requires Docker Engine 25+) instead of bind mounts,
 	// so the host daemon never needs a host-filesystem-visible path.
 	// Normally auto-derived from STELLA_HOME_VOLUME by NewFactory.
-	StellaHomeVolume string
+	TeamForgeHomeVolume string
 
 	// SandboxNetwork, when set, attaches sandbox containers to this Docker
 	// network instead of the daemon default bridge. Required in DooD setups
@@ -104,8 +104,8 @@ func (c Config) daemonPath(path string) (string, bool) {
 }
 
 func (c Config) cleanupScope(stellaHome string) string {
-	if c.StellaHomeVolume != "" {
-		return "volume:" + c.StellaHomeVolume
+	if c.TeamForgeHomeVolume != "" {
+		return "volume:" + c.TeamForgeHomeVolume
 	}
 	return c.TranslateToDaemonPath(stellaHome)
 }

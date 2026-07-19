@@ -24,15 +24,15 @@ func (fakeStreamProvider) Stream(context.Context, ai.Model, ai.Context, ai.Strea
 func TestNewRunnerFuncPassesProjectRootToSystemPrompt(t *testing.T) {
 	stellaHome := t.TempDir()
 	t.Setenv("STELLA_HOME", stellaHome)
-	config.ResetStellaHome()
-	t.Cleanup(config.ResetStellaHome)
+	config.ResetTeamForgeHome()
+	t.Cleanup(config.ResetTeamForgeHome)
 
 	snap := &config.Snapshot{
 		AgentID:      "test-agent",
 		Provider:     "anthropic",
 		Model:        "test-model",
 		APIKey:       "test-key",
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 	}
 	snap.Workspace = t.TempDir()
 
@@ -83,8 +83,8 @@ func TestNewRunnerFunc(t *testing.T) {
 	}
 	_ = binaries.EnsureTools(stellaHome)
 	t.Setenv("STELLA_HOME", stellaHome)
-	config.ResetStellaHome()
-	t.Cleanup(config.ResetStellaHome)
+	config.ResetTeamForgeHome()
+	t.Cleanup(config.ResetTeamForgeHome)
 
 	snap := &config.Snapshot{
 		AgentID:  "test-agent",

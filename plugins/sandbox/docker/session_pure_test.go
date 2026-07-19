@@ -176,7 +176,7 @@ func TestInjectToolPaths_NoOpWhenEmpty(t *testing.T) {
 
 func TestConfigureSessionMounts_HostMode(t *testing.T) {
 	stellaHome, workspace, extra, tmp := dockerModeTestDirs(t)
-	f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeHost, StellaHome: stellaHome}}
+	f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeHost, TeamForgeHome: stellaHome}}
 	opts := dockerModeCreateOptions(workspace)
 	mountedExtra, mountedTmp, _, err := f.configureSessionMounts(&opts, dockerModePolicy(stellaHome, workspace, extra, tmp), workspace, "")
 	if err != nil {
@@ -201,7 +201,7 @@ func TestConfigureSessionMounts_BindModeTranslatesSources(t *testing.T) {
 	stellaHome, workspace, extra, tmp := dockerModeTestDirs(t)
 	f := &dockerFactory{cfg: Config{
 		RuntimeMode:         DockerSandboxModeBind,
-		StellaHome:          stellaHome,
+		TeamForgeHome:          stellaHome,
 		ContainerPathPrefix: stellaHome,
 		HostPathPrefix:      "/daemon/stella",
 	}}
@@ -227,7 +227,7 @@ func TestConfigureSessionMounts_BindModeTranslatesSources(t *testing.T) {
 func TestConfigureSessionMounts_VolumeModeUsesSubpaths(t *testing.T) {
 	stellaHome, workspace, extra, tmp := dockerModeTestDirs(t)
 	outsideExtra := t.TempDir()
-	f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeVolume, StellaHome: stellaHome, StellaHomeVolume: "stella-data"}}
+	f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeVolume, TeamForgeHome: stellaHome, TeamForgeHomeVolume: "stella-data"}}
 	opts := dockerModeCreateOptions(workspace)
 	policy := dockerModePolicy(stellaHome, workspace, extra, tmp)
 	policy.Filesystem.Mounts = append(policy.Filesystem.Mounts, sandboxpkg.Mount{HostPath: outsideExtra, SandboxPath: outsideExtra, Access: sandboxpkg.MountReadOnly})
@@ -250,9 +250,9 @@ func TestConfigureSessionMounts_VolumeModeUsesSubpaths(t *testing.T) {
 	assertMount(t, opts.ExtraMounts, "stella-data", filepath.Join(workspaceMount, "skills"), true, dockerclient.MountTypeVolume, "users/user/skills")
 }
 
-func TestConfigureSessionMounts_VolumeModeRejectsStellaHomeAsWorkspace(t *testing.T) {
+func TestConfigureSessionMounts_VolumeModeRejectsTeamForgeHomeAsWorkspace(t *testing.T) {
 	stellaHome, _, extra, tmp := dockerModeTestDirs(t)
-	f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeVolume, StellaHome: stellaHome, StellaHomeVolume: "stella-data"}}
+	f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeVolume, TeamForgeHome: stellaHome, TeamForgeHomeVolume: "stella-data"}}
 	opts := dockerModeCreateOptions(stellaHome)
 	_, _, _, err := f.configureSessionMounts(&opts, dockerModePolicy(stellaHome, stellaHome, extra, tmp), stellaHome, "")
 	if err == nil {
@@ -263,7 +263,7 @@ func TestConfigureSessionMounts_VolumeModeRejectsStellaHomeAsWorkspace(t *testin
 	}
 }
 
-func TestConfigureSessionMounts_BindModeUsesConfigStellaHome(t *testing.T) {
+func TestConfigureSessionMounts_BindModeUsesConfigTeamForgeHome(t *testing.T) {
 	stellaHome, workspace, extra, tmp := dockerModeTestDirs(t)
 	// A host-mounted stella-home dir (skills) is the witness that the factory reads
 	// STELLA_HOME from cfg, not policy.Env — bin/.mise-tools are image-provided.
@@ -271,7 +271,7 @@ func TestConfigureSessionMounts_BindModeUsesConfigStellaHome(t *testing.T) {
 	if err := os.MkdirAll(skills, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeHost, StellaHome: stellaHome}}
+	f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeHost, TeamForgeHome: stellaHome}}
 	opts := dockerModeCreateOptions(workspace)
 	policy := dockerModePolicy(stellaHome, workspace, extra, tmp)
 	policy.Env = nil
@@ -296,7 +296,7 @@ func TestConfigureSessionMounts_UserDataRoot(t *testing.T) {
 	t.Run("bind", func(t *testing.T) {
 		f := &dockerFactory{cfg: Config{
 			RuntimeMode:         DockerSandboxModeBind,
-			StellaHome:          stellaHome,
+			TeamForgeHome:          stellaHome,
 			ContainerPathPrefix: stellaHome,
 			HostPathPrefix:      "/daemon/stella",
 		}}
@@ -308,7 +308,7 @@ func TestConfigureSessionMounts_UserDataRoot(t *testing.T) {
 	})
 
 	t.Run("volume", func(t *testing.T) {
-		f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeVolume, StellaHome: stellaHome, StellaHomeVolume: "stella-data"}}
+		f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeVolume, TeamForgeHome: stellaHome, TeamForgeHomeVolume: "stella-data"}}
 		opts := dockerModeCreateOptions(workspace)
 		if _, _, _, err := f.configureSessionMounts(&opts, dockerModePolicy(stellaHome, workspace, extra, tmp), workspace, userData); err != nil {
 			t.Fatalf("configureSessionMounts: %v", err)
@@ -327,7 +327,7 @@ func TestMountPerUserToolTrees(t *testing.T) {
 	policy := sandboxpkg.Policy{Filesystem: sandboxpkg.FilesystemPolicy{Mounts: []sandboxpkg.Mount{{HostPath: miseDir, SandboxPath: filepath.Join(stellaHomeMount, "users", "u1", ".mise-tools"), Access: sandboxpkg.MountReadWrite}}}}
 
 	t.Run("host", func(t *testing.T) {
-		f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeHost, StellaHome: stellaHome}}
+		f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeHost, TeamForgeHome: stellaHome}}
 		opts := &dockerclient.CreateOptions{}
 		mounted := f.mountPerUserToolTrees(opts, policy)
 		if len(mounted) != 1 || mounted[0].Container != want {
@@ -337,7 +337,7 @@ func TestMountPerUserToolTrees(t *testing.T) {
 	})
 
 	t.Run("volume", func(t *testing.T) {
-		f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeVolume, StellaHome: stellaHome, StellaHomeVolume: "stella-data"}}
+		f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeVolume, TeamForgeHome: stellaHome, TeamForgeHomeVolume: "stella-data"}}
 		opts := &dockerclient.CreateOptions{}
 		mounted := f.mountPerUserToolTrees(opts, policy)
 		if len(mounted) != 1 || mounted[0].Container != want {
@@ -347,7 +347,7 @@ func TestMountPerUserToolTrees(t *testing.T) {
 	})
 
 	t.Run("outside STELLA_HOME skipped", func(t *testing.T) {
-		f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeHost, StellaHome: stellaHome}}
+		f := &dockerFactory{cfg: Config{RuntimeMode: DockerSandboxModeHost, TeamForgeHome: stellaHome}}
 		opts := &dockerclient.CreateOptions{}
 		outside := sandboxpkg.Policy{Filesystem: sandboxpkg.FilesystemPolicy{Mounts: []sandboxpkg.Mount{{HostPath: t.TempDir(), SandboxPath: "/outside", Access: sandboxpkg.MountReadWrite}}}}
 		if mounted := f.mountPerUserToolTrees(opts, outside); len(mounted) != 0 {

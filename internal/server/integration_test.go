@@ -465,22 +465,22 @@ func TestSeedDataPresent(t *testing.T) {
 	env := setupAdmin(t)
 	ctx := context.Background()
 
-	// Default agent "Stella" should exist.
+	// Default agent "TeamForge" should exist.
 	agents, err := env.store.ListAgents(ctx)
 	if err != nil {
 		t.Fatalf("ListAgents: %v", err)
 	}
-	var foundStella bool
+	var foundTeamForge bool
 	for _, a := range agents {
-		if a.Name == "Stella" {
-			foundStella = true
+		if a.Name == "TeamForge" {
+			foundTeamForge = true
 			if !a.Enabled {
-				t.Error("Stella agent should be enabled")
+				t.Error("TeamForge agent should be enabled")
 			}
 		}
 	}
-	if !foundStella {
-		t.Error("expected seeded Stella agent")
+	if !foundTeamForge {
+		t.Error("expected seeded TeamForge agent")
 	}
 
 	// Default providers should exist.
@@ -633,7 +633,7 @@ func TestAgentAssignmentLifecycle(t *testing.T) {
 	env := setupAdmin(t)
 
 	user, _ := createTestUserWithToken(t, env.authStore, env.oidcStore, "agentlifecycle", auth.RoleUser)
-	stellaID := findStellaID(t, env)
+	stellaID := findTeamForgeID(t, env)
 
 	// Initially no agents assigned.
 	rr := doRequest(t, env, "GET", "/api/users/"+user.ID+"/agents", nil)
@@ -646,7 +646,7 @@ func TestAgentAssignmentLifecycle(t *testing.T) {
 		t.Fatalf("expected 0 agents, got %d", len(ids))
 	}
 
-	// Assign Stella.
+	// Assign TeamForge.
 	rr = doRequest(t, env, "PATCH", "/api/users/"+user.ID+"/agents", map[string]any{"agent_ids": []string{stellaID}})
 	if rr.Code != http.StatusOK {
 		t.Fatalf("assign: status = %d", rr.Code)

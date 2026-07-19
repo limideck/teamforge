@@ -22,7 +22,7 @@ func inboxTS(offset time.Duration) string {
 
 func TestListAgentsIncludesLastActive(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	lastActive := inboxTS(-3 * time.Hour)
 
 	_, err := env.db.Exec(context.Background(), `
@@ -67,7 +67,7 @@ func TestListInboxEmptyReturnsArray(t *testing.T) {
 
 func TestListInboxAggregatesAttentionItems(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	seedInboxRows(t, env, agentID)
 
 	rr := doRequest(t, env, http.MethodGet, "/api/inbox?page_size=3", nil)
@@ -156,7 +156,7 @@ func TestListInboxAggregatesAttentionItems(t *testing.T) {
 // failures must stay out.
 func TestListInboxExcludesNonActionableGoals(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	seed := newGoalSeeder(t, env, agentID)
 
 	// Non-actionable lifecycles never surface.

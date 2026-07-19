@@ -4,15 +4,15 @@ title: Secrets and Keys
 
 ## What the vault does
 
-Stella's vault stores API keys, tokens, and other secrets encrypted at rest. A user secret has three parts: **name, value, and scope**.
+TeamForge's vault stores API keys, tokens, and other secrets encrypted at rest. A user secret has three parts: **name, value, and scope**.
 
-Delivery is automatic. When an agent session starts, Stella puts every matching user secret into the sandbox environment using the secret name as the environment variable name. If a CLI expects `GITHUB_TOKEN`, name the secret `GITHUB_TOKEN`.
+Delivery is automatic. When an agent session starts, TeamForge puts every matching user secret into the sandbox environment using the secret name as the environment variable name. If a CLI expects `GITHUB_TOKEN`, name the secret `GITHUB_TOKEN`.
 
-System-managed secrets such as OAuth credentials are internal to Stella. They are not exposed as sandbox environment variables.
+System-managed secrets such as OAuth credentials are internal to TeamForge. They are not exposed as sandbox environment variables.
 
 ## Setup
 
-Before using the vault, generate a master encryption key and provide it to Stella.
+Before using the vault, generate a master encryption key and provide it to TeamForge.
 
 ### 1. Generate a master key
 
@@ -22,7 +22,7 @@ stellad vault keygen
 
 Copy the line starting with `AGE-SECRET-KEY-1`. `stellad vault keygen --help` is the source of truth for bootstrap flags.
 
-### 2. Start Stella with the key
+### 2. Start TeamForge with the key
 
 ```bash
 export STELLA_VAULT_KEY="AGE-SECRET-KEY-1..."
@@ -31,7 +31,7 @@ stellad server
 
 > **Back up your master key.** If it is lost, all stored secrets become permanently unrecoverable. Store it in a password manager or another secure location.
 
-That is all the setup you need. Stella automatically handles per-user encryption when new users are added.
+That is all the setup you need. TeamForge automatically handles per-user encryption when new users are added.
 
 ## Add a secret
 
@@ -53,19 +53,19 @@ Secret values are write-only in the Web UI. You can list names and metadata late
 | Admin credentials · system-wide    | Admins         | Every user's agent sessions           |
 | Admin credentials · specific agent | Admins         | Sessions for the selected agent       |
 
-When several scopes define the same name, Stella uses this precedence: your agent-specific secret, your all-agent secret, admin agent-specific secret, then admin system-wide secret.
+When several scopes define the same name, TeamForge uses this precedence: your agent-specific secret, your all-agent secret, admin agent-specific secret, then admin system-wide secret.
 
 ### From a chat session
 
-You can also store secrets during a conversation. When Stella asks for a key, send it with the config command:
+You can also store secrets during a conversation. When TeamForge asks for a key, send it with the config command:
 
 ```text
 /config SECRET_NAME your-secret-value
 ```
 
-This writes the value directly to your vault without exposing it in the conversation history. Stella resumes your task after the secret is stored.
+This writes the value directly to your vault without exposing it in the conversation history. TeamForge resumes your task after the secret is stored.
 
-You can also ask Stella to manage secrets:
+You can also ask TeamForge to manage secrets:
 
 - **"List my vault secrets."**
 - **"Delete the GITHUB_TOKEN secret."**
@@ -82,7 +82,7 @@ Group sessions do not receive vault secrets.
 
 Secrets are loaded fresh for each session. If you add or update a secret, the change takes effect on the next session.
 
-Agent sessions do not receive a Stella API bearer token. Agents use built-in tools for Stella capabilities instead of calling the HTTP API from the sandbox.
+Agent sessions do not receive a TeamForge API bearer token. Agents use built-in tools for TeamForge capabilities instead of calling the HTTP API from the sandbox.
 
 ## Secret name rules
 

@@ -4,9 +4,9 @@ title: MCP 服务器
 
 ## MCP 服务器的作用
 
-Stella 可以连接外部 [Model Context Protocol](https://modelcontextprotocol.io) 服务器，并把它们的工具暴露给你的智能体。注册一次后，这些工具就会出现在智能体的工具箱中，并以 `mcp__<服务器>__<工具>` 命名，避免与技能或内置工具冲突。
+TeamForge 可以连接外部 [Model Context Protocol](https://modelcontextprotocol.io) 服务器，并把它们的工具暴露给你的智能体。注册一次后，这些工具就会出现在智能体的工具箱中，并以 `mcp__<服务器>__<工具>` 命名，避免与技能或内置工具冲突。
 
-Stella 仅作为基于 HTTP 传输的 MCP **客户端**：
+TeamForge 仅作为基于 HTTP 传输的 MCP **客户端**：
 
 - `streamable_http` — 可流式 HTTP 传输（默认）。
 - `sse` — HTTP + Server-Sent Events。

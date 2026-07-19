@@ -10,19 +10,19 @@ import (
 	"github.com/limideck/teamforge/internal/config"
 )
 
-// findStellaID lists agents and returns the seeded Stella agent's UUID.
-func findStellaID(t *testing.T, env *testEnv) string {
+// findTeamForgeID lists agents and returns the seeded TeamForge agent's UUID.
+func findTeamForgeID(t *testing.T, env *testEnv) string {
 	t.Helper()
 	agents, err := env.store.ListAgents(context.Background())
 	if err != nil {
 		t.Fatalf("ListAgents: %v", err)
 	}
 	for _, a := range agents {
-		if a.Name == "Stella" {
+		if a.Name == "TeamForge" {
 			return a.ID
 		}
 	}
-	t.Fatal("no Stella agent found")
+	t.Fatal("no TeamForge agent found")
 	return ""
 }
 
@@ -44,7 +44,7 @@ func createTestAgent(t *testing.T, env *testEnv, a config.Agent) string {
 func TestListAgents_AdminVisibilityIsAuthorizedByPEP(t *testing.T) {
 	env := setupAdmin(t)
 
-	stellaID := findStellaID(t, env)
+	stellaID := findTeamForgeID(t, env)
 	restrictedID := createTestAgent(t, env, config.Agent{
 		Name:    "Admin Hidden Restricted",
 		Model:   "anthropic/claude-sonnet-4-6",
@@ -159,7 +159,7 @@ func TestAgentScopeInCreateAndGet(t *testing.T) {
 func TestAgentScopeDefaultsToSystem(t *testing.T) {
 	env := setupAdmin(t)
 
-	stellaID := findStellaID(t, env)
+	stellaID := findTeamForgeID(t, env)
 	rr := doRequest(t, env, "GET", "/api/agents/"+stellaID, nil)
 	if rr.Code != http.StatusOK {
 		t.Fatalf("get status = %d, want %d", rr.Code, http.StatusOK)

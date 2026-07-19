@@ -40,7 +40,7 @@ Workflow:
 
 ## Move from reading to action
 
-Reading should produce decisions or work. When an article matters, ask Stella to create follow-up tasks:
+Reading should produce decisions or work. When an article matters, ask TeamForge to create follow-up tasks:
 
 > Turn this article into a briefing for the Finance agent and create review tasks for policy changes.
 

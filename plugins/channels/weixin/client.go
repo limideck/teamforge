@@ -110,7 +110,7 @@ func (c *Client) buildBaseInfo() BaseInfo {
 	// official plugin's DEFAULT_BOT_AGENT so backend attribution is meaningful.
 	botAgent := "OpenClaw"
 	if v != "" {
-		botAgent = "Stella/" + v
+		botAgent = "TeamForge/" + v
 	} else {
 		v = "dev"
 	}

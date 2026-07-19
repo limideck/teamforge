@@ -2,20 +2,20 @@
 title: WeChat Bot
 ---
 
-Stella includes a WeChat bot that connects via the iLink Bot API using long-polling -- no public URL required. You can chat with your AI assistant in WeChat, send images and files for analysis, and receive notifications.
+TeamForge includes a WeChat bot that connects via the iLink Bot API using long-polling -- no public URL required. You can chat with your AI assistant in WeChat, send images and files for analysis, and receive notifications.
 
 ## Prerequisites
 
 Before you start, make sure you have:
 
-- A running Stella server (`stellad server`)
+- A running TeamForge server (`stellad server`)
 - At least one AI provider configured in the Web UI (e.g. Anthropic, OpenAI)
 - A WeChat account to create the bot via QR code
-- An enabled Stella agent to receive messages from the bot
+- An enabled TeamForge agent to receive messages from the bot
 
 ## Setup
 
-1. Start your Stella server if it is not already running:
+1. Start your TeamForge server if it is not already running:
 
    ```bash
    stellad server
@@ -26,13 +26,13 @@ Before you start, make sure you have:
 4. Select **Weixin**, enter a name, leave the fixed channel ID as `weixin`, and choose the agent that should receive messages from this bot.
 5. Click **Scan to create WeChat bot**.
 6. Open WeChat on your phone, scan the QR code, and confirm bot creation.
-7. Once confirmed, Stella saves the returned iLink credentials and starts the channel.
+7. Once confirmed, TeamForge saves the returned iLink credentials and starts the channel.
 
-All channel configuration is managed through the Web UI. WeChat is singleton-only in Stella because one iLink account does not support multiple independent bots. If you already have an iLink credential bundle, expand **I already have WeChat iLink credentials** and enter it manually instead.
+All channel configuration is managed through the Web UI. WeChat is singleton-only in TeamForge because one iLink account does not support multiple independent bots. If you already have an iLink credential bundle, expand **I already have WeChat iLink credentials** and enter it manually instead.
 
 ## How It Works
 
-The WeChat channel uses the iLink Bot protocol. After QR login, Stella receives a `bot_token` that it uses for all subsequent API calls. Messages are received via long-polling and responses are sent back through the same API.
+The WeChat channel uses the iLink Bot protocol. After QR login, TeamForge receives a `bot_token` that it uses for all subsequent API calls. Messages are received via long-polling and responses are sent back through the same API.
 
 ### Session Expiry
 
@@ -112,7 +112,7 @@ All settings below are managed through the Web UI.
 
 **Notifications not being delivered?**
 
-- WeChat notifications require the recipient to have sent a message to the bot first (so Stella has a cached context token).
+- WeChat notifications require the recipient to have sent a message to the bot first (so TeamForge has a cached context token).
 - After restarting `stellad server`, all users need to send at least one message before they can receive notifications again.
 
 **Images or files not being analyzed?**
@@ -122,4 +122,4 @@ All settings below are managed through the Web UI.
 
 **Messages getting cut off?**
 
-- WeChat has a 2000 character limit per message. Stella automatically splits longer responses, but very long tool outputs may be truncated.
+- WeChat has a 2000 character limit per message. TeamForge automatically splits longer responses, but very long tool outputs may be truncated.

@@ -41,6 +41,7 @@ import (
 	"github.com/limideck/teamforge/internal/pluginhost"
 	"github.com/limideck/teamforge/internal/recally"
 	"github.com/limideck/teamforge/internal/reflect"
+	"github.com/limideck/teamforge/internal/retriever"
 	"github.com/limideck/teamforge/internal/scheduler"
 	sharepkg "github.com/limideck/teamforge/internal/share"
 	"github.com/limideck/teamforge/internal/skillaccess"
@@ -62,8 +63,8 @@ import (
 func newApp() *ucli.App {
 	return &ucli.App{
 		Name:  "stellad",
-		Usage: "Stella daemon — server, services, and system management",
-		Description: `Stellad is the server component of Stella. Run "stellad server" to start
+		Usage: "TeamForge daemon — server, services, and system management",
+		Description: `TeamForged is the server component of TeamForge. Run "stellad server" to start
 the server, or use "stellad service" to manage it as a background service.`,
 		Version: version.DisplayVersion(),
 		Commands: []*ucli.Command{
@@ -108,6 +109,7 @@ type setupResult struct {
 	assetStore               *asset.Store
 	workflowSvc              *workflowpkg.Service
 	embeddingSvc             *embedding.Service
+	retriever                *retriever.MultiRetriever
 	riverClient              *river.Client[pgx.Tx]
 	builtinTools             []agent.BuiltinTool
 	notifier                 *notify.Dispatcher
@@ -138,7 +140,7 @@ func setup(parent context.Context, cfg config.ServerConfig, baseURL string) (*se
 		}
 		// Zero-config default: no external DSN, so run a managed PostgreSQL whose
 		// cluster lives under the stella home and persists across restarts.
-		emb, err := appdb.StartEmbedded(filepath.Join(config.StellaHome(), "postgres"), 0)
+		emb, err := appdb.StartEmbedded(filepath.Join(config.TeamForgeHome(), "postgres"), 0)
 		if err != nil {
 			return nil, fmt.Errorf("start embedded postgres: %w", err)
 		}
@@ -235,21 +237,21 @@ func setup(parent context.Context, cfg config.ServerConfig, baseURL string) (*se
 	if err != nil {
 		return nil, err
 	}
-	assetStore, err := asset.NewStore(config.StellaHome(), blobStore, slog.Default())
+	assetStore, err := asset.NewStore(config.TeamForgeHome(), blobStore, slog.Default())
 	if err != nil {
 		return nil, err
 	}
 	homeDir, _ := os.UserHomeDir()
 	systemPromptBuilder, err := sessionaccess.NewSystemPromptBuilder(sessionaccess.SystemPromptDeps{
-		StellaHome: config.StellaHome(),
-		HomeDir:    homeDir,
-		Memory:     memProvider,
-		Agents:     sessionaccess.ConfigPromptAgentStore{Store: store},
-		Projects:   sessionaccess.NewSQLPromptProjectStore(db),
-		Workspace:  sessionaccess.AgentPromptWorkspace{},
-		Plugins:    phost,
-		SkillStore: skillStoreAdapter,
-		Skills:     skills.BuildPromptSection,
+		TeamForgeHome: config.TeamForgeHome(),
+		HomeDir:       homeDir,
+		Memory:        memProvider,
+		Agents:        sessionaccess.ConfigPromptAgentStore{Store: store},
+		Projects:      sessionaccess.NewSQLPromptProjectStore(db),
+		Workspace:     sessionaccess.AgentPromptWorkspace{},
+		Plugins:       phost,
+		SkillStore:    skillStoreAdapter,
+		Skills:        skills.BuildPromptSection,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("build session prompt service: %w", err)
@@ -269,7 +271,7 @@ func setup(parent context.Context, cfg config.ServerConfig, baseURL string) (*se
 		UsageCuratorStore:        reflect.NewSQLUsageCuratorStoreForPool(db),
 		Notifier:                 dispatcher,
 		StateStore:               pluginhost.NewScopedStateStore(phost.StateStore(), "reflect"),
-		Workspace:                config.StellaHome(),
+		Workspace:                config.TeamForgeHome(),
 		Providers:                providerStreamBuilder,
 		Services:                 &lazyServiceManager{get: func() agent.ServiceManager { return poolMgr }},
 	}, cfg.Reflect.Interval, cfg.Reflect.Mode, cfg.Reflect.CuratorMode); err != nil {
@@ -277,7 +279,7 @@ func setup(parent context.Context, cfg config.ServerConfig, baseURL string) (*se
 	}
 
 	pluginHooksBuilder := func(ctx context.Context) []hooks.HookPlugin {
-		return phost.BuildEnabledHooks(ctx, pluginhooks.BuildContext{ToolsBinDir: binaries.BinDir(config.StellaHome())})
+		return phost.BuildEnabledHooks(ctx, pluginhooks.BuildContext{ToolsBinDir: binaries.BinDir(config.TeamForgeHome())})
 	}
 
 	// The trace hook is server-level infrastructure, not a user-managed plugin:
@@ -376,8 +378,8 @@ func setup(parent context.Context, cfg config.ServerConfig, baseURL string) (*se
 		}
 	}
 	recallyStore := recally.NewStore(db)
-	recallySvc := recally.NewService(recallyStore, config.StellaHome())
-	shareSvc := sharepkg.NewServiceForPool(db, memProvider, recallyStore, assetStore, config.StellaHome(), baseURL)
+	recallySvc := recally.NewService(recallyStore, config.TeamForgeHome())
+	shareSvc := sharepkg.NewServiceForPool(db, memProvider, recallyStore, assetStore, config.TeamForgeHome(), baseURL)
 
 	// MCP registration service: one instance shared by the HTTP API and the agent
 	// runtime. Built here (before StartAll) so its tool provider can be bound into
@@ -485,7 +487,7 @@ func setup(parent context.Context, cfg config.ServerConfig, baseURL string) (*se
 
 	backgroundTasks := &sync.WaitGroup{}
 	if ps.manifestToReconcile != nil {
-		reconcileManifestPluginsInBackground(parent, backgroundTasks, ps.manifestToReconcile, config.StellaHome())
+		reconcileManifestPluginsInBackground(parent, backgroundTasks, ps.manifestToReconcile, config.TeamForgeHome())
 	}
 	backfillRecallyContentInBackground(parent, backgroundTasks, recallySvc)
 
@@ -536,15 +538,15 @@ func setup(parent context.Context, cfg config.ServerConfig, baseURL string) (*se
 
 func ensureEmbeddedAssets() error {
 	// Remove the CLI binary older releases copied here so stale copies don't linger on sandbox PATH.
-	_ = os.Remove(filepath.Join(config.StellaHome(), "bin", "stella"))
-	_ = os.Remove(filepath.Join(config.StellaHome(), "bin", "stella.exe"))
-	if err := binaries.EnsureTools(config.StellaHome()); err != nil {
+	_ = os.Remove(filepath.Join(config.TeamForgeHome(), "bin", "stella"))
+	_ = os.Remove(filepath.Join(config.TeamForgeHome(), "bin", "stella.exe"))
+	if err := binaries.EnsureTools(config.TeamForgeHome()); err != nil {
 		return fmt.Errorf("extract embedded tools: %w", err)
 	}
-	if err := binaries.VerifyTools(config.StellaHome()); err != nil {
+	if err := binaries.VerifyTools(config.TeamForgeHome()); err != nil {
 		return err
 	}
-	if err := resources.EnsureBuiltinSkills(filepath.Join(config.StellaHome(), ".agents", "skills")); err != nil {
+	if err := resources.EnsureBuiltinSkills(filepath.Join(config.TeamForgeHome(), ".agents", "skills")); err != nil {
 		return fmt.Errorf("extract builtin skills: %w", err)
 	}
 	return nil

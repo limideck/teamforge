@@ -1,12 +1,12 @@
 ---
 title: Database schema design rules
-description: Schema design best practices for Stella, with the PostgreSQL mapping this project uses.
+description: Schema design best practices for TeamForge, with the PostgreSQL mapping this project uses.
 ---
 
 > This is a **rule file** for contributors. When you create a table, change a
 > column, or plan a data model, read this page first. The general principles
 > below are database-agnostic; the [PostgreSQL in this project](#postgresql-in-this-project)
-> section pins them to Stella's actual stack (PostgreSQL + goose migrations). The
+> section pins them to TeamForge's actual stack (PostgreSQL + goose migrations). The
 > migration workflow itself lives in `goose.md`.
 
 ## Start With the Domain
@@ -57,7 +57,7 @@ Avoid vague names: `data`, `type`, `value`, `flag`, `status2`.
 
 Every table must include an identifier and creation/update timestamps. They are
 non-negotiable; no table ships without them. See the PostgreSQL section for the
-exact column definitions Stella uses.
+exact column definitions TeamForge uses.
 
 ## Data Types
 
@@ -94,7 +94,7 @@ Checklist:
 **Default: keep enum value sets in Go, not in a `CHECK (col IN (...))`
 constraint.** A value list in a `CHECK` can only change with a migration, and
 most of these sets — statuses, kinds, scopes, review policies — grow as features
-land. Stella enforces them in code (typed constants validated at the write
+land. TeamForge enforces them in code (typed constants validated at the write
 boundary) and keeps the column a plain `TEXT`.
 
 **Exception: a genuinely closed, immutable enum may use a `CHECK`.** If the set
@@ -198,7 +198,7 @@ If you're querying inside JSON frequently, extract it into proper columns.
 ## Security
 
 - Hash passwords with bcrypt/argon2/scrypt — never reversible encryption.
-- Never store secrets in plain text; Stella stores credential material encrypted
+- Never store secrets in plain text; TeamForge stores credential material encrypted
   via the vault.
 - Separate sensitive data (PII, credentials) when access patterns differ.
 - Retain personal data no longer than needed.
@@ -212,7 +212,7 @@ If you're querying inside JSON frequently, extract it into proper columns.
 
 ## PostgreSQL in this project
 
-Stella stores data in **PostgreSQL** (an embedded cluster by default), with
+TeamForge stores data in **PostgreSQL** (an embedded cluster by default), with
 schema managed by **hand-written goose migrations**. Use native Postgres types
 directly — the generic concepts above each have a real column type, no
 SQLite-style encoding tricks. The schema source of truth is the goose migrations

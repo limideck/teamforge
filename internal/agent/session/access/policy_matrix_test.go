@@ -313,9 +313,9 @@ func TestEmbeddedPostgresSessionBehaviorMatrix(t *testing.T) {
 
 func newSessionMatrix(t *testing.T) sessionMatrix {
 	t.Helper()
-	config.ResetStellaHome()
+	config.ResetTeamForgeHome()
 	t.Setenv("STELLA_HOME", t.TempDir())
-	t.Cleanup(config.ResetStellaHome)
+	t.Cleanup(config.ResetTeamForgeHome)
 
 	ctx := context.Background()
 	pool := dbtest.New(t)

@@ -1,9 +1,9 @@
 ---
 title: Web UI testing
-description: Browser automation workflow for verifying Stella's Web UI.
+description: Browser automation workflow for verifying TeamForge's Web UI.
 ---
 
-Automate Stella web UI verification using `tap` browser commands.
+Automate TeamForge web UI verification using `tap` browser commands.
 
 ## Environment
 
@@ -22,7 +22,7 @@ URL=${URL:-http://localhost:25678}
 
 ## Prerequisites
 
-1. Stella server must be running (`mise run dev` or similar).
+1. TeamForge server must be running (`mise run dev` or similar).
 2. `tap` CLI must be installed and on `$PATH`.
 
 ## Tool selection (cheapest first)

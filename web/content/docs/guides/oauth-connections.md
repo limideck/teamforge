@@ -2,11 +2,11 @@
 title: OAuth Connections
 ---
 
-You can connect your GitHub and Feishu/Lark accounts so Stella can use those services on your behalf. Once connected, Stella runs `gh` and `lark-cli` commands directly -- no manual login needed in each session.
+You can connect your GitHub and Feishu/Lark accounts so TeamForge can use those services on your behalf. Once connected, TeamForge runs `gh` and `lark-cli` commands directly -- no manual login needed in each session.
 
 ## What OAuth connections do
 
-When you connect a service, Stella securely stores an access token and injects it into every agent session. This means Stella can:
+When you connect a service, TeamForge securely stores an access token and injects it into every agent session. This means TeamForge can:
 
 - Create GitHub issues, open pull requests, and query repositories using `gh`
 - Send Feishu/Lark messages, query calendars, and manage documents using `lark-cli`
@@ -17,18 +17,18 @@ You authorize once, and it works from that point on.
 
 GitHub works out of the box -- no admin setup needed.
 
-### Option 1: Ask Stella in chat
+### Option 1: Ask TeamForge in chat
 
-1. Tell Stella: "Connect my GitHub account."
-2. Stella starts a device authorization flow and gives you a URL and a one-time code.
+1. Tell TeamForge: "Connect my GitHub account."
+2. TeamForge starts a device authorization flow and gives you a URL and a one-time code.
 3. Open the URL in your browser, enter the code, and authorize.
-4. Stella detects the authorization and confirms the connection.
+4. TeamForge detects the authorization and confirms the connection.
 
 ### Option 2: Use the Web UI
 
 1. Open the Web UI and go to your **Credentials** page.
 2. Find **OAuth CLI Credentials** and click **Connect** next to GitHub.
-3. Stella shows you a URL and a one-time code.
+3. TeamForge shows you a URL and a one-time code.
 4. Open the URL in your browser, enter the code, and authorize.
 5. Once authorized, the status updates to connected.
 
@@ -55,27 +55,27 @@ Once configured, all users can connect their accounts.
 
 #### Connecting your account
 
-Follow the same steps as GitHub -- either ask Stella in chat or use the Credentials page in the Web UI. Stella walks you through the same device authorization flow.
+Follow the same steps as GitHub -- either ask TeamForge in chat or use the Credentials page in the Web UI. TeamForge walks you through the same device authorization flow.
 
 ## Using connected services
 
-After connecting, `gh` and `lark-cli` commands just work in agent sessions. You can ask Stella things like:
+After connecting, `gh` and `lark-cli` commands just work in agent sessions. You can ask TeamForge things like:
 
 - "List open issues on my repo"
 - "Create a pull request with these changes"
 - "Send a message to the engineering channel on Feishu"
 
-Stella handles authentication automatically behind the scenes.
+TeamForge handles authentication automatically behind the scenes.
 
 ## Troubleshooting
 
 ### Feishu/Lark token expired
 
-Feishu and Lark tokens expire after approximately 2 hours. Stella refreshes them automatically when they are close to expiring. If you get an authentication error mid-session, reconnect through the Credentials page or ask Stella to reconnect -- the next message will use the fresh token.
+Feishu and Lark tokens expire after approximately 2 hours. TeamForge refreshes them automatically when they are close to expiring. If you get an authentication error mid-session, reconnect through the Credentials page or ask TeamForge to reconnect -- the next message will use the fresh token.
 
 ### Authorization interrupted by a restart
 
-If Stella restarts while you are in the middle of authorizing (you have the URL but have not completed the browser step), the flow is lost. Start the connection process again -- it only takes a moment.
+If TeamForge restarts while you are in the middle of authorizing (you have the URL but have not completed the browser step), the flow is lost. Start the connection process again -- it only takes a moment.
 
 ### GitHub commands not working
 

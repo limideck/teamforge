@@ -106,7 +106,7 @@ func newRunner(ctx context.Context, cfg runnerConfig) (*runner, error) {
 
 	if systemPrompt == "" {
 		systemPrompt = prompt.BuildSystemPromptFromDB(context.Background(), prompt.DBPromptParams{
-			StellaHome:  paths.StellaHome,
+			TeamForgeHome:  paths.TeamForgeHome,
 			AgentRoot:   paths.AgentRoot,
 			ProjectRoot: paths.ProjectRoot,
 			UserRoot:    paths.UserRoot,
@@ -206,7 +206,7 @@ func buildToolRegistry(ctx context.Context, cfg runnerConfig, session pkgsandbox
 			UserRoot:      paths.UserRoot,
 			WorkspaceRoot: paths.WorkspaceRoot,
 			ToolsBinDir:   toolsBinDir,
-			StellaHome:    paths.StellaHome,
+			TeamForgeHome:    paths.TeamForgeHome,
 			AgentRoot:     paths.AgentRoot,
 			ProjectRoot:   paths.ProjectRoot,
 		},
@@ -251,9 +251,9 @@ func buildToolRegistry(ctx context.Context, cfg runnerConfig, session pkgsandbox
 		registerNonCore(t)
 	}
 	if cfg.SkillStore != nil {
-		stellaHome := paths.StellaHome
+		stellaHome := paths.TeamForgeHome
 		toolProjectRoot := paths.ProjectRoot
-		layout := skillDiskLayout(SystemDBSkillsDir(paths.StellaHome), paths.AgentRoot, paths.UserDataDir, paths.WorkspaceRoot)
+		layout := skillDiskLayout(SystemDBSkillsDir(paths.TeamForgeHome), paths.AgentRoot, paths.UserDataDir, paths.WorkspaceRoot)
 		sv := sandbox.ResolveSkillView(ctx, cfg.Sandbox, paths)
 		view := skillstool.SkillDirView{
 			Isolated:           sv.Isolated,
@@ -346,7 +346,7 @@ func buildDelegatePresets(cfg runnerConfig) *delegatetool.PresetRegistry {
 		slog.Warn("failed to extract builtin delegates", "error", err)
 	}
 	return delegatetool.NewPresetRegistry(delegatetool.LoadDelegatePresets(delegatetool.LoadDelegatePresetsConfig{
-		StellaHome: paths.StellaHome,
+		TeamForgeHome: paths.TeamForgeHome,
 		AgentRoot:  paths.AgentRoot,
 		// User-level presets live under the shared user-data root (mounted as /user).
 		UserRoot:    paths.UserDataDir,

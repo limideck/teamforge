@@ -3,7 +3,7 @@ title: Goal model
 description: The execution architecture — one recursive Goal abstraction with derived completion, a layered acceptance contract, and a bounded convergence loop that iterates work to correctness instead of running a forward-only pipeline once.
 ---
 
-This page is the canonical explainer for how Stella schedules and converges work. The
+This page is the canonical explainer for how TeamForge schedules and converges work. The
 execution core is one recursive **Goal** abstraction: a root goal is the user's
 objective, child goals are its sub-goals, and the same shape repeats all the way
 down. Completion is _derived_ from each goal's acceptance contract, not asserted by the
@@ -45,7 +45,7 @@ single recursive concept. That is a deep design.
 
 The whole model is a single deep module applied recursively.
 
-> Stella schedules **goals**. Agents produce **evidence** through **attempts**. The
+> TeamForge schedules **goals**. Agents produce **evidence** through **attempts**. The
 > system **evaluates** evidence against the goal's **acceptance contract**, iterates
 > until accepted / blocked / abandoned, and exposes only **accepted output** to dependent
 > goals.

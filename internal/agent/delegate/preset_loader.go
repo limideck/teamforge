@@ -13,7 +13,7 @@ import (
 
 // LoadDelegatePresetsConfig configures the delegate preset discovery paths.
 type LoadDelegatePresetsConfig struct {
-	StellaHome  string // stella home dir (e.g. ~/.stella)
+	TeamForgeHome  string // stella home dir (e.g. ~/.stella)
 	AgentRoot   string // agent root dir (e.g. ~/.stella/agents/{agentID})
 	UserRoot    string // shared user-data root, mounted as /user (e.g. ~/.stella/users/{userID}/data)
 	ProjectRoot string // optional project root for local/project-attached runs
@@ -22,7 +22,7 @@ type LoadDelegatePresetsConfig struct {
 // LoadDelegatePresets discovers delegate presets in increasing priority order:
 // STELLA_HOME -> agent root -> user root -> project root.
 func LoadDelegatePresets(cfg LoadDelegatePresetsConfig) []DelegatePreset {
-	return loadDelegatePresets(context.Background(), cfg.StellaHome, cfg.AgentRoot, cfg.UserRoot, cfg.ProjectRoot)
+	return loadDelegatePresets(context.Background(), cfg.TeamForgeHome, cfg.AgentRoot, cfg.UserRoot, cfg.ProjectRoot)
 }
 
 func loadDelegatePresets(ctx context.Context, stellaHome, agentRoot, userRoot, projectRoot string) []DelegatePreset {

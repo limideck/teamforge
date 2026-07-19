@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Stella",
-  "short_name": "Stella",
+  "name": "TeamForge",
+  "short_name": "TeamForge",
   "description": "A self-hosted AI assistant.",
   "start_url": "/",
   "scope": "/",

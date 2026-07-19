@@ -2,9 +2,9 @@
 title: 给 Agent 一个目标
 ---
 
-使用 Stella 应该像向一个靠谱同事求助。
+使用 TeamForge 应该像向一个靠谱同事求助。
 
-你不需要知道 Agent 会使用哪个 tool、API、制度文档或工作流。把 goal、相关上下文和约束告诉它。Stella 会为 Agent 准备 memory、knowledge、skills、tools 和 workspace context。
+你不需要知道 Agent 会使用哪个 tool、API、制度文档或工作流。把 goal、相关上下文和约束告诉它。TeamForge 会为 Agent 准备 memory、knowledge、skills、tools 和 workspace context。
 
 ## 写清楚结果
 

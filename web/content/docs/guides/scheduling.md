@@ -24,7 +24,7 @@ The subscription appears in your scheduled jobs list with a template badge (for 
 
 ### Subscribe in conversation
 
-Ask Stella to create or remove the template subscription. Agents use the native scheduler tool, so you can say things like:
+Ask TeamForge to create or remove the template subscription. Agents use the native scheduler tool, so you can say things like:
 
 - "Subscribe me to the Recally RSS template."
 - "Run the Recally RSS template every 12 hours."
@@ -46,7 +46,7 @@ One subscription per user per template is allowed. A duplicate subscription retu
 
 ## What You Can Schedule
 
-Stella can run tasks on a schedule — reminders, periodic checks, automated reports, anything you can describe in natural language. Jobs persist across restarts, so once you set something up, it keeps running until you remove it.
+TeamForge can run tasks on a schedule — reminders, periodic checks, automated reports, anything you can describe in natural language. Jobs persist across restarts, so once you set something up, it keeps running until you remove it.
 
 There are three types of schedules:
 
@@ -56,7 +56,7 @@ There are three types of schedules:
 
 ## Natural Language Examples
 
-Just tell Stella what you want. She will create the right kind of job:
+Just tell TeamForge what you want. She will create the right kind of job:
 
 - **"Remind me every morning at 9am to review my task list."**
 - **"Check my RSS feeds every hour."**
@@ -64,14 +64,14 @@ Just tell Stella what you want. She will create the right kind of job:
 - **"Every Friday at 5pm, summarize what I accomplished this week."**
 - **"At 2024-12-25T10:00:00+08:00, wish me Merry Christmas."**
 
-Stella translates these into the appropriate schedule type and creates the job for you.
+TeamForge translates these into the appropriate schedule type and creates the job for you.
 
 ## Session Modes
 
-Each scheduled job has a session mode that controls whether Stella remembers past runs:
+Each scheduled job has a session mode that controls whether TeamForge remembers past runs:
 
-- **Reuse** (default) — Stella keeps a persistent session for the job. Each run builds on the previous one. Good for ongoing tasks where context matters, like monitoring a project or tracking daily progress.
-- **New** — Stella starts fresh each time with no memory of previous runs. Good for independent tasks like weather checks or reminders.
+- **Reuse** (default) — TeamForge keeps a persistent session for the job. Each run builds on the previous one. Good for ongoing tasks where context matters, like monitoring a project or tracking daily progress.
+- **New** — TeamForge starts fresh each time with no memory of previous runs. Good for independent tasks like weather checks or reminders.
 
 You can specify the mode when creating a job:
 
@@ -93,5 +93,5 @@ Open an agent and choose the **Goals** tab; schedules appear there alongside goa
 
 - **Use cron for precise timing.** Cron expressions give you fine control: `0 9 * * 1-5` means "9am on weekdays." Use interval (`--every`) for simpler "every N minutes" patterns.
 - **One-time jobs disable themselves after firing.** The entry stays in the schedule list (disabled) so its run history and "run now" keep working; delete it if you no longer need it.
-- **Use "reuse" mode for monitoring tasks.** If the job is tracking something over time (like a project's progress), reuse mode lets Stella reference what she saw in previous runs.
-- **Combine with other features.** Scheduled jobs can use any of Stella's capabilities — reading assistant, skills, memory. For example, schedule a job to check your RSS feeds and summarize new articles every morning.
+- **Use "reuse" mode for monitoring tasks.** If the job is tracking something over time (like a project's progress), reuse mode lets TeamForge reference what she saw in previous runs.
+- **Combine with other features.** Scheduled jobs can use any of TeamForge's capabilities — reading assistant, skills, memory. For example, schedule a job to check your RSS feeds and summarize new articles every morning.

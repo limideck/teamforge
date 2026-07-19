@@ -10,7 +10,7 @@ import "errors"
 // test enforces this); request payloads, paths, model arguments, and channel
 // fields cannot.
 //
-// The zero Authority is invalid and fails closed. Stella is single-tenant, so an
+// The zero Authority is invalid and fails closed. TeamForge is single-tenant, so an
 // Authority is pure identity plus two trusted bits — the admin superuser flag and
 // one exact dedicated channel binding — never a generic role/grant framework. The
 // durable facts each domain's rules need are resolved at decision time, not

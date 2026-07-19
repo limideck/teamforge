@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Stella sandbox image
+# TeamForge sandbox image
 #
 # Build locally (dev):
 # mise run sandbox:docker:build

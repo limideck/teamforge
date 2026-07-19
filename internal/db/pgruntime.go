@@ -12,7 +12,7 @@ import (
 const (
 	postgresRuntimeID = pgruntime.RuntimeVersion
 
-	// postgresRuntimeEnvName is an internal escape hatch for testing a Stella-built
+	// postgresRuntimeEnvName is an internal escape hatch for testing a TeamForge-built
 	// PostgreSQL runtime before release artifacts exist. The directory may either
 	// be the PostgreSQL root itself (bin/pg_ctl) or a runtime root containing:
 	//
@@ -55,7 +55,7 @@ func newPostgresRuntimeInfo(dataDir, tmpDir string) (postgresRuntimeInfo, error)
 		if root, ok := downloadedPostgresRuntimeRoot(dataDir); ok {
 			runtimeRoot = root
 		} else {
-			// Embedded PostgreSQL only carries pgvector and pg_search when a Stella
+			// Embedded PostgreSQL only carries pgvector and pg_search when a TeamForge
 			// runtime is installed. Refuse instead of booting vanilla PostgreSQL and
 			// failing later with missing extension errors.
 			return postgresRuntimeInfo{}, fmt.Errorf(
@@ -103,7 +103,7 @@ func downloadedPostgresRuntimeRoot(dataDir string) (string, bool) {
 
 func stellaHomeForRuntime() (string, bool) {
 	// Ephemeral test clusters often override STELLA_HOME per test; the runtime is
-	// immutable, so keep one shared download in the user's default Stella home.
+	// immutable, so keep one shared download in the user's default TeamForge home.
 	home, err := os.UserHomeDir()
 	if err != nil || home == "" {
 		return "", false

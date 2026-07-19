@@ -1,6 +1,6 @@
 # Configuration reference
 
-All configuration is stored in PostgreSQL. Stella can run an embedded PostgreSQL cluster whose data directory lives under `$STELLA_HOME`; run `stellad postgres download-runtime` first if the runtime is not installed. Set `STELLA_DATABASE_URL` to point at an external PostgreSQL server instead.
+All configuration is stored in PostgreSQL. TeamForge can run an embedded PostgreSQL cluster whose data directory lives under `$STELLA_HOME`; run `stellad postgres download-runtime` first if the runtime is not installed. Set `STELLA_DATABASE_URL` to point at an external PostgreSQL server instead.
 
 The easiest way to configure stella is to run `stellad server` and open `http://localhost:25678`. Use `--port` to change the port.
 
@@ -48,7 +48,7 @@ Channels are stored in `settings_channels`. Each row is a channel instance with 
 - `channel_id` -- Broadcast channel ID or @username
 - `enable_notify` -- Allow notify tool for this channel
 
-Channel access is enforced by Stella's trusted Authority-based domain services; notification targets are resolved from linked identities.
+Channel access is enforced by TeamForge's trusted Authority-based domain services; notification targets are resolved from linked identities.
 
 **QQ config fields:** `app_id`, `app_secret`, `enable_notify`
 
@@ -58,7 +58,7 @@ Feishu is a chat channel only. Lark workspace operations no longer ship as built
 
 ## Login providers
 
-Stella supports local password login, one external OIDC provider, and multiple OAuth login providers.
+TeamForge supports local password login, one external OIDC provider, and multiple OAuth login providers.
 
 Local password login is enabled when `OIDC_ISSUER_URL` is not set. The first local registrant bootstraps the admin account; after that, local self-registration is closed unless `LOCAL_PASSWORD_ALLOW_REGISTRATION=true` is set. `LOCAL_PASSWORD_ALLOWED_EMAIL_DOMAINS` optionally restricts self-registration by submitted email domain; it does not verify mailbox ownership and does not affect existing-user login. The old `LOCAL_OIDC_*` names are compatibility fallbacks only. `STELLA_TRUSTED_PROXIES` is a comma-separated list of proxy IPs/CIDRs whose `X-Forwarded-For`/`X-Real-IP` headers may be used for authentication rate limiting.
 
@@ -73,7 +73,7 @@ AUTH_OAUTH_FEISHU_CLIENT_SECRET=...
 AUTH_OAUTH_FEISHU_ALLOWED_TENANT_KEYS=tenant_key
 ```
 
-Built-in OAuth provider IDs: `google`, `github`, `feishu`. Google uses OIDC discovery and verified ID-token email, and must be restricted with `AUTH_OAUTH_GOOGLE_ALLOWED_EMAIL_DOMAINS`; tenant keys are not supported for Google login. Every OAuth provider must set either `AUTH_OAUTH_{PROVIDER}_ALLOWED_EMAIL_DOMAINS` or a provider-supported tenant allowlist; Feishu requires tenant keys because Feishu email fields are directory data, not live mailbox verification. Generic OAuth providers require `email_verified: true` by default; set `AUTH_OAUTH_{PROVIDER}_REQUIRE_EMAIL_VERIFIED=false` only for trusted providers that do not expose that claim. If Feishu does not return an email, Stella uses a stable internal email like `union_id@tenant_key.feishu.local`; configuring `AUTH_OAUTH_FEISHU_ALLOWED_EMAIL_DOMAINS` makes a real matching Feishu email required.
+Built-in OAuth provider IDs: `google`, `github`, `feishu`. Google uses OIDC discovery and verified ID-token email, and must be restricted with `AUTH_OAUTH_GOOGLE_ALLOWED_EMAIL_DOMAINS`; tenant keys are not supported for Google login. Every OAuth provider must set either `AUTH_OAUTH_{PROVIDER}_ALLOWED_EMAIL_DOMAINS` or a provider-supported tenant allowlist; Feishu requires tenant keys because Feishu email fields are directory data, not live mailbox verification. Generic OAuth providers require `email_verified: true` by default; set `AUTH_OAUTH_{PROVIDER}_REQUIRE_EMAIL_VERIFIED=false` only for trusted providers that do not expose that claim. If Feishu does not return an email, TeamForge uses a stable internal email like `union_id@tenant_key.feishu.local`; configuring `AUTH_OAUTH_FEISHU_ALLOWED_EMAIL_DOMAINS` makes a real matching Feishu email required.
 
 ## Settings (key-value)
 

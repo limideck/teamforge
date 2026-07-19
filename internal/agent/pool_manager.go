@@ -397,14 +397,14 @@ func (pm *PoolManager) buildService(ctx context.Context, agentID string, factory
 // the session's UserID (the group id) so they match the cached group runner.
 func (pm *PoolManager) promptScope(agentID string, info session.Info) (userRoot, promptUserID, groupID string) {
 	if info.GroupID != "" {
-		if dir, err := SetupGroupWorkspace(config.StellaHome(), info.GroupID, agentID); err == nil {
+		if dir, err := SetupGroupWorkspace(config.TeamForgeHome(), info.GroupID, agentID); err == nil {
 			userRoot = dir
 			pm.hydrateAssets(dir)
 		}
 		return userRoot, "", info.GroupID
 	}
 	if info.UserID != "" {
-		if dir, err := SetupUserWorkspace(config.StellaHome(), info.UserID, agentID); err == nil {
+		if dir, err := SetupUserWorkspace(config.TeamForgeHome(), info.UserID, agentID); err == nil {
 			userRoot = dir
 			pm.hydrateAssets(dir)
 		}
@@ -437,7 +437,7 @@ func (pm *PoolManager) promptSections(ctx context.Context, snap *config.Snapshot
 		pluginView, _ = pm.sessionPluginViewBuilder(ctx)
 	}
 	promptBuild := pkgplugins.SystemPromptContext{
-		StellaHome:          config.StellaHome(),
+		TeamForgeHome:          config.TeamForgeHome(),
 		HomeDir:             homeDir,
 		AgentRoot:           snap.Workspace,
 		UserID:              info.UserID,
@@ -472,7 +472,7 @@ func (pm *PoolManager) buildSnapshotPromptFunc(snap *config.Snapshot) agentrunti
 			UserID:          promptUserID,
 			AgentID:         info.AgentID,
 			GroupID:         groupID,
-			StellaHome:      config.StellaHome(),
+			TeamForgeHome:      config.TeamForgeHome(),
 			AgentRoot:       snap.Workspace,
 			UserRoot:        userRoot,
 			Sections:        sections,
@@ -650,7 +650,7 @@ func (pm *PoolManager) removeAgent(agentID string) error {
 }
 
 func (pm *PoolManager) loadAgentSnapshot(ctx context.Context, agentID string) (*config.Snapshot, string, error) {
-	workspace, err := SetupAgentWorkspace(config.StellaHome(), agentID)
+	workspace, err := SetupAgentWorkspace(config.TeamForgeHome(), agentID)
 	if err != nil {
 		return nil, "", fmt.Errorf("setup workspace for agent %q: %w", agentID, err)
 	}

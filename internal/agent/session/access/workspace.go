@@ -298,7 +298,7 @@ func (a *Access) workspaceRoot(ctx context.Context, agentID, sessionID string, s
 	if info.UserID == "" || info.AgentID == "" {
 		return "", ErrNotFound
 	}
-	if _, err := agent.SetupUserWorkspace(config.StellaHome(), info.UserID, info.AgentID); err != nil {
+	if _, err := agent.SetupUserWorkspace(config.TeamForgeHome(), info.UserID, info.AgentID); err != nil {
 		return "", err
 	}
 	return workspaceRootForScope(info.UserID, info.AgentID, scope), nil
@@ -306,9 +306,9 @@ func (a *Access) workspaceRoot(ctx context.Context, agentID, sessionID string, s
 
 func workspaceRootForScope(userID, agentID string, scope WorkspaceScope) string {
 	if scope == WorkspaceScopeUser {
-		return agent.UserDataDir(agent.UserHomeDir(config.StellaHome(), userID))
+		return agent.UserDataDir(agent.UserHomeDir(config.TeamForgeHome(), userID))
 	}
-	return agent.UserAgentDir(config.StellaHome(), userID, agentID)
+	return agent.UserAgentDir(config.TeamForgeHome(), userID, agentID)
 }
 
 func (s *Service) sandboxBackend(ctx context.Context) string {

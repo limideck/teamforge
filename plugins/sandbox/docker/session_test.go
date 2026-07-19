@@ -18,7 +18,7 @@ func pointToUnreachableDaemon(t *testing.T) {
 	t.Setenv("DOCKER_CERT_PATH", "")
 }
 
-func TestNewFactory_NoStellaHome_Infallible(t *testing.T) {
+func TestNewFactory_NoTeamForgeHome_Infallible(t *testing.T) {
 	f, err := NewFactory(Config{})
 	if err != nil {
 		t.Fatalf("NewFactory(Config{}) should not fail: %v", err)
@@ -30,7 +30,7 @@ func TestNewFactory_NoStellaHome_Infallible(t *testing.T) {
 
 func TestNewFactory_DockerModeError_Propagated(t *testing.T) {
 	withDockerModeEnv(t, "", "", "")
-	_, err := NewFactory(Config{StellaHome: "/fake/stella"})
+	_, err := NewFactory(Config{TeamForgeHome: "/fake/stella"})
 	if err == nil {
 		t.Fatal("expected error when docker sandbox mode is unset")
 	}

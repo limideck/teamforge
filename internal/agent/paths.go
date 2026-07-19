@@ -13,5 +13,5 @@ func resolveToolsBinDir(_ sandbox.Paths, _ string) string {
 }
 
 func stellaDelegatesDir(paths sandbox.Paths) string {
-	return filepath.Join(paths.StellaHome, ".agents", "delegates")
+	return filepath.Join(paths.TeamForgeHome, ".agents", "delegates")
 }

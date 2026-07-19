@@ -88,7 +88,7 @@ actionable message. Kept in one place so every template shares the same checks.
 {{- $v := .Values -}}
 
 {{- if ne (int $v.replicaCount) 1 -}}
-{{- fail (printf "stella: replicaCount must be 1 (got %v). Stella does not support multiple replicas; see the 'Why only one replica?' section of the Kubernetes deployment docs. The Deployment strategy is fixed to Recreate." $v.replicaCount) -}}
+{{- fail (printf "stella: replicaCount must be 1 (got %v). TeamForge does not support multiple replicas; see the 'Why only one replica?' section of the Kubernetes deployment docs. The Deployment strategy is fixed to Recreate." $v.replicaCount) -}}
 {{- end -}}
 
 {{- $baseURL := trim $v.baseURL -}}
@@ -120,7 +120,7 @@ actionable message. Kept in one place so every template shares the same checks.
 {{- fail (printf "stella: sandbox.backend must be 'local' or 'none' (got %q). The 'docker' backend is not supported by this chart." $backend) -}}
 {{- end -}}
 {{- if and (eq $backend "none") (not $v.sandbox.allowUnsafeHostExecution) -}}
-{{- fail "stella: sandbox.backend=none runs agent tools directly inside the Stella pod with no isolation. Set sandbox.allowUnsafeHostExecution=true to acknowledge this, or choose sandbox.backend=local." -}}
+{{- fail "stella: sandbox.backend=none runs agent tools directly inside the TeamForge pod with no isolation. Set sandbox.allowUnsafeHostExecution=true to acknowledge this, or choose sandbox.backend=local." -}}
 {{- end -}}
 {{- /* Unconfined seccomp only exists to unblock the local (bubblewrap) backend;
        none never needs it, and keeping it (e.g. carried over by --reuse-values

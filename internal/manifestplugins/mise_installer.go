@@ -20,7 +20,7 @@ func miseToolsDir(stellaHome string) string {
 	return pkgsandbox.MiseToolsDir(stellaHome)
 }
 
-// findMiseBin returns the path to the mise binary. It prefers the Stella-managed
+// findMiseBin returns the path to the mise binary. It prefers the TeamForge-managed
 // binary in $STELLA_HOME/bin, then falls back to mise on PATH.
 func findMiseBin(stellaHome string) (string, error) {
 	local := filepath.Join(stellaHome, "bin", runtimeBinaryName("mise"))

@@ -2,20 +2,20 @@
 title: QQ 机器人
 ---
 
-Stella 内置了一个通过 WebSocket 连接的 QQ 机器人 —— 持久连接，无需公网 URL。你可以直接在 QQ 中与 AI 助手对话、发送图片和文件进行分析，也可以在群聊中使用。
+TeamForge 内置了一个通过 WebSocket 连接的 QQ 机器人 —— 持久连接，无需公网 URL。你可以直接在 QQ 中与 AI 助手对话、发送图片和文件进行分析，也可以在群聊中使用。
 
 ## 前提条件
 
 开始之前，请确保你已具备：
 
-- 一个正在运行的 Stella 服务器（`stellad server`）
+- 一个正在运行的 TeamForge 服务器（`stellad server`）
 - 至少在Web UI中配置了一个 AI 提供商（如 Anthropic、OpenAI）
 - 在 [QQ 开放平台](https://q.qq.com/) 注册的 QQ 机器人，并获取了 AppID 和 AppSecret
 
 ## 设置
 
 1. 在 [QQ 开放平台](https://q.qq.com/) 注册一个 QQ 机器人，记录你的 AppID 和 AppSecret。
-2. 如果尚未启动，先启动 Stella 服务器：
+2. 如果尚未启动，先启动 TeamForge 服务器：
 
    ```bash
    stellad server

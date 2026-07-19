@@ -71,7 +71,7 @@ func TestPollWeixinRegistrationCreatesChannel(t *testing.T) {
 	defer server.SetWeixinRegistrationEndpointForTesting(upstream.URL)()
 
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	rr := doRequest(t, env, "POST", "/api/channels/weixin/register/poll", map[string]any{
 		"qrcode":   "qr-1",
 		"agent_id": agentID,
@@ -134,7 +134,7 @@ func TestPollWeixinRegistrationRejectsCustomChannelID(t *testing.T) {
 	rr := doRequest(t, env, "POST", "/api/channels/weixin/register/poll", map[string]any{
 		"qrcode":     "qr-1",
 		"channel_id": "weixin-auto",
-		"agent_id":   findStellaID(t, env),
+		"agent_id":   findTeamForgeID(t, env),
 	})
 	if rr.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want %d (body: %s)", rr.Code, http.StatusBadRequest, rr.Body.String())
@@ -159,7 +159,7 @@ func TestPollWeixinRegistrationRequiresAgent(t *testing.T) {
 
 func TestPollWeixinRegistrationRejectsSamePlatformAgentBinding(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	if err := env.store.UpsertChannel(context.Background(), config.Channel{
 		ID:      "weixin-existing",
 		Name:    "Existing WeChat",
@@ -193,7 +193,7 @@ func TestPollWeixinRegistrationPendingDoesNotCreateChannel(t *testing.T) {
 	env := setupAdmin(t)
 	rr := doRequest(t, env, "POST", "/api/channels/weixin/register/poll", map[string]any{
 		"qrcode":   "qr-1",
-		"agent_id": findStellaID(t, env),
+		"agent_id": findTeamForgeID(t, env),
 	})
 	if rr.Code != http.StatusOK {
 		t.Fatalf("status = %d, want %d (body: %s)", rr.Code, http.StatusOK, rr.Body.String())

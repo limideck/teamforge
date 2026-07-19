@@ -2,11 +2,11 @@
 title: Models
 ---
 
-Stella works with multiple AI providers and lets you choose which model powers your conversations. You can switch models on the fly without restarting.
+TeamForge works with multiple AI providers and lets you choose which model powers your conversations. You can switch models on the fly without restarting.
 
 ## Supported providers
 
-Stella supports three types of providers:
+TeamForge supports three types of providers:
 
 - **Anthropic** -- Claude models (Sonnet, Opus, Haiku)
 - **OpenAI** -- GPT and o-series models
@@ -22,19 +22,19 @@ You can configure multiple providers at the same time and mix models from differ
 4. Enter your API key and any required settings (such as a custom base URL for OpenAI-compatible providers).
 5. Save the provider.
 
-Once saved, Stella fetches the available models from that provider automatically.
+Once saved, TeamForge fetches the available models from that provider automatically.
 
 ## Model tiers
 
-Each agent in Stella uses up to three model tiers:
+Each agent in TeamForge uses up to three model tiers:
 
-| Tier        | When Stella uses it                                   |
+| Tier        | When TeamForge uses it                                   |
 | ----------- | ----------------------------------------------------- |
 | **Default** | Everyday conversations and general tasks              |
 | **Strong**  | Hard problems, complex reasoning, multi-step analysis |
 | **Fast**    | Quick checks, simple lookups, lightweight subtasks    |
 
-If you only set the default model, Stella uses it for everything. The strong and fast tiers are optional -- set them when you want Stella to pick the right tool for the job automatically.
+If you only set the default model, TeamForge uses it for everything. The strong and fast tiers are optional -- set them when you want TeamForge to pick the right tool for the job automatically.
 
 Configure model tiers per agent in the Web UI on the agent settings page.
 
@@ -49,7 +49,7 @@ The change takes effect on the next message.
 
 ## Environment variable fallbacks
 
-If you prefer not to store API keys in the Web UI, you can set them as environment variables. Stella checks these when a provider does not have a key configured:
+If you prefer not to store API keys in the Web UI, you can set them as environment variables. TeamForge checks these when a provider does not have a key configured:
 
 | Provider          | Environment variable | Optional          |
 | ----------------- | -------------------- | ----------------- |

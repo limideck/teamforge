@@ -13,7 +13,7 @@ import (
 // later requests queue up and are dispatched in arrival order after the
 // current one finishes or is aborted.
 //
-// The queue is keyed by the resolved Stella session key so the boundary
+// The queue is keyed by the resolved TeamForge session key so the boundary
 // matches the actual memory/history boundary rather than a platform-specific
 // display concept.
 type sessionQueue struct {

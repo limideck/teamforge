@@ -589,7 +589,7 @@ func TestResolveCwd_rejectsOutsideRoot(t *testing.T) {
 // path so that mise shims resolve correctly inside bwrap.
 func TestAdjustPolicy_rewritesMiseEnvPaths(t *testing.T) {
 	hostSH := "/home/user/.stella"
-	sandboxSH := adjustStellaHome(hostSH)
+	sandboxSH := adjustTeamForgeHome(hostSH)
 
 	policy := sandboxpkg.Policy{
 		Env: map[string]string{
@@ -605,7 +605,7 @@ func TestAdjustPolicy_rewritesMiseEnvPaths(t *testing.T) {
 		},
 	}
 
-	f := &Factory{cfg: Config{StellaHome: hostSH}}
+	f := &Factory{cfg: Config{TeamForgeHome: hostSH}}
 	sandboxRoot, realRoot := resolveSandboxRoot(policy)
 	adjusted := f.adjustPolicy(policy, sandboxRoot, realRoot, "", "")
 
@@ -644,7 +644,7 @@ func TestAdjustPolicy_rewritesMiseEnvPaths(t *testing.T) {
 // from the env, not a mise-specific policy field — exercising PerUserMiseDataDir.
 func TestAdjustPolicy_perUserMiseShimsOnPath(t *testing.T) {
 	hostSH := "/home/user/.stella"
-	sandboxSH := adjustStellaHome(hostSH)
+	sandboxSH := adjustTeamForgeHome(hostSH)
 	if hostSH == sandboxSH {
 		t.Skip("no path remapping on this platform")
 	}
@@ -652,7 +652,7 @@ func TestAdjustPolicy_perUserMiseShimsOnPath(t *testing.T) {
 	policy := sandboxpkg.Policy{
 		Env: map[string]string{"MISE_DATA_DIR": hostSH + "/users/u1/.mise-tools"},
 	}
-	f := &Factory{cfg: Config{StellaHome: hostSH}}
+	f := &Factory{cfg: Config{TeamForgeHome: hostSH}}
 	sandboxRoot, realRoot := resolveSandboxRoot(policy)
 	adjusted := f.adjustPolicy(policy, sandboxRoot, realRoot, "", "")
 
@@ -662,7 +662,7 @@ func TestAdjustPolicy_perUserMiseShimsOnPath(t *testing.T) {
 	}
 }
 
-// TestAdjustPolicy_perUserMiseInStellaHomeFrame verifies that the per-user mise
+// TestAdjustPolicy_perUserMiseInTeamForgeHomeFrame verifies that the per-user mise
 // tree — under the STELLA_HOME frame ($STELLA_HOME/users/{id}/.mise-tools, a
 // sibling of the user-data root) — is expressed under the sandbox STELLA_HOME
 // (/opt/stella/users/{id}/.mise-tools), sharing the system tree's root so the
@@ -670,7 +670,7 @@ func TestAdjustPolicy_perUserMiseShimsOnPath(t *testing.T) {
 // the sandbox STELLA_HOME, and the host workspace trusted entry collapses onto
 // /workspace. This is the production layout (#505): the tree must NOT land in the
 // /user frame, which would split it from the system tree across sandbox roots.
-func TestAdjustPolicy_perUserMiseInStellaHomeFrame(t *testing.T) {
+func TestAdjustPolicy_perUserMiseInTeamForgeHomeFrame(t *testing.T) {
 	hostSH := "/home/user/.stella"
 	userHome := hostSH + "/users/u1"
 	agentDir := userHome + "/agents/a1"
@@ -685,12 +685,12 @@ func TestAdjustPolicy_perUserMiseInStellaHomeFrame(t *testing.T) {
 			"MISE_TRUSTED_CONFIG_PATHS": hostSH + "/.mise-tools/configs/_builtin.toml:/workspace:" + agentDir,
 		},
 	}
-	f := &Factory{cfg: Config{StellaHome: hostSH}}
+	f := &Factory{cfg: Config{TeamForgeHome: hostSH}}
 	// Drive adjustPolicy with explicit remapping roots so the two-root composition
 	// is exercised on every platform, not only where resolve*Root remaps (Linux).
 	sandboxRoot, realRoot := "/workspace", agentDir
 	userDataSandbox, userDataReal := "/user", userData
-	sandboxSH := adjustStellaHome(hostSH)
+	sandboxSH := adjustTeamForgeHome(hostSH)
 	adjusted := f.adjustPolicy(policy, sandboxRoot, realRoot, userDataSandbox, userDataReal)
 
 	for _, tc := range []struct{ key, want string }{
@@ -726,7 +726,7 @@ func TestAdjustPolicy_homeAndXDG(t *testing.T) {
 			Mounts:        []sandboxpkg.Mount{{HostPath: root, SandboxPath: sandboxpkg.MountWorkspace, Access: sandboxpkg.MountReadWrite}, {HostPath: userData, SandboxPath: sandboxpkg.MountUserData, Access: sandboxpkg.MountReadWrite}},
 		},
 	}
-	f := &Factory{cfg: Config{StellaHome: t.TempDir()}}
+	f := &Factory{cfg: Config{TeamForgeHome: t.TempDir()}}
 	sandboxRoot, realRoot := resolveSandboxRoot(policy)
 	userDataSandbox, userDataReal := resolveUserDataRoot(policy)
 	env := f.adjustPolicy(policy, sandboxRoot, realRoot, userDataSandbox, userDataReal).Env
@@ -753,7 +753,7 @@ func TestAdjustPolicy_noUserData_cacheUnderHome(t *testing.T) {
 	policy := sandboxpkg.Policy{
 		Filesystem: sandboxpkg.FilesystemPolicy{WorkspaceRoot: root, WorkingDir: root},
 	}
-	f := &Factory{cfg: Config{StellaHome: t.TempDir()}}
+	f := &Factory{cfg: Config{TeamForgeHome: t.TempDir()}}
 	sandboxRoot, realRoot := resolveSandboxRoot(policy)
 	userDataSandbox, userDataReal := resolveUserDataRoot(policy)
 	env := f.adjustPolicy(policy, sandboxRoot, realRoot, userDataSandbox, userDataReal).Env

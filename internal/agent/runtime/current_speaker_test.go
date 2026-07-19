@@ -70,7 +70,7 @@ func TestRuntimeChatInjectsCurrentSpeakerIntoGroupTurnMessage(t *testing.T) {
 		t.Fatalf("before-run systems = %q, want stable base system", beforeRunSystems)
 	}
 	got := flattenRuntimeUserMessage(runner.message.(ai.UserMessage))
-	for _, want := range []string{"<current_speaker>", "Name: Alice", "Linked Stella user: yes", "hello everyone"} {
+	for _, want := range []string{"<current_speaker>", "Name: Alice", "Linked TeamForge user: yes", "hello everyone"} {
 		if !strings.Contains(got, want) {
 			t.Fatalf("model message missing %q:\n%s", want, got)
 		}
@@ -96,7 +96,7 @@ func TestWithCurrentSpeakerContextSupportsMultimodalContent(t *testing.T) {
 		t.Fatalf("blocks = %d, want speaker prefix + original 2 blocks", len(got))
 	}
 	prefix, ok := got[0].(ai.TextContent)
-	if !ok || !strings.Contains(prefix.Text, "Name: Bob") || !strings.Contains(prefix.Text, "Linked Stella user: no") {
+	if !ok || !strings.Contains(prefix.Text, "Name: Bob") || !strings.Contains(prefix.Text, "Linked TeamForge user: no") {
 		t.Fatalf("prefix block = %#v", got[0])
 	}
 	if got[1] != msg[0] || got[2] != msg[1] {

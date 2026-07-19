@@ -7,7 +7,7 @@ import (
 	pkgtools "github.com/limideck/teamforge/pkg/tools"
 )
 
-// toolProxy adapts one remote MCP tool to Stella's Tool interface. The
+// toolProxy adapts one remote MCP tool to TeamForge's Tool interface. The
 // agent-facing name is namespaced by server (mcp__<server>__<tool>); calls are
 // proxied to the tool's original remote name. A cached tool list may create the
 // proxy without an open session, so Execute lazily connects on first use.

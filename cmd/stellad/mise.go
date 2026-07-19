@@ -35,7 +35,7 @@ func miseReconcileBuiltinsCommand() *ucli.Command {
 			if err != nil {
 				return fmt.Errorf("load builtin manifest: %w", err)
 			}
-			stellaHome := config.StellaHome()
+			stellaHome := config.TeamForgeHome()
 			result := manifestplugins.Reconcile(c.Context, m, stellaHome)
 
 			var failures []string

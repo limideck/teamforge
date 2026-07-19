@@ -383,7 +383,7 @@ func buildAttemptPrompt(req ExecutorRequest, decompose bool) string {
 	var b strings.Builder
 
 	if decompose {
-		b.WriteString(`You are decomposing a Stella composite goal into child goals.
+		b.WriteString(`You are decomposing a TeamForge composite goal into child goals.
 
 Protocol:
 - Plan the smallest set of child goals that, once all accepted, complete this goal.
@@ -397,7 +397,7 @@ Protocol:
 Goal:
 `)
 	} else {
-		b.WriteString(`You are executing a durable Stella goal.
+		b.WriteString(`You are executing a durable TeamForge goal.
 
 Protocol:
 - You may use tools normally while working.
@@ -573,7 +573,7 @@ Do not answer in plain text again.`
 func buildReviewPrompt(req ExecutorRequest) string {
 	in := req.Input
 	var b strings.Builder
-	b.WriteString(`You are reviewing a completed Stella goal's output against its acceptance criteria.
+	b.WriteString(`You are reviewing a completed TeamForge goal's output against its acceptance criteria.
 
 Protocol:
 - Judge ONLY whether the output below meets each criterion. Do not redo or edit the work.

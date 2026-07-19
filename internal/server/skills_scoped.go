@@ -142,7 +142,7 @@ func resolvedToDBSkill(rs *skills.ResolvedSkill) skills.Skill {
 }
 
 func (s *Server) skillService() *skills.Service {
-	return skills.NewService(pluginhost.NewSkillStoreAdapter(s.skillStore()), config.StellaHome())
+	return skills.NewService(pluginhost.NewSkillStoreAdapter(s.skillStore()), config.TeamForgeHome())
 }
 
 // findSkillByID linear-scans ListAll. The store has no Get(ctx, id) yet —

@@ -30,7 +30,7 @@ func NewIndexer(embedder Embedder) *Indexer {
 }
 
 // NewIndexerWithStore creates an indexer with an optional durable VectorStore.
-// model is the vector-space key recorded alongside embeddings (the Stella
+// model is the vector-space key recorded alongside embeddings (the TeamForge
 // embedding model id, e.g. "text-embedding-3-small@1536"); it is used by later
 // KNN queries to pin a single vector space.
 func NewIndexerWithStore(embedder Embedder, store VectorStore, model string) *Indexer {
@@ -45,6 +45,14 @@ func NewIndexerWithStore(embedder Embedder, store VectorStore, model string) *In
 		store:    store,
 		model:    model,
 	}
+}
+
+// Searcher returns the underlying hybrid searcher, primarily so it can be
+// adapted behind the unified retriever.Retriever interface.
+func (x *Indexer) Searcher() *HybridSearcher {
+	x.mu.RLock()
+	defer x.mu.RUnlock()
+	return x.searcher
 }
 
 // IndexDir recursively walks root, chunks every regular file, and (re)indexes
@@ -211,7 +219,7 @@ func (x *Indexer) chunkDir(root string) ([]Chunk, error) {
 // use with an Ollama embedder (configurable via STELLA_CODEINTEL_OLLAMA_URL /
 // STELLA_CODEINTEL_OLLAMA_MODEL). The plugin and the HTTP server share this
 // single instance so an index built by one is visible to the other. Replace it
-// with SetDefault to inject a Stella-backed embedder.
+// with SetDefault to inject a TeamForge-backed embedder.
 func Default() *Indexer {
 	defaultOnce.Do(func() {
 		url := os.Getenv("STELLA_CODEINTEL_OLLAMA_URL")
@@ -229,7 +237,7 @@ func Default() *Indexer {
 }
 
 // SetDefault overrides the process-wide indexer. Used by the composition root
-// to inject an indexer backed by Stella's embedding.Service.
+// to inject an indexer backed by TeamForge's embedding.Service.
 func SetDefault(idx *Indexer) {
 	defaultOnce.Do(func() {})
 	defaultIdx = idx

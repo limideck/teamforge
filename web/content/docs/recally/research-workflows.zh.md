@@ -40,7 +40,7 @@ title: 研究工作流
 
 ## 从阅读到行动
 
-阅读应该产生决策或工作。当一篇文章重要时，让 Stella 创建后续 tasks：
+阅读应该产生决策或工作。当一篇文章重要时，让 TeamForge 创建后续 tasks：
 
 > 把这篇文章整理成给财务 Agent 的 brief，并为政策变化创建 review tasks。
 

@@ -2,9 +2,9 @@
 title: Agent 架构
 ---
 
-> 本页面面向修改 Stella agent runtime、session、memory、channel、scheduler、delegate tool 或 task system 的开发者。
+> 本页面面向修改 TeamForge agent runtime、session、memory、channel、scheduler、delegate tool 或 task system 的开发者。
 
-Stella 的 agent 架构围绕一条规则拆分：
+TeamForge 的 agent 架构围绕一条规则拆分：
 
 **调用方表达业务意图；`agent.Service` 选择 session policy；`session.Registry` 验证 session；`runtime.Runtime` 执行一轮对话；`memory.Provider` 存储和组装内容。**
 
@@ -31,7 +31,7 @@ internal/agent.Service        业务意图 seam
 `agent.Service` 是生产代码执行 agent 工作的 seam。调用方应该请求它做一件具体的事：
 
 - 向一个已有 Web session 发送消息
-- 用 Stella 派生的 key 执行非私有 channel/group chat
+- 用 TeamForge 派生的 key 执行非私有 channel/group chat
 - 用 scheduler 派生的 session ID 执行定时任务
 - 运行或恢复 delegate child session
 - 在 resolved executor agent 名下创建 task session
@@ -174,7 +174,7 @@ Typed resume 必须验证 kind。即使 ID 一样，scheduler run 也不能恢�
 
 ### Trusted IDs：只能在 Service 方法背后 exact-create
 
-这些 ID 由 Stella 系统派生，不由用户或模型提供。
+这些 ID 由 TeamForge 系统派生，不由用户或模型提供。
 
 - channel/group session keys
 - scheduler run session IDs
@@ -258,7 +258,7 @@ Private user channels 收敛到 main session。
 ```text
 channel 派生 SessionKey 并解析 canonical GroupID
     -> Service.ResolveGroupChannelSession(SessionKey, GroupID, AgentID, Channel)
-    -> Registry exact-create，因为 key 由 Stella 派生
+    -> Registry exact-create，因为 key 由 TeamForge 派生
     -> Service.Chat(validated group session)
     -> Runtime.Chat
 ```

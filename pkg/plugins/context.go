@@ -14,12 +14,12 @@ import (
 // narrow to the shared user-data root; during the migration both carry the user
 // home and WorkspaceRoot has no dedicated consumer yet.)
 // ProjectRoot is the tool-facing current-project directory; relative paths in project-aware tools
-// resolve against it. StellaHome and AgentRoot are discovery roots.
+// resolve against it. TeamForgeHome and AgentRoot are discovery roots.
 type ToolPaths struct {
 	UserRoot      string
 	WorkspaceRoot string
 	ToolsBinDir   string
-	StellaHome    string
+	TeamForgeHome    string
 	AgentRoot     string
 	ProjectRoot   string // tool-facing project root for relative path resolution
 }
@@ -81,7 +81,7 @@ type PromptInventoryContext struct {
 type SystemPromptContext struct {
 	Platform      Platform
 	State         PluginState
-	StellaHome    string
+	TeamForgeHome    string
 	HomeDir       string
 	AgentRoot     string
 	ProjectRoot   string

@@ -121,7 +121,7 @@ func DelegateDefinition(presets *PresetRegistry) tools.Definition {
 						"properties": map[string]any{
 							"id":         map[string]any{"type": "string", "description": "Optional task identifier for result mapping. Auto-generated as task_0, task_1… if omitted."},
 							"task":       map[string]any{"type": "string", "description": "Task description for the delegate. Include any context it needs inline."},
-							"session_id": map[string]any{"type": "string", "description": "Optional delegate session ID to resume. If omitted, Stella creates a new persistent delegate session and returns its session_id."},
+							"session_id": map[string]any{"type": "string", "description": "Optional delegate session ID to resume. If omitted, TeamForge creates a new persistent delegate session and returns its session_id."},
 							"preset":     presetField(presetNames, presetDesc),
 							"model": map[string]any{
 								"type":        "string",

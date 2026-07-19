@@ -1,4 +1,4 @@
-// Package recally provides the internal reading assistant library for Stella.
+// Package recally provides the internal reading assistant library for TeamForge.
 package recally
 
 import (

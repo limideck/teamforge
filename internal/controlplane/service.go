@@ -1,4 +1,4 @@
-// Package controlplane owns Stella's deployment control-plane resources: LLM
+// Package controlplane owns TeamForge's deployment control-plane resources: LLM
 // providers, deployment settings (embedding, CLI-tool registry, OAuth provider
 // config), plugins (registered + manifest), and channels.
 //

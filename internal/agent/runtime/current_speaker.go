@@ -37,5 +37,5 @@ func currentSpeakerContextText(speaker memory.CurrentSpeaker) string {
 	if speaker.UserID != "" {
 		linked = "yes (profile available only by explicit request)"
 	}
-	return fmt.Sprintf("<current_speaker>\n%s\n\nName: %s\nLinked Stella user: %s\n</current_speaker>", currentSpeakerInstruction, name, linked)
+	return fmt.Sprintf("<current_speaker>\n%s\n\nName: %s\nLinked TeamForge user: %s\n</current_speaker>", currentSpeakerInstruction, name, linked)
 }

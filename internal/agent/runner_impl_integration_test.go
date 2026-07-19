@@ -34,7 +34,7 @@ func integrationConfig(t *testing.T) runnerConfig {
 		},
 		Sandbox: sandbox.Config{
 			Paths: sandbox.Paths{
-				StellaHome: stellaHome,
+				TeamForgeHome: stellaHome,
 				AgentRoot:  workspace,
 				UserRoot:   userRoot,
 			},

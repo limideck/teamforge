@@ -2,7 +2,7 @@
 title: Core Concepts
 ---
 
-These concepts show up across Stella.
+These concepts show up across TeamForge.
 
 ## Tenant
 
@@ -24,9 +24,9 @@ A session is an ongoing collaboration between a user and an agent. It preserves 
 
 ## Memory
 
-Memory is what lets an agent know a person over time. Stella supports per-user, per-agent memory so the same HR agent can understand Alice and Bob differently.
+Memory is what lets an agent know a person over time. TeamForge supports per-user, per-agent memory so the same HR agent can understand Alice and Bob differently.
 
-Stella can also use shared user memory when you want multiple agents to remember the same preferences.
+TeamForge can also use shared user memory when you want multiple agents to remember the same preferences.
 
 ## Knowledge
 
@@ -48,7 +48,7 @@ Tools answer "what can this agent actually do?"
 
 ## Goal
 
-A goal is the outcome the user gives the agent. Good goals describe the desired result, not every implementation step. Stella tracks each goal as a tree of sub-goals with dependencies, blockers, runs, and review states, and works it until the acceptance check passes.
+A goal is the outcome the user gives the agent. Good goals describe the desired result, not every implementation step. TeamForge tracks each goal as a tree of sub-goals with dependencies, blockers, runs, and review states, and works it until the acceptance check passes.
 
 ## Review
 

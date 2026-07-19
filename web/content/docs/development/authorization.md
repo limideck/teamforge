@@ -2,9 +2,9 @@
 title: Authorization
 ---
 
-> This section is for developers contributing to Stella.
+> This section is for developers contributing to TeamForge.
 
-Every protected operation in Stella starts from a trusted `authz.Authority` — the verified identity of the caller (a user, a delegated agent, a group turn, or a named system worker). Transports derive it from session claims or the runtime context; model-supplied arguments never form identity. What happens next depends on the resource.
+Every protected operation in TeamForge starts from a trusted `authz.Authority` — the verified identity of the caller (a user, a delegated agent, a group turn, or a named system worker). Transports derive it from session claims or the runtime context; model-supplied arguments never form identity. What happens next depends on the resource.
 
 Authorization is **domain-owned**: there is no central policy engine, rule table, or revision. Each domain service binds the trusted Authority to an `Access` object and decides against its own static rules, reading only the immutable Authority plus the durable facts it loads. `internal/authz` provides the shared vocabulary — the `Authority` immutable actor shape and the `Action` verbs — and nothing else.
 

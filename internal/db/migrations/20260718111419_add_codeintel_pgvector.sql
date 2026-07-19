@@ -2,7 +2,7 @@
 -- Code-intelligence persistence. Mirrors the semantic-search sidecar pattern used
 -- by ctx_message_embedding: the vector lives in a sidecar table keyed by the source
 -- row so re-embedding never rewrites the chunk, and CASCADE cleans it up with the
--- chunk. Stella commits to a single configured embedding model whose output is
+-- chunk. TeamForge commits to a single configured embedding model whose output is
 -- 1536-dimensional; the HNSW index needs a fixed dimension, so model switches are a
 -- migration + full re-index. model records which model produced the row;
 -- content_hash detects stale chunks that need re-embedding.

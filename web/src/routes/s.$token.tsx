@@ -112,7 +112,7 @@ function PublicShell({
           <div className="min-w-0">
             <h1 className="truncate text-sm font-semibold">{title}</h1>
             <p className="text-xs text-muted-foreground">
-              Shared with Stella{expiresAt ? ` · Expires ${expiresAt}` : " · No expiration"}
+              Shared with TeamForge{expiresAt ? ` · Expires ${expiresAt}` : " · No expiration"}
             </p>
           </div>
           {contentUrl && (

@@ -117,7 +117,7 @@ export type ContentBlock = TextBlock | ThinkingBlock | ToolBlock;
 
 /**
  * A renderable reference an agent emitted when it created (or referenced) a
- * Stella entity via a CLI tool. `type` + `id` are load-bearing; `preview` is a
+ * TeamForge entity via a CLI tool. `type` + `id` are load-bearing; `preview` is a
  * loading placeholder only — cards hydrate the live entity by id and never
  * trust it past first paint.
  */

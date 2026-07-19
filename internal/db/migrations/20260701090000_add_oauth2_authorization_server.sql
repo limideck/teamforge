@@ -1,5 +1,5 @@
 -- +goose Up
--- OAuth2 authorization-server storage (issue #613, Phase 2 of #611). Stella acts
+-- OAuth2 authorization-server storage (issue #613, Phase 2 of #611). TeamForge acts
 -- as the authorization/resource server issuing scoped, revocable tokens to
 -- third-party clients on behalf of a user via authorization_code + PKCE and
 -- refresh_token. Access tokens are OPAQUE stella_oat_ credentials resolved

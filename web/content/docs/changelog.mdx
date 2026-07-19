@@ -72,7 +72,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.50.0] - 2026-06-23
 
-> **Breaking:** Stella now runs on PostgreSQL instead of SQLite. The backend ships an embedded PostgreSQL cluster by default, or you can point it at an external server with `STELLA_DATABASE_URL`. Existing SQLite deployments must migrate their data before upgrading.
+> **Breaking:** TeamForge now runs on PostgreSQL instead of SQLite. The backend ships an embedded PostgreSQL cluster by default, or you can point it at an external server with `STELLA_DATABASE_URL`. Existing SQLite deployments must migrate their data before upgrading.
 
 ### ✨ Features
 
@@ -95,7 +95,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 📝 Documentation
 
-- Positioning: unify Stella around shared AI coworkers for teams. ([#570](https://github.com/limideck/teamforge/pull/570))
+- Positioning: unify TeamForge around shared AI coworkers for teams. ([#570](https://github.com/limideck/teamforge/pull/570))
 - Web: redesign the landing page around a commit-graph spine. ([#572](https://github.com/limideck/teamforge/pull/572))
 
 **Full Changelog**: [v0.49.4...v0.50.0](https://github.com/limideck/teamforge/compare/v0.49.4...v0.50.0)
@@ -626,7 +626,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### ♻️ Refactoring
 
-- **Sandbox**: Extract `StellaHomeSandboxDirs()` as a single source of truth for the STELLA_HOME subdirectory allowlist shared across all sandbox backends.
+- **Sandbox**: Extract `TeamForgeHomeSandboxDirs()` as a single source of truth for the STELLA_HOME subdirectory allowlist shared across all sandbox backends.
 
 **Full Changelog**: [v0.38.0...v0.38.1](https://github.com/limideck/teamforge/compare/v0.38.0...v0.38.1)
 
@@ -635,7 +635,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### ⚠️ Breaking Changes
 
 - **API**: Adopt a Google AIP-style resource model across the HTTP API, including bare JSON responses, `items` list wrappers, 201/204 semantics, PATCH semantics, and generated client updates. Several routes were flattened or renamed, including tasks, goals, users, and skill endpoints. ([#252](https://github.com/limideck/teamforge/pull/252), [#259](https://github.com/limideck/teamforge/pull/259))
-- **Auth**: Move Stella to OIDC-only authentication with Stella-owned organization management, local OIDC issuer support, invites, onboarding, account/session management, and role-aware membership. ([#219](https://github.com/limideck/teamforge/pull/219))
+- **Auth**: Move TeamForge to OIDC-only authentication with TeamForge-owned organization management, local OIDC issuer support, invites, onboarding, account/session management, and role-aware membership. ([#219](https://github.com/limideck/teamforge/pull/219))
 - **Plugins**: Remove the legacy MCP plugin path and stale MCP prompt-inventory plumbing. ([#239](https://github.com/limideck/teamforge/pull/239))
 
 ### ✨ Features
@@ -660,7 +660,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Auth & Tenancy**: Remove multi-org behavior for single-tenant simplicity after landing org-scoped auth and storage isolation. ([#249](https://github.com/limideck/teamforge/pull/249))
 - **Plugins**: Detach reflect and memory from the plugin system, key runtimes by org, and remove dead plugin sync/migration code. ([#229](https://github.com/limideck/teamforge/pull/229), [#240](https://github.com/limideck/teamforge/pull/240))
 - **Sandbox**: Simplify `pkg/sandbox` and `internal/agent/sandbox`, remove unused registry/log plumbing, and deduplicate backend resolution. ([#218](https://github.com/limideck/teamforge/pull/218))
-- **Web & Docs**: Redesign the landing workflow hero and reposition Stella around shared professional agents. ([#255](https://github.com/limideck/teamforge/pull/255), [#257](https://github.com/limideck/teamforge/pull/257))
+- **Web & Docs**: Redesign the landing workflow hero and reposition TeamForge around shared professional agents. ([#255](https://github.com/limideck/teamforge/pull/255), [#257](https://github.com/limideck/teamforge/pull/257))
 
 ### 📝 Documentation
 
@@ -814,7 +814,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 📝 Documentation
 
-- Refine Stella positioning ([#185](https://github.com/limideck/teamforge/pull/185))
+- Refine TeamForge positioning ([#185](https://github.com/limideck/teamforge/pull/185))
 
 ### 📦 Dependencies
 
@@ -902,7 +902,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Plugins**: Redesign manifest install editor with themed selects
 - **Weixin**: iLink protocol integration — foundation, session guard, streaming API, voice handling, CDN/upload alignment
 - **Vault**: Require `STELLA_VAULT_KEY` at startup and auto-load from `.env`
-- **Stella**: Auto-load `$STELLA_HOME/.env` on startup
+- **TeamForge**: Auto-load `$STELLA_HOME/.env` on startup
 
 ### 🐛 Bug Fixes
 
@@ -1653,7 +1653,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Plugin**: Add plugin core framework with JS runtime ([#57](https://github.com/limideck/teamforge/pull/57))
 - **Agent**: Improve tool result quality for LLM consumption
-- **Website**: Add About Stella page, persona section, and full icon pack ([#62](https://github.com/limideck/teamforge/pull/62))
+- **Website**: Add About TeamForge page, persona section, and full icon pack ([#62](https://github.com/limideck/teamforge/pull/62))
 - **Website**: Add avatar as favicon, nav logo, and README header ([#60](https://github.com/limideck/teamforge/pull/60))
 - **Skills**: Add social content skill and references
 
@@ -1661,7 +1661,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Plugin**: Prevent SSRF DNS rebinding in plugin fetch
 - **Plugin**: Store absolute path when adding plugins
-- **Plugin**: Use `config.StellaHome()` for plugin path sandboxing
+- **Plugin**: Use `config.TeamForgeHome()` for plugin path sandboxing
 - **Plugin**: Address plugin system review issues
 
 ### ♻️ Refactoring

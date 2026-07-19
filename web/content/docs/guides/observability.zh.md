@@ -49,7 +49,7 @@ LOG_LEVEL_RIVER=DEBUG stellad server
 
 ### OpenTelemetry 模式
 
-设置 `OTEL_EXPORTER_OTLP_ENDPOINT` 会同时启用追踪、日志和指标；也可以用信号专用导出器变量只启用部分信号。指标覆盖 HTTP 服务器（请求数、耗时）和 Go 运行时（内存、GC、goroutine）。如果后端不支持日志服务（如 Jaeger），Stella 会在首次失败后自动禁用日志导出。Stella 将导出器配置交给 OpenTelemetry SDK，因此支持标准的 OTel 环境变量：
+设置 `OTEL_EXPORTER_OTLP_ENDPOINT` 会同时启用追踪、日志和指标；也可以用信号专用导出器变量只启用部分信号。指标覆盖 HTTP 服务器（请求数、耗时）和 Go 运行时（内存、GC、goroutine）。如果后端不支持日志服务（如 Jaeger），TeamForge 会在首次失败后自动禁用日志导出。TeamForge 将导出器配置交给 OpenTelemetry SDK，因此支持标准的 OTel 环境变量：
 
 | 环境变量                             | 默认值              | 说明                                                                                                                                                                            |
 | ------------------------------------ | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -119,7 +119,7 @@ stellad server
 
 打开 `http://localhost:3000`（Grafana UI）。使用 **Explore → Tempo** 查看追踪瀑布图，使用 **Explore → Loki** 查看日志。如果日志中包含 `trace_id`，Grafana 会自动关联追踪与日志。
 
-> **开发 Stella 本身？** 不必手动 `docker run`。`mise run dev:docker` 会用本地构建的镜像拉起整套 `docker-compose.yml` 栈——`stellad` 加一个 `otel-lgtm` 边车，OTLP 已接到 `otel` 服务——无需额外配置。Grafana 在 `http://localhost:13413`。用 `docker compose down` 停掉。
+> **开发 TeamForge 本身？** 不必手动 `docker run`。`mise run dev:docker` 会用本地构建的镜像拉起整套 `docker-compose.yml` 栈——`stellad` 加一个 `otel-lgtm` 边车，OTLP 已接到 `otel` 服务——无需额外配置。Grafana 在 `http://localhost:13413`。用 `docker compose down` 停掉。
 
 `grafana/otel-lgtm` 适合本地开发，不建议用于生产环境。生产部署请使用独立的 OTel Collector 或 Grafana Alloy，将数据转发到独立的 Loki、Tempo 和 Mimir 实例。
 
@@ -203,7 +203,7 @@ stellad server
 - JSON-RPC 握手
 - 会话关闭或失活原因
 
-这些 span 包含 Stella 特定属性，如沙箱后端、源/目标根目录、工作目录、网络模式、只读绑定数量和捕获的错误类型。
+这些 span 包含 TeamForge 特定属性，如沙箱后端、源/目标根目录、工作目录、网络模式、只读绑定数量和捕获的错误类型。
 
 ### HTTP 请求
 
@@ -258,7 +258,7 @@ LLM 与工具 span 遵循 [OpenTelemetry GenAI 语义约定](https://opentelemet
 | `stella.memory.token_delta`   | 压缩节省的 token（负值表示减少）                                          |
 | `stella.memory.message_count` | 消息数                                                                    |
 
-沙箱生命周期 span 使用以下 Stella 特定属性：
+沙箱生命周期 span 使用以下 TeamForge 特定属性：
 
 | 属性                                | 说明                                    |
 | ----------------------------------- | --------------------------------------- |

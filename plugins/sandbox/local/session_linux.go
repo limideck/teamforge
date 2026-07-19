@@ -16,12 +16,12 @@ import (
 	sandboxpkg "github.com/limideck/teamforge/pkg/sandbox"
 )
 
-// sandboxStellaHome is the virtual STELLA_HOME inside the bwrap sandbox: the
+// sandboxTeamForgeHome is the virtual STELLA_HOME inside the bwrap sandbox: the
 // shared read-only system tree (toolchains, bin) the agent sees. It is deliberately
 // an infrastructure path, not a home-shaped one — the agent's home is the user
 // workspace at /workspace, set in adjustPolicy, so XDG defaults and the agent's own
 // mise tree land under that home, never under this system tree (#442).
-const sandboxStellaHome = sandboxpkg.MountStellaHome
+const sandboxTeamForgeHome = sandboxpkg.MountTeamForgeHome
 
 // setSysProcAttr places the child in its own process group so that
 // killProcessGroup can terminate the entire subtree.
@@ -196,9 +196,9 @@ func appendLinuxRuntimeMounts(args []string) []string {
 	return args
 }
 
-// adjustStellaHome returns the sandbox-view STELLA_HOME directory.
+// adjustTeamForgeHome returns the sandbox-view STELLA_HOME directory.
 // On Linux (bwrap), it is remapped to /opt/stella.
-func adjustStellaHome(_ string) string { return sandboxStellaHome }
+func adjustTeamForgeHome(_ string) string { return sandboxTeamForgeHome }
 
 func appendResolvedFileMount(args []string, path string) []string {
 	resolved, err := filepath.EvalSymlinks(path)
@@ -260,10 +260,10 @@ func linuxPolicyMounts(policy sandboxpkg.Policy, stellaHomeHost string) []sandbo
 		Access:      sandboxpkg.MountReadWrite,
 	})
 	if stellaHomeHost != "" {
-		for _, name := range sandboxpkg.StellaHomeSandboxDirs() {
+		for _, name := range sandboxpkg.TeamForgeHomeSandboxDirs() {
 			mounts = append(mounts, sandboxpkg.Mount{
 				HostPath:    filepath.Join(stellaHomeHost, name),
-				SandboxPath: filepath.Join(sandboxStellaHome, name),
+				SandboxPath: filepath.Join(sandboxTeamForgeHome, name),
 				Access:      sandboxpkg.MountReadOnly,
 			})
 		}

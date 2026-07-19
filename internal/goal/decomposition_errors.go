@@ -74,7 +74,7 @@ func validateDecompositionDetailed(c DecompositionContent, parentDepth, maxDepth
 			add(base+"/kind", "invalid_child_kind", "child kind is not supported", "leaf or composite", ch.Kind, "choose leaf unless the child needs its own decomposition")
 		}
 		if !ch.AcceptanceContract.Valid() {
-			add(base+"/acceptance_contract", "invalid_acceptance_contract", "acceptance contract is invalid", "valid Stella acceptance contract", string(marshalJSON(ch.AcceptanceContract)), "fix policy/items or use an empty object for trivial acceptance")
+			add(base+"/acceptance_contract", "invalid_acceptance_contract", "acceptance contract is invalid", "valid TeamForge acceptance contract", string(marshalJSON(ch.AcceptanceContract)), "fix policy/items or use an empty object for trivial acceptance")
 		}
 		if !ch.ConvergencePolicy.Valid() {
 			add(base+"/convergence_policy", "invalid_convergence_policy", "convergence policy is invalid", "non-negative bounds and known escalation", string(marshalJSON(ch.ConvergencePolicy)), "remove negative values and use escalation block or abandon")

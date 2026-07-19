@@ -2,17 +2,17 @@
 title: OIDC 认证
 ---
 
-Stella 支持三种登录方式：
+TeamForge 支持三种登录方式：
 
-1. **本地密码登录**：Stella 保存 bcrypt 密码哈希，并直接创建 Stella 会话。
+1. **本地密码登录**：TeamForge 保存 bcrypt 密码哈希，并直接创建 TeamForge 会话。
 2. **外部 OIDC**：接入一个标准 OpenID Connect 身份提供商，例如 Zitadel、Keycloak、Authentik、Auth0、Okta 或 Azure AD。
-3. **OAuth 登录提供商**：同一个 Stella 实例可以显示多个登录按钮，例如飞书、Google、GitHub 或自定义 OAuth 提供商。
+3. **OAuth 登录提供商**：同一个 TeamForge 实例可以显示多个登录按钮，例如飞书、Google、GitHub 或自定义 OAuth 提供商。
 
 配置外部登录后，登录页会显示对应的登录按钮，点击后浏览器会跳转到提供商完成认证并返回。
 
 ## 本地密码登录
 
-未配置外部 OIDC 提供商（未设置 `OIDC_ISSUER_URL`）时，Stella 会启用本地邮箱密码登录。本地登录不再暴露 OIDC issuer 端点；密码提交通过 Stella 的 JSON API 完成，并直接创建 Stella 会话。
+未配置外部 OIDC 提供商（未设置 `OIDC_ISSUER_URL`）时，TeamForge 会启用本地邮箱密码登录。本地登录不再暴露 OIDC issuer 端点；密码提交通过 TeamForge 的 JSON API 完成，并直接创建 TeamForge 会话。
 
 第一个注册的用户自动成为管理员。创建 bootstrap 管理员后，本地自助注册默认关闭。只有当你希望后续用户也能自行创建本地账号时，才设置 `LOCAL_PASSWORD_ALLOW_REGISTRATION=true`。
 
@@ -30,7 +30,7 @@ LOCAL_PASSWORD_ALLOWED_EMAIL_DOMAINS=cicc.com.cn,example.com
 - 本地密码登录只受密码保护。
 - `LOCAL_PASSWORD_ALLOWED_EMAIL_DOMAINS` 只在注册时检查用户提交的邮箱字符串，不是邮箱验证，也不影响已有用户登录。
 - 生产访问控制优先使用飞书 tenant allowlist、Google/GitHub verified email allowlist，或外部 OIDC 提供商。
-- 如果 Stella 位于反向代理后，并且你希望登录限流使用真实客户端 IP，请将 `STELLA_TRUSTED_PROXIES` 设置为代理 IP 或 CIDR 网段。未设置时，Stella 会在认证限流中忽略 `X-Forwarded-For` 和 `X-Real-IP`。
+- 如果 TeamForge 位于反向代理后，并且你希望登录限流使用真实客户端 IP，请将 `STELLA_TRUSTED_PROXIES` 设置为代理 IP 或 CIDR 网段。未设置时，TeamForge 会在认证限流中忽略 `X-Forwarded-For` 和 `X-Real-IP`。
 
 ## 外部 OIDC 提供商
 
@@ -51,7 +51,7 @@ OIDC_REDIRECT_URL=https://your-stella-host/auth/callback/Zitadel
 stellad server
 ```
 
-登录页面将显示 **Sign in Zitadel** 按钮。点击后会启动带 PKCE 的 OIDC 授权码流程——Stella 不存储任何密码。
+登录页面将显示 **Sign in Zitadel** 按钮。点击后会启动带 PKCE 的 OIDC 授权码流程——TeamForge 不存储任何密码。
 
 ### 环境变量
 
@@ -68,7 +68,7 @@ stellad server
 
 ## OAuth 登录提供商
 
-当提供商不是标准 OIDC issuer，或你希望同一个 Stella 实例显示多个登录按钮时，可以使用 OAuth 登录。Stella 内置了 `github`、`google`、`feishu` 预设；自定义提供商可以通过授权、token 和 userinfo URL 接入。
+当提供商不是标准 OIDC issuer，或你希望同一个 TeamForge 实例显示多个登录按钮时，可以使用 OAuth 登录。TeamForge 内置了 `github`、`google`、`feishu` 预设；自定义提供商可以通过授权、token 和 userinfo URL 接入。
 
 通过逗号分隔列表启用提供商：
 
@@ -92,7 +92,7 @@ AUTH_OAUTH_FEISHU_CLIENT_SECRET=your-feishu-app-secret
 AUTH_OAUTH_FEISHU_ALLOWED_TENANT_KEYS=tenant_key_from_feishu
 ```
 
-如果设置了 `STELLA_BASE_URL`，Stella 会自动使用 `https://your-host/auth/callback/{provider}` 作为回调地址。也可以用 `AUTH_OAUTH_{PROVIDER}_REDIRECT_URL` 单独覆盖。
+如果设置了 `STELLA_BASE_URL`，TeamForge 会自动使用 `https://your-host/auth/callback/{provider}` 作为回调地址。也可以用 `AUTH_OAUTH_{PROVIDER}_REDIRECT_URL` 单独覆盖。
 
 ### OAuth 环境变量
 
@@ -107,7 +107,7 @@ AUTH_OAUTH_FEISHU_ALLOWED_TENANT_KEYS=tenant_key_from_feishu
 | `AUTH_OAUTH_{PROVIDER}_ALLOWED_TENANT_KEYS`    | 是\*     | 允许登录的租户 key；飞书登录必填                                 |
 | `AUTH_OAUTH_{PROVIDER}_REQUIRE_EMAIL_VERIFIED` | 否       | 针对 generic OAuth provider，要求 `email_verified`；默认：`true` |
 
-每个 OAuth provider 必须设置 `ALLOWED_EMAIL_DOMAINS` 或该 provider 明确支持的 tenant allowlist。Google 和 GitHub 使用 `ALLOWED_EMAIL_DOMAINS`；飞书必须设置 `ALLOWED_TENANT_KEYS`。这样可以避免误把 Stella 开放给该 provider 下的所有账号。
+每个 OAuth provider 必须设置 `ALLOWED_EMAIL_DOMAINS` 或该 provider 明确支持的 tenant allowlist。Google 和 GitHub 使用 `ALLOWED_EMAIL_DOMAINS`；飞书必须设置 `ALLOWED_TENANT_KEYS`。这样可以避免误把 TeamForge 开放给该 provider 下的所有账号。
 
 ### 飞书登录
 
@@ -127,13 +127,13 @@ AUTH_OAUTH_FEISHU_CLIENT_SECRET=your-feishu-app-secret
 AUTH_OAUTH_FEISHU_ALLOWED_TENANT_KEYS=your_tenant_key
 ```
 
-Stella 默认请求 `contact:user.email:readonly`，用于从飞书获取用户邮箱。飞书用户邮箱字段是通讯录数据，不等同于实时邮箱验证，因此必须设置 `AUTH_OAUTH_FEISHU_ALLOWED_TENANT_KEYS`。如果飞书没有返回邮箱，Stella 会用类似 `union_id@tenant_key.feishu.local` 的稳定内部邮箱创建账号。邮箱域名 allowlist 适合作为额外过滤；一旦启用，飞书就必须返回匹配的邮箱。
+TeamForge 默认请求 `contact:user.email:readonly`，用于从飞书获取用户邮箱。飞书用户邮箱字段是通讯录数据，不等同于实时邮箱验证，因此必须设置 `AUTH_OAUTH_FEISHU_ALLOWED_TENANT_KEYS`。如果飞书没有返回邮箱，TeamForge 会用类似 `union_id@tenant_key.feishu.local` 的稳定内部邮箱创建账号。邮箱域名 allowlist 适合作为额外过滤；一旦启用，飞书就必须返回匹配的邮箱。
 
 #### 连接飞书工具
 
 登录只申请身份权限范围（`contact:user.email:readonly`），所以登录 URL 很短、认证只需一次快速授权确认。它**不会**授予飞书工具的访问权限。
 
-要使用飞书工具（文档、日历、邮件等），请在**凭据页面**单独连接工具凭据——飞书 provider 会显示"连接后启用 …"的提示，列出依赖它的工具——或在聊天中让 Stella 操作。详见 [OAuth 连接](./oauth-connections)指南。
+要使用飞书工具（文档、日历、邮件等），请在**凭据页面**单独连接工具凭据——飞书 provider 会显示"连接后启用 …"的提示，列出依赖它的工具——或在聊天中让 TeamForge 操作。详见 [OAuth 连接](./oauth-connections)指南。
 
 > 早期版本会在登录应用和工具应用共享 App ID 时，把工具权限范围合并进登录请求。这会把 140 多个飞书 scope 塞进一个 URL，触发浏览器请求头长度上限（HTTP 431）。因此工具权限范围现在一律通过独立的连接流程授予。
 
@@ -151,7 +151,7 @@ AUTH_OAUTH_ACME_USERINFO_URL=https://idp.example/oauth/userinfo
 AUTH_OAUTH_ACME_ALLOWED_EMAIL_DOMAINS=example.com
 ```
 
-自定义 OAuth provider 默认必须从 userinfo 端点返回 `email_verified: true`。如果你信任该 provider 但它不返回这个 claim，可以设置 `AUTH_OAUTH_{PROVIDER}_REQUIRE_EMAIL_VERIFIED=false`；Stella 仍会要求邮箱域名 allowlist。
+自定义 OAuth provider 默认必须从 userinfo 端点返回 `email_verified: true`。如果你信任该 provider 但它不返回这个 claim，可以设置 `AUTH_OAUTH_{PROVIDER}_REQUIRE_EMAIL_VERIFIED=false`；TeamForge 仍会要求邮箱域名 allowlist。
 
 ## 身份提供商配置
 
@@ -169,7 +169,7 @@ AUTH_OAUTH_ACME_ALLOWED_EMAIL_DOMAINS=example.com
 
 #### 2. 配置 Token 设置
 
-默认情况下，Zitadel 不会在 ID Token 中包含用户资料 claim（如 `email`）。Stella 需要 `email` claim 来识别用户。
+默认情况下，Zitadel 不会在 ID Token 中包含用户资料 claim（如 `email`）。TeamForge 需要 `email` claim 来识别用户。
 
 在应用设置中，进入 **Token** 选项卡并启用：
 
@@ -184,7 +184,7 @@ AUTH_OAUTH_ACME_ALLOWED_EMAIL_DOMAINS=example.com
 1. 进入 Zitadel 实例**设置** > **登录行为与安全**。
 2. 启用**自助注册**。
 
-启用后，Zitadel 会在登录页面显示"注册"链接。通过 Zitadel 注册的用户在首次登录时会自动在 Stella 中创建账号。
+启用后，Zitadel 会在登录页面显示"注册"链接。通过 Zitadel 注册的用户在首次登录时会自动在 TeamForge 中创建账号。
 
 #### 4. 配置 Scope（可选）
 
@@ -206,20 +206,20 @@ OIDC_SCOPES=openid,email,profile,urn:zitadel:iam:org:project:id:zitadel:aud
 
 ### 其他提供商
 
-任何符合 OIDC 标准的提供商均可使用。唯一要求是身份提供商在 ID Token 中返回 `email` 和 `email_verified: true`——Stella 会拒绝无法确认邮箱验证的登录。
+任何符合 OIDC 标准的提供商均可使用。唯一要求是身份提供商在 ID Token 中返回 `email` 和 `email_verified: true`——TeamForge 会拒绝无法确认邮箱验证的登录。
 
 ## 账号关联机制
 
-通过 OIDC 或 OAuth 登录时，Stella 会根据提供商返回的 provider 和 subject 标识关联账号。Stella 不会因为邮箱地址相同，就把一个新的外部身份静默绑定到已有账号。
+通过 OIDC 或 OAuth 登录时，TeamForge 会根据提供商返回的 provider 和 subject 标识关联账号。TeamForge 不会因为邮箱地址相同，就把一个新的外部身份静默绑定到已有账号。
 
-- **Provider subject 已绑定** — Stella 登录到该账号，已有数据（智能体、对话、密钥库）完整保留。
-- **Provider subject 未绑定** — Stella 为你创建新账号。第一个注册的用户自动获得管理员角色，后续用户获得普通用户角色。
+- **Provider subject 已绑定** — TeamForge 登录到该账号，已有数据（智能体、对话、密钥库）完整保留。
+- **Provider subject 未绑定** — TeamForge 为你创建新账号。第一个注册的用户自动获得管理员角色，后续用户获得普通用户角色。
 
 管理员可以在 Web UI 的**设置 > 用户**页面管理用户、角色和显式登录身份绑定。
 
 ## 从已有安装升级
 
-Stella 在首次启动时会自动将现有用户和渠道身份复制到新认证表中，无需手动迁移。
+TeamForge 在首次启动时会自动将现有用户和渠道身份复制到新认证表中，无需手动迁移。
 
 如需把外部登录绑定到已有账号，请在**设置 > 用户**页面显式创建登录身份绑定。仅邮箱匹配不会自动关联账号。
 

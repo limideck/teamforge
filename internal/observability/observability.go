@@ -186,7 +186,7 @@ func newTracerProvider(ctx context.Context, res *resource.Resource) (*sdktrace.T
 		return nil, fmt.Errorf("otel: create span exporter: %w", err)
 	}
 
-	// No WithSampler: Stella uses the SDK default ParentBased(AlwaysSample).
+	// No WithSampler: TeamForge uses the SDK default ParentBased(AlwaysSample).
 	return sdktrace.NewTracerProvider(
 		sdktrace.WithBatcher(exporter),
 		sdktrace.WithResource(res),

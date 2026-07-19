@@ -2,9 +2,9 @@
 title: Give an Agent a Goal
 ---
 
-Using Stella should feel like asking a capable coworker for help.
+Using TeamForge should feel like asking a capable coworker for help.
 
-You do not need to know which tool, API, policy document, or workflow the agent will use. Give the agent the goal, relevant context, and any constraints. Stella gives the agent memory, knowledge, skills, tools, and workspace context.
+You do not need to know which tool, API, policy document, or workflow the agent will use. Give the agent the goal, relevant context, and any constraints. TeamForge gives the agent memory, knowledge, skills, tools, and workspace context.
 
 ## Write the outcome
 

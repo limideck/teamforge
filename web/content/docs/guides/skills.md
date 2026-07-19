@@ -4,9 +4,9 @@ title: Skills
 
 ## What Are Skills
 
-Skills are reusable playbooks that teach Stella how to perform specific tasks. When you ask Stella to do something like "create a GitHub release" or "write a blog post," she can load a skill that gives her step-by-step instructions for that workflow.
+Skills are reusable playbooks that teach TeamForge how to perform specific tasks. When you ask TeamForge to do something like "create a GitHub release" or "write a blog post," she can load a skill that gives her step-by-step instructions for that workflow.
 
-Skills are written in plain markdown — they are essentially cheat sheets that Stella reads and follows. You can install skills from public registries, or write your own.
+Skills are written in plain markdown — they are essentially cheat sheets that TeamForge reads and follows. You can install skills from public registries, or write your own.
 
 ## Skill Scopes
 
@@ -30,17 +30,17 @@ Manage your user and per-agent skills from an agent's **Skills** tab, or manage 
 
 ### From a Conversation
 
-Ask Stella to find and install skills:
+Ask TeamForge to find and install skills:
 
 - **"Search for a skill about git releases."**
 - **"Install the git-helper skill."**
 - **"Find skills related to code review."**
 
-Stella searches across registries and shows you what is available. You can then choose which one to install.
+TeamForge searches across registries and shows you what is available. You can then choose which one to install.
 
 ### From Registries
 
-Stella can install skills from several sources:
+TeamForge can install skills from several sources:
 
 - **[clawhub.ai](https://clawhub.ai)** — the primary skill registry. Search and install directly from conversation.
 - **[skills.sh](https://skills.sh)** — a secondary registry. Results are merged with clawhub.ai searches.
@@ -59,7 +59,7 @@ If you hit rate limits on clawhub.ai, you can set a free API token:
 
 - **"List my installed skills."**
 - **"Remove the git-helper skill."**
-- **"Load the deployment skill."** — Stella reads the skill's instructions for the current task.
+- **"Load the deployment skill."** — TeamForge reads the skill's instructions for the current task.
 
 ### From the Web UI
 
@@ -67,7 +67,7 @@ Use the Skills page to browse, install, and remove skills for each agent.
 
 ## Creating Your Own Skills
 
-You can create custom skills to teach Stella your workflows. A skill is a directory containing a `SKILL.md` file.
+You can create custom skills to teach TeamForge your workflows. A skill is a directory containing a `SKILL.md` file.
 
 ### Skill Format
 
@@ -103,11 +103,11 @@ You can create skills in conversation:
 
 - **"Create a skill called 'deploy' that describes our deployment process."**
 
-Stella uses the skills tool to create and manage skills directly — no CLI needed.
+TeamForge uses the skills tool to create and manage skills directly — no CLI needed.
 
 ## Tips
 
 - **Start by searching.** Before creating a skill from scratch, check if one already exists in the registries.
 - **Keep skills focused.** One skill per task. A skill for "deploy" and a skill for "rollback" is better than one skill that tries to do both.
 - **Use project skills for team workflows.** Put shared skills in `.agents/skills/` in your repository so everyone on the team benefits.
-- **Test skills by loading them.** After creating a skill, ask Stella to load it and try the workflow to verify the instructions work.
+- **Test skills by loading them.** After creating a skill, ask TeamForge to load it and try the workflow to verify the instructions work.

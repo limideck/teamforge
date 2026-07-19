@@ -93,7 +93,7 @@ func createGoal(t *testing.T, env *testEnv, token, agentID, title string) string
 
 func TestGoals_CreateDeterministicWithoutSandboxReturnsStructuredError(t *testing.T) {
 	env := setupGoalEnvWithOptions(t, goal.WithCapabilityProbe(goal.CapabilityProbeFunc(func() bool { return false })))
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	required := true
 	command := "true"
 	rr := doRequestWithSession(t, env.srv, env.bearerToken, "POST", "/api/goals", apitypes.CreateGoalRequest{
@@ -132,7 +132,7 @@ func TestGoals_CreateDeterministicWithoutSandboxReturnsStructuredError(t *testin
 // upstream dependency and pull B's frozen accepted_output into A's attempt input.
 func TestGoals_AddEdge_CrossTenant_404(t *testing.T) {
 	env := setupGoalEnv(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	// Two regular users A and B. Reuse the same agent — there is no per-user agent
 	// ownership gate at create time, so the only tenant boundary exercised here is
@@ -195,7 +195,7 @@ func TestGoals_AddEdge_CrossTenant_404(t *testing.T) {
 // tenant is reported as not-found (existence is not leaked).
 func TestGoals_GetCrossTenant_404(t *testing.T) {
 	env := setupGoalEnv(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	// Regular user A must not see regular user B's goal (admin is a policy
 	// superuser and is intentionally not used as the cross-tenant probe).
@@ -217,7 +217,7 @@ func TestGoals_GetCrossTenant_404(t *testing.T) {
 
 func TestGoals_TimelinePaginationAndPost(t *testing.T) {
 	env := setupGoalEnv(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	id := createGoal(t, env, env.bearerToken, agentID, "timeline")
 
 	for _, text := range []string{"one", "two", "three"} {
@@ -339,7 +339,7 @@ func snapshotGoalCommandState(t *testing.T, env *testEnv, id string) goalCommand
 
 func TestGoals_CreateAndGet(t *testing.T) {
 	env := setupGoalEnv(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	id := createGoal(t, env, env.bearerToken, agentID, "my-goal")
 

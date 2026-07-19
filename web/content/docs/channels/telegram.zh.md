@@ -2,20 +2,20 @@
 title: Telegram 机器人
 ---
 
-Stella 内置了一个通过长轮询连接的 Telegram 机器人 —— 无需 webhook 或公网 IP。你可以直接在 Telegram 中与 AI 助手对话、发送图片和文档进行分析，也可以在群聊中使用。
+TeamForge 内置了一个通过长轮询连接的 Telegram 机器人 —— 无需 webhook 或公网 IP。你可以直接在 Telegram 中与 AI 助手对话、发送图片和文档进行分析，也可以在群聊中使用。
 
 ## 前提条件
 
 开始之前，请确保你已具备：
 
-- 一个正在运行的 Stella 服务器（`stellad server`）
+- 一个正在运行的 TeamForge 服务器（`stellad server`）
 - 至少在Web UI中配置了一个 AI 提供商（如 Anthropic、OpenAI）
 - 一个 Telegram 账号
 
 ## 设置
 
 1. 打开 Telegram，向 [@BotFather](https://t.me/BotFather) 发消息创建一个新机器人。保存它给你的 bot token。
-2. 如果尚未启动，先启动 Stella 服务器：
+2. 如果尚未启动，先启动 TeamForge 服务器：
 
    ```bash
    stellad server
@@ -98,7 +98,7 @@ Agent 随后可使用 `kreuzberg extract` 命令解析文件。
 
 ## 群组支持
 
-机器人支持群聊。在群聊中机器人会自动参与：被 @提及时一定会路由给被提及的机器人，其他明确问题在存在可用路由模型时，也可能由 Stella 的语义群聊路由选中回复，否则保持静默。若要让机器人不再参与某个群，把它移出该群即可。
+机器人支持群聊。在群聊中机器人会自动参与：被 @提及时一定会路由给被提及的机器人，其他明确问题在存在可用路由模型时，也可能由 TeamForge 的语义群聊路由选中回复，否则保持静默。若要让机器人不再参与某个群，把它移出该群即可。
 
 如果希望无 @提及也能语义路由，机器人必须能读取普通群消息。Telegram 中需要在 BotFather 里关闭 bot privacy mode。
 

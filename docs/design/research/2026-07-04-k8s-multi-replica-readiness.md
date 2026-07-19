@@ -1,4 +1,4 @@
-# Stella Kubernetes 无状态多副本就绪度审计
+# TeamForge Kubernetes 无状态多副本就绪度审计
 
 - **日期**: 2026-07-04
 - **方法**: 6 个 codex (openai-codex/gpt-5.5) read-only 并行扫描六个维度(本地文件系统 / 内存态单例 / 后台任务重复执行 / IM 通道 ingress / 启动与生命周期 / 沙箱与进程亲和性),由 Claude 交叉 review,高影响结论逐条抽查源码核实。
@@ -76,7 +76,7 @@
 
 ### B6. 启动 Seed 竞态
 
-`internal/store/dbstore.go:660+`:`Seed()` 是 read-then-insert(`ListAgents` 为空才 `CreateAgent`),`agent` 表只有 id 主键,无默认 agent 的自然唯一键;默认 channel seed 同理。空库上两个副本同时启动 → 两个 "Stella" agent。**修复方向**:自然唯一键 + `ON CONFLICT DO NOTHING`,或复用 migration 的 advisory lock 包住 seed。
+`internal/store/dbstore.go:660+`:`Seed()` 是 read-then-insert(`ListAgents` 为空才 `CreateAgent`),`agent` 表只有 id 主键,无默认 agent 的自然唯一键;默认 channel seed 同理。空库上两个副本同时启动 → 两个 "TeamForge" agent。**修复方向**:自然唯一键 + `ON CONFLICT DO NOTHING`,或复用 migration 的 advisory lock 包住 seed。
 
 ## Major(不炸但错,上多副本前应修)
 

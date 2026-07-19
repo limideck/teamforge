@@ -103,7 +103,7 @@ type IncomingMessage struct {
 type Mention struct {
 	Raw        string // raw @ text (@username / <at open_id> ...), for audit/fallback
 	PlatformID string // platform-side mentioned id (username / open_id / qq number)
-	AgentID    string // resolved Stella agent; empty if unresolved
+	AgentID    string // resolved TeamForge agent; empty if unresolved
 }
 
 // ChatStream holds the event channel and session metadata returned by HandleMessage.
@@ -187,7 +187,7 @@ type UserRootResolver interface {
 // BotRegistrar is an optional capability that a Handler may implement.
 // Channel adapters call RegisterBotIdentity at startup to record their
 // bot's platform identity (e.g., Telegram username), enabling the group
-// dispatcher to resolve @mentions to Stella agents.
+// dispatcher to resolve @mentions to TeamForge agents.
 type BotRegistrar interface {
 	RegisterBotIdentity(platform, platformBotID, channelID string)
 }

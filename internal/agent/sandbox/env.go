@@ -24,10 +24,10 @@ func runnerFilesystemPolicy(paths Paths, cfg Config) pkgsandbox.FilesystemPolicy
 	if userData := userDataDirHost(paths, cfg); userData != "" {
 		mounts = append(mounts, pkgsandbox.Mount{HostPath: userData, SandboxPath: pkgsandbox.MountUserData, Access: pkgsandbox.MountReadWrite})
 	}
-	for _, name := range pkgsandbox.StellaHomeSandboxDirs() {
+	for _, name := range pkgsandbox.TeamForgeHomeSandboxDirs() {
 		mounts = append(mounts, pkgsandbox.Mount{
-			HostPath:    filepath.Join(paths.StellaHome, name),
-			SandboxPath: filepath.Join(pkgsandbox.MountStellaHome, name),
+			HostPath:    filepath.Join(paths.TeamForgeHome, name),
+			SandboxPath: filepath.Join(pkgsandbox.MountTeamForgeHome, name),
 			Access:      pkgsandbox.MountReadOnly,
 		})
 	}
@@ -40,7 +40,7 @@ func runnerFilesystemPolicy(paths Paths, cfg Config) pkgsandbox.FilesystemPolicy
 	if miseDir := miseUserDirHost(paths, cfg); miseDir != "" {
 		mounts = append(mounts, pkgsandbox.Mount{
 			HostPath:    miseDir,
-			SandboxPath: remapStellaHomePolicyPath(miseDir, paths.StellaHome),
+			SandboxPath: remapTeamForgeHomePolicyPath(miseDir, paths.TeamForgeHome),
 			Access:      pkgsandbox.MountReadWrite,
 		})
 	}
@@ -52,12 +52,12 @@ func runnerFilesystemPolicy(paths Paths, cfg Config) pkgsandbox.FilesystemPolicy
 	}
 }
 
-func remapStellaHomePolicyPath(hostPath, stellaHome string) string {
+func remapTeamForgeHomePolicyPath(hostPath, stellaHome string) string {
 	if hostPath == stellaHome {
-		return pkgsandbox.MountStellaHome
+		return pkgsandbox.MountTeamForgeHome
 	}
 	if strings.HasPrefix(hostPath, stellaHome+string(filepath.Separator)) {
-		return pkgsandbox.MountStellaHome + hostPath[len(stellaHome):]
+		return pkgsandbox.MountTeamForgeHome + hostPath[len(stellaHome):]
 	}
 	return hostPath
 }
@@ -66,10 +66,10 @@ func remapStellaHomePolicyPath(hostPath, stellaHome string) string {
 // skills dir, STELLA_HOME/.agents/db-skills (a sibling of the shipped built-ins).
 // Isolating backends mount it read-only at /opt/stella/db-skills.
 func systemDBSkillsDirHost(paths Paths) string {
-	if paths.StellaHome == "" {
+	if paths.TeamForgeHome == "" {
 		return ""
 	}
-	return filepath.Join(paths.StellaHome, ".agents", "db-skills")
+	return filepath.Join(paths.TeamForgeHome, ".agents", "db-skills")
 }
 
 // agentSkillsDirHost returns the host path of the admin-managed, agent-bound
@@ -109,7 +109,7 @@ func userDataDirHost(paths Paths, cfg Config) string {
 // ID is diagnosable.
 func miseUserDirHost(paths Paths, cfg Config) string {
 	principalDir, id := misePrincipal(cfg)
-	dir := pkgsandbox.MiseUserToolsDir(paths.StellaHome, principalDir, id)
+	dir := pkgsandbox.MiseUserToolsDir(paths.TeamForgeHome, principalDir, id)
 	if dir == "" {
 		if id != "" {
 			slog.Warn("per-user mise tree disabled: unsafe id, using shared read-only system tree",
@@ -210,7 +210,7 @@ func buildSandboxEnv(ctx context.Context, cfg Config, paths Paths) (map[string]s
 	// values are host paths; docker rewrites them to its /opt/stella container view
 	// (translateEnvPaths), while local/none use them via the host PATH or bwrap
 	// remap — so an agent sees identical mise paths whichever backend runs it.
-	maps.Copy(env, manifestplugins.RuntimeMiseEnv(paths.StellaHome, miseUserDirHost(paths, cfg), paths.WorkspaceRoot))
+	maps.Copy(env, manifestplugins.RuntimeMiseEnv(paths.TeamForgeHome, miseUserDirHost(paths, cfg), paths.WorkspaceRoot))
 	recordSessionSecretValues(cfg.SessionSecretValues, env, vaultEnv, sessionSecretEnv)
 
 	return env, nil

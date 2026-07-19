@@ -46,7 +46,7 @@ func requireSessionSecretValues(t *testing.T, values []string, present []string,
 	}
 }
 
-func TestBuildSandboxEnvDropsVaultStellaToken(t *testing.T) {
+func TestBuildSandboxEnvDropsVaultTeamForgeToken(t *testing.T) {
 	env, err := buildSandboxEnv(context.Background(), Config{
 		UserID:         "user-1",
 		AgentID:        "agent-1",
@@ -72,7 +72,7 @@ func TestBuildSandboxEnvRecordsOnlyInjectedVaultSecretValues(t *testing.T) {
 		SessionID:           "session-1",
 		VaultEnvLoader:      staticVaultEnv{env: map[string]string{"MY_SECRET": "vault-secret", "STELLA_HOME": "vault-home", "STELLA_TOKEN": "stella_legacy"}},
 		SessionSecretValues: secretValues,
-	}, Paths{StellaHome: "/runtime/stella"})
+	}, Paths{TeamForgeHome: "/runtime/stella"})
 	if err != nil {
 		t.Fatalf("buildSandboxEnv: %v", err)
 	}

@@ -23,7 +23,7 @@ func TestCurrentSpeakerNotRenderedInGroupSystemPrompt(t *testing.T) {
 	_ = fake.SetProfile(ctx, "other", "a1", "OTHER MEMBER SECRET")
 
 	p := prompt.BuildSystemPromptFromDB(ctx, prompt.DBPromptParams{
-		SystemPrompt:      "You are Stella.",
+		SystemPrompt:      "You are TeamForge.",
 		Memory:            fake,
 		UserID:            "",
 		AgentID:           "a1",
@@ -37,7 +37,7 @@ func TestCurrentSpeakerNotRenderedInGroupSystemPrompt(t *testing.T) {
 			t.Errorf("expected prompt to contain %q\n---\n%s", want, p)
 		}
 	}
-	for _, forbidden := range []string{"## Current Speaker", "Linked Stella user", "Alice likes tea", "Based in Berlin", "OTHER MEMBER SECRET", "<speaker_profile>"} {
+	for _, forbidden := range []string{"## Current Speaker", "Linked TeamForge user", "Alice likes tea", "Based in Berlin", "OTHER MEMBER SECRET", "<speaker_profile>"} {
 		if strings.Contains(p, forbidden) {
 			t.Errorf("group system prompt must not include per-turn/private speaker content %q", forbidden)
 		}
@@ -51,7 +51,7 @@ func TestCurrentSpeakerAbsentInDM(t *testing.T) {
 	_ = fake.SetProfile(ctx, "u1", "a1", "DM profile")
 
 	p := prompt.BuildSystemPromptFromDB(ctx, prompt.DBPromptParams{
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 		Memory:       fake,
 		UserID:       "u1",
 		AgentID:      "a1",

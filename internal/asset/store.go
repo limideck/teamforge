@@ -52,7 +52,7 @@ type Store struct {
 	log       *slog.Logger
 
 	// mu serializes local/authority transitions. The supported deployment is a
-	// single Stella replica; shared-authority multi-replica support will require
+	// single TeamForge replica; shared-authority multi-replica support will require
 	// object-version fencing before lifting that deployment ceiling.
 	mu sync.Mutex
 

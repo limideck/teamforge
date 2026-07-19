@@ -1,15 +1,15 @@
 ---
 title: CLI design rules
-description: Command-line interface conventions for Stella's stellad operator commands.
+description: Command-line interface conventions for TeamForge's stellad operator commands.
 ---
 
 > This is a **rule file** for contributors. When you add or change a `stellad`
-> command, read this page first and follow it. Stella follows the spirit of the
+> command, read this page first and follow it. TeamForge follows the spirit of the
 > [Command Line Interface Guidelines](https://github.com/cli-guidelines/cli-guidelines):
 > make commands predictable, scriptable, composable, and kind to humans using a
 > terminal at 2 a.m.
 
-Stella has one binary: `stellad`. It owns server startup, background service
+TeamForge has one binary: `stellad`. It owns server startup, background service
 management, upgrades, bootstrap utilities, and database maintenance. It is not a
 human chat client and not an agent integration surface. Agent capabilities ship
 as native tools via x-agent-tool/toolgen with server-side identity; do not add
@@ -193,7 +193,7 @@ abc123    open      Fix scheduler retry
 Errors should be brief, specific, and actionable:
 
 ```text
-connect to Stella server: connection refused (start it with `stellad server`)
+connect to TeamForge server: connection refused (start it with `stellad server`)
 ```
 
 Bad errors leak implementation or force guesswork:
@@ -269,7 +269,7 @@ variables include:
 
 | Variable              | Purpose                                    |
 | --------------------- | ------------------------------------------ |
-| `STELLA_HOME`         | Stella home directory                      |
+| `STELLA_HOME`         | TeamForge home directory                      |
 | `STELLA_DATABASE_URL` | External PostgreSQL connection URL         |
 | `STELLA_VAULT_KEY`    | age secret key for daemon vault encryption |
 | `LOG_LEVEL`           | CLI logging verbosity (default `INFO`)     |
@@ -295,7 +295,7 @@ Pattern:
 If the server is required but unavailable, say how to fix it:
 
 ```text
-connect to Stella server: connection refused (start it with `stellad server`)
+connect to TeamForge server: connection refused (start it with `stellad server`)
 ```
 
 ## Logging and Verbosity
@@ -317,7 +317,7 @@ exit behavior as compatibility surfaces.
 - Prefer additive JSON fields; do not change field types.
 - Remove behavior only after checking docs, tests, and known callers.
 
-**Pre-launch exception.** Stella has not shipped a stable release yet, so there
+**Pre-launch exception.** TeamForge has not shipped a stable release yet, so there
 are no external scripts to protect. Until the first release, prefer full
 conformance over compatibility shims: rename commands to the correct shape and
 drop legacy aliases outright instead of keeping them around. After launch, the

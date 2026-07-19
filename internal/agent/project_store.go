@@ -222,7 +222,7 @@ func (s *ProjectStore) getOwned(ctx context.Context, userID, agentID, projectID 
 // it (a project is owned by the agent, #442, so it must live under the agent's
 // subdir of the user home). It resolves the process-global home once.
 func (s *ProjectStore) validateBaseDir(userID, agentID, baseDir string) error {
-	stellaHome := config.StellaHome()
+	stellaHome := config.TeamForgeHome()
 	if _, err := SetupUserWorkspace(stellaHome, userID, agentID); err != nil {
 		return ErrWorkspaceSetup
 	}
@@ -292,7 +292,7 @@ func (s *ProjectStore) Ensure(ctx context.Context, agentID, userID string) (stri
 	}
 	// Resolve the process-global home once so workspace setup and the project path
 	// cannot observe different generations of the mutable test seam.
-	stellaHome := config.StellaHome()
+	stellaHome := config.TeamForgeHome()
 	userHome, err := SetupUserWorkspace(stellaHome, userID, agentID)
 	if err != nil {
 		return "", err

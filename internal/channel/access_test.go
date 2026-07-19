@@ -105,7 +105,7 @@ func TestResolveAgentWithAuthFallbackFiltered(t *testing.T) {
 	stellaID := ts.stellaAgentID(t)
 	_ = ts.store.UpdateAgent(ctx, config.Agent{
 		ID:        stellaID,
-		Name:      "Stella",
+		Name:      "TeamForge",
 		Model:     "anthropic/claude-sonnet-4-6",
 		Workspace: "/tmp/stella",
 		Scope:     config.AgentScopeRestricted,

@@ -24,7 +24,7 @@ import (
 //
 // Best-effort: errors are logged, not returned.
 func CleanupOrphanedContainers(ctx context.Context, c *Client, stellaHome string) {
-	filters := mobyclient.Filters{}.Add("label", LabelStellaHome+"="+stellaHome)
+	filters := mobyclient.Filters{}.Add("label", LabelTeamForgeHome+"="+stellaHome)
 
 	list, err := c.api.ContainerList(ctx, mobyclient.ContainerListOptions{
 		All:     true,

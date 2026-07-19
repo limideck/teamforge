@@ -35,7 +35,7 @@ type changelogAPIList struct {
 
 func TestProfileChangelogProjectsLogicalKnowledgeActions(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	created := createKnowledgeAPI(t, env, agentID, "old knowledge")
 	rr := doRequest(t, env, http.MethodPatch, knowledgeItemPath(agentID, created.ID), map[string]string{"content": "new knowledge"})
@@ -90,7 +90,7 @@ func TestProfileChangelogProjectsLogicalKnowledgeActions(t *testing.T) {
 
 func TestProfileChangelogProjectsReflectReplaceManyAcrossMemoryVersions(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	predecessors, successor := createReflectKnowledgeReplacement(t, env, agentID)
 
 	logs, err := sqlc.New(env.db).ListMemoryChangelog(context.Background(), sqlc.ListMemoryChangelogParams{
@@ -131,7 +131,7 @@ func TestProfileChangelogProjectsReflectReplaceManyAcrossMemoryVersions(t *testi
 func TestProfileChangelogPagesPastNonQualifyingKnowledgeGroups(t *testing.T) {
 	t.Run("knowledge scope", func(t *testing.T) {
 		env := setupAdmin(t)
-		agentID := findStellaID(t, env)
+		agentID := findTeamForgeID(t, env)
 		predecessors, successor := createReflectKnowledgeReplacement(t, env, agentID)
 
 		entries := collectChangelogPages(t, env, agentID, "knowledge", 1)
@@ -140,7 +140,7 @@ func TestProfileChangelogPagesPastNonQualifyingKnowledgeGroups(t *testing.T) {
 
 	t.Run("all scopes", func(t *testing.T) {
 		env := setupAdmin(t)
-		agentID := findStellaID(t, env)
+		agentID := findTeamForgeID(t, env)
 		if rr := doRequest(t, env, http.MethodPatch, "/api/users/me/memories/"+agentID, map[string]string{"content": "profile before replacement"}); rr.Code != http.StatusOK {
 			t.Fatalf("set profile status = %d (body: %s)", rr.Code, rr.Body.String())
 		}
@@ -162,7 +162,7 @@ func TestProfileChangelogPagesPastNonQualifyingKnowledgeGroups(t *testing.T) {
 
 func TestProfileChangelogMergedKeysetHasNoGapOrDuplicateAtEqualTimestamps(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	if rr := doRequest(t, env, http.MethodPatch, "/api/users/me/memories/"+agentID, map[string]string{"content": "profile entry"}); rr.Code != http.StatusOK {
 		t.Fatalf("set profile status = %d (body: %s)", rr.Code, rr.Body.String())
@@ -216,7 +216,7 @@ func TestProfileChangelogMergedKeysetHasNoGapOrDuplicateAtEqualTimestamps(t *tes
 
 func TestProfileChangelogRejectsInvalidScopePageAndToken(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	for _, path := range []string{
 		changelogPath(agentID) + "?scope=fact",
@@ -259,7 +259,7 @@ func TestProfileChangelogRejectsInvalidScopePageAndToken(t *testing.T) {
 
 func TestProfileChangelogUnavailableManagerReturnsServiceUnavailable(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	profiles, _ := env.mem.(memory.ProfileStore)
 	changelog, _ := env.mem.(memory.ChangelogReader)
 	env.rebuild(t, func(d *server.Deps) {

@@ -68,6 +68,10 @@ func buildMemorySummarizer(store config.Store, providerStreamBuilder agent.Provi
 	}
 }
 
+// Compile-time guarantee that the concrete memory provider satisfies the
+// Searcher capability the federated retriever depends on.
+var _ memory.Searcher = (*memorylcm.Provider)(nil)
+
 func setupMemoryProvider(_ context.Context, memDB *pgxpool.Pool, store config.Store, providerStreamBuilder agent.ProviderStreamBuilder, embeddingSvc *embedding.Service) (memory.Provider, error) {
 	summarizer := buildMemorySummarizer(store, providerStreamBuilder)
 	// Guard the option on the concrete pointer: passing a typed-nil *Service as the

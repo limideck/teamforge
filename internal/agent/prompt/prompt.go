@@ -78,7 +78,7 @@ type DBPromptParams struct {
 	AgentID      string          // agent ID for profile lookup
 	GroupID      string          // group ID for group memory lookup (D4); mutually exclusive with UserID
 	GroupMemory  string          // pre-loaded group memory content; injected when non-empty
-	StellaHome   string
+	TeamForgeHome   string
 	AgentRoot    string
 	ProjectRoot  string // optional project root for local/project-attached runs
 	UserRoot     string // per-user writable root

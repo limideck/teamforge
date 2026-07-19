@@ -23,7 +23,7 @@ func offsetToken(offset int) string {
 
 func TestSessionContextItemsAndSummaryEndpoints(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	sessionID := "context-items-session"
 	now := time.Date(2026, 6, 10, 1, 0, 0, 0, time.UTC)
 	sm := env.mem.(memory.SessionManager)
@@ -91,7 +91,7 @@ func TestSessionContextItemsAndSummaryEndpoints(t *testing.T) {
 
 func TestSessionContextItemsFallbackUsesMessagePaging(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	sessionID := "context-items-fallback-session"
 	now := time.Date(2026, 6, 10, 2, 0, 0, 0, time.UTC)
 	sm := env.mem.(memory.SessionManager)
@@ -155,7 +155,7 @@ func TestSessionContextItemsFallbackUsesMessagePaging(t *testing.T) {
 
 func TestSessionSummaryCondensedAggregatesChildren(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	sessionID := "context-condensed-session"
 	now := time.Date(2026, 6, 10, 3, 0, 0, 0, time.UTC)
 	sm := env.mem.(memory.SessionManager)
@@ -229,7 +229,7 @@ func TestSessionSummaryCondensedAggregatesChildren(t *testing.T) {
 
 func TestSessionContextItemsPageTokenEdgeCases(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	sessionID := "context-token-session"
 	now := time.Date(2026, 6, 10, 4, 0, 0, 0, time.UTC)
 	sm := env.mem.(memory.SessionManager)
@@ -276,7 +276,7 @@ func TestSessionContextItemsPageTokenEdgeCases(t *testing.T) {
 
 func TestSessionContextItemsTenantIsolation(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	sessionID := "context-isolation-session"
 	now := time.Date(2026, 6, 10, 5, 0, 0, 0, time.UTC)
 	sm := env.mem.(memory.SessionManager)

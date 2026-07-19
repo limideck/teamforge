@@ -42,6 +42,7 @@ import (
 	"github.com/limideck/teamforge/internal/observability"
 	oauthserver "github.com/limideck/teamforge/internal/oidc"
 	"github.com/limideck/teamforge/internal/pluginhost"
+	"github.com/limideck/teamforge/internal/retriever"
 	"github.com/limideck/teamforge/internal/scheduler"
 	"github.com/limideck/teamforge/internal/server"
 	pkgchannel "github.com/limideck/teamforge/pkg/channel"
@@ -419,6 +420,30 @@ func runServer(ctx context.Context, s *setupResult, loginConfig oidc.LoginConfig
 	// send path degrades to 503 while CRUD stays available).
 	groupSvc := channel.NewGroupService(s.db, agentAccess, channel.NewRuntimeResolver(s.store), elStore, groupDispatcher)
 
+	// Federated retriever: a single interface over code, knowledge (recally),
+	// and long-term memory. User/session scope is resolved per call from the
+	// request context via authz.Identity.
+	codeIdx := newCodeIntelIndexer(s.db, s.embeddingSvc)
+	userIDFromCtx := func(ctx context.Context) (string, bool) {
+		ident, err := authz.FromContext(ctx)
+		if err != nil {
+			return "", false
+		}
+		return ident.UserID, true
+	}
+	sessionFromCtx := func(ctx context.Context) (memory.Session, bool) {
+		ident, err := authz.FromContext(ctx)
+		if err != nil {
+			return memory.Session{}, false
+		}
+		return memory.Session{UserID: ident.UserID, AgentID: ident.AgentID}, true
+	}
+	s.retriever = retriever.NewMultiRetriever(
+		retriever.NewCodeRetriever(codeIdx.Searcher()),
+		retriever.NewRecallyRetriever(s.recallySvc, userIDFromCtx),
+		retriever.NewMemoryRetriever(s.mem.(memory.Searcher), sessionFromCtx),
+	)
+
 	adminSrv, err := server.New(gctx, server.Deps{
 		Pinger:              s.db,
 		ChannelResolver:     channel.NewRuntimeResolver(s.store),
@@ -452,7 +477,7 @@ func runServer(ctx context.Context, s *setupResult, loginConfig oidc.LoginConfig
 		Scheduler:           s.schedulerSvc,
 		Goal:                s.goalSvc,
 		Workflow:            s.workflowSvc,
-		CodeIntel:           newCodeIntelIndexer(s.db, s.embeddingSvc),
+		CodeIntel:           codeIdx,
 		OIDC: server.OIDCDeps{
 			Providers:  oidcResult.Providers,
 			AuthSvc:    oidcResult.AuthSvc,
@@ -672,7 +697,7 @@ func runServer(ctx context.Context, s *setupResult, loginConfig oidc.LoginConfig
 	return waitErr
 }
 
-// normalizeRunErr maps a Stella-owned Run(ctx) component's shutdown error to
+// normalizeRunErr maps a TeamForge-owned Run(ctx) component's shutdown error to
 // nil: an orchestrated shutdown cancels the run context, so context.Canceled
 // from the loop is expected, not a failure. Any other error propagates to the
 // errgroup so it cancels peers and becomes the root error.
@@ -934,12 +959,12 @@ func newSemanticGroupArbiter(store config.Store, ph *pluginhost.Host) *channel.L
 }
 
 // newCodeIntelIndexer builds the shared code-intelligence indexer backed by
-// Stella's embedding.Service and a PostgreSQL (pgvector) store. When the
+// TeamForge's embedding.Service and a PostgreSQL (pgvector) store. When the
 // embedding lane is disabled the embedder reports unavailable and the indexer
 // degrades to BM25-only; persistence simply logs a warning on each index.
 func newCodeIntelIndexer(db *pgxpool.Pool, embSvc *embedding.Service) *codeintel.Indexer {
 	return codeintel.NewIndexerWithStore(
-		codeintel.NewStellaEmbedder(embSvc),
+		codeintel.NewTeamForgeEmbedder(embSvc),
 		codeintel.NewPGStore(db),
 		"",
 	)

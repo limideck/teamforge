@@ -88,7 +88,7 @@ func TestResolveSessionRequiresUserRoot(t *testing.T) {
 func TestSandboxProcessEnvLeavesHomeUnsetForDocker(t *testing.T) {
 	cfg := Config{
 		Paths: Paths{
-			StellaHome: "/stella",
+			TeamForgeHome: "/stella",
 			AgentRoot:  "/workspace/agent",
 			UserRoot:   "/workspace/agent/users/1",
 		},
@@ -102,8 +102,8 @@ func TestSandboxProcessEnvLeavesHomeUnsetForDocker(t *testing.T) {
 	if _, ok := env["HOME"]; ok {
 		t.Fatalf("HOME should not be set for docker backend; got %q", env["HOME"])
 	}
-	if got := env["STELLA_HOME"]; got != cfg.Paths.StellaHome {
-		t.Fatalf("STELLA_HOME = %q, want %q", got, cfg.Paths.StellaHome)
+	if got := env["STELLA_HOME"]; got != cfg.Paths.TeamForgeHome {
+		t.Fatalf("STELLA_HOME = %q, want %q", got, cfg.Paths.TeamForgeHome)
 	}
 }
 
@@ -215,7 +215,7 @@ func TestRunnerFilesystemPolicyUsesUserScopedTmp(t *testing.T) {
 func TestRunnerFilesystemPolicyGroupUsesGroupSubtree(t *testing.T) {
 	userData := filepath.Join("/stella", "users", "group-g7", "data")
 	paths := Paths{
-		StellaHome:    "/stella",
+		TeamForgeHome:    "/stella",
 		UserRoot:      "/stella/users/group-g7",
 		UserDataDir:   userData,
 		WorkspaceRoot: "/stella/users/group-g7/agents/a1",
@@ -242,7 +242,7 @@ func TestRunnerFilesystemPolicyGroupUsesGroupSubtree(t *testing.T) {
 func TestBuildSandboxEnv_vaultSecretsInjected(t *testing.T) {
 	cfg := Config{
 		Paths: Paths{
-			StellaHome: "/stella",
+			TeamForgeHome: "/stella",
 			AgentRoot:  "/workspace/agent",
 			UserRoot:   "/workspace/users/1",
 		},
@@ -272,8 +272,8 @@ func TestBuildSandboxEnv_vaultSecretsInjected(t *testing.T) {
 	}
 
 	// Runner var (STELLA_HOME) must override any same-named vault entry.
-	if got := env["STELLA_HOME"]; got != cfg.Paths.StellaHome {
-		t.Errorf("STELLA_HOME = %q, want %q (runner var must take precedence)", got, cfg.Paths.StellaHome)
+	if got := env["STELLA_HOME"]; got != cfg.Paths.TeamForgeHome {
+		t.Errorf("STELLA_HOME = %q, want %q (runner var must take precedence)", got, cfg.Paths.TeamForgeHome)
 	}
 }
 
@@ -282,7 +282,7 @@ func TestBuildSandboxEnv_vaultSecretsInjected(t *testing.T) {
 func TestBuildSandboxEnv_noVaultLoader(t *testing.T) {
 	cfg := Config{
 		Paths: Paths{
-			StellaHome: "/stella",
+			TeamForgeHome: "/stella",
 			AgentRoot:  "/workspace/agent",
 			UserRoot:   "/workspace/users/1",
 		},
@@ -298,8 +298,8 @@ func TestBuildSandboxEnv_noVaultLoader(t *testing.T) {
 		t.Fatalf("buildSandboxEnv: %v", err)
 	}
 
-	if got := env["STELLA_HOME"]; got != cfg.Paths.StellaHome {
-		t.Errorf("STELLA_HOME = %q, want %q", got, cfg.Paths.StellaHome)
+	if got := env["STELLA_HOME"]; got != cfg.Paths.TeamForgeHome {
+		t.Errorf("STELLA_HOME = %q, want %q", got, cfg.Paths.TeamForgeHome)
 	}
 }
 
@@ -309,7 +309,7 @@ func TestBuildSandboxEnv_noVaultLoader(t *testing.T) {
 func TestBuildSandboxEnv_OAuthBundleKeysStripped(t *testing.T) {
 	cfg := Config{
 		Paths: Paths{
-			StellaHome: "/stella",
+			TeamForgeHome: "/stella",
 			AgentRoot:  "/workspace/agent",
 			UserRoot:   "/workspace/users/1",
 		},
@@ -388,7 +388,7 @@ func TestBuildSandboxEnv_RuntimeOAuthEnvInjected(t *testing.T) {
 	secretValues := NewSessionSecretValues()
 	cfg := Config{
 		Paths: Paths{
-			StellaHome: "/stella",
+			TeamForgeHome: "/stella",
 			AgentRoot:  "/workspace/agent",
 			UserRoot:   "/workspace/users/1",
 		},
@@ -465,7 +465,7 @@ func TestBuildSandboxEnv_TokenInjectionErrorsAreSkipped(t *testing.T) {
 
 	cfg := Config{
 		Paths: Paths{
-			StellaHome: "/stella",
+			TeamForgeHome: "/stella",
 			AgentRoot:  "/workspace/agent",
 			UserRoot:   "/workspace/users/1",
 		},

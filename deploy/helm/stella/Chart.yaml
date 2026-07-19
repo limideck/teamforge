@@ -1,10 +1,10 @@
 apiVersion: v2
 name: stella
-description: Stella — a single-tenant, multi-user, multi-agent AI assistant platform. Single-replica production chart.
+description: TeamForge — a single-tenant, multi-user, multi-agent AI assistant platform. Single-replica production chart.
 type: application
 # Chart version — bump on chart changes, independent of the app version.
 version: 0.1.0
-# appVersion is metadata noting the Stella release this chart was developed
+# appVersion is metadata noting the TeamForge release this chart was developed
 # against. It is NOT the default image tag: the chart defaults image.tag to
 # "latest" (see stella.image / values.yaml) so a fresh install tracks the newest
 # published release. Pin image.tag or image.digest for reproducible deploys.

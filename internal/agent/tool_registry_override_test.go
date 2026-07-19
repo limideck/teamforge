@@ -26,7 +26,7 @@ func TestBuildToolRegistryAppliesToolOverrides(t *testing.T) {
 	home := t.TempDir()
 	reg, _, err := buildToolRegistry(ctx, runnerConfig{
 		Sandbox: sandbox.Config{Paths: sandbox.Paths{
-			StellaHome: home,
+			TeamForgeHome: home,
 			AgentRoot:  filepath.Join(home, "agents", "agent-1"),
 			UserRoot:   filepath.Join(home, "users", "user-1"),
 		}},

@@ -125,7 +125,7 @@ func (c *Coordinator) resolveMentionAgentsWithMembers(ctx context.Context, _ str
 		}
 		channelID, ok := c.botRegistry.ChannelIDForBot(platform, mentions[i].PlatformID)
 		if !ok {
-			// Registry miss: the mentioned platform id is not a Stella bot, or the
+			// Registry miss: the mentioned platform id is not a TeamForge bot, or the
 			// owning channel never registered its identity (e.g. the bot open_id
 			// fetch failed at startup). Left unresolved; decideResponders will fall
 			// back to semantic routing instead of suppressing the turn (#619).

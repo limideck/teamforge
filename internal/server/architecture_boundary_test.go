@@ -796,7 +796,7 @@ func TestWorkspaceHandlersStayTransportOnly(t *testing.T) {
 	forbiddenPkgs := map[string]map[string]bool{
 		localImportName(sessions.file, "github.com/limideck/teamforge/internal/agent"):         {"SetupUserWorkspace": true},
 		localImportName(sessions.file, "github.com/limideck/teamforge/internal/agent/sandbox"): {"UserDataViewFor": true, "WorkspaceViewFor": true},
-		localImportName(sessions.file, "github.com/limideck/teamforge/internal/config"):        {"StellaHome": true, "Store": true},
+		localImportName(sessions.file, "github.com/limideck/teamforge/internal/config"):        {"TeamForgeHome": true, "Store": true},
 		localImportName(sessions.file, "github.com/limideck/teamforge/internal/share"):         {"SafePath": true},
 		"os":       {"Stat": true, "ReadFile": true, "MkdirAll": true, "Remove": true, "RemoveAll": true, "Rename": true, "WriteFile": true},
 		"filepath": {"WalkDir": true, "Join": true, "Rel": true, "ToSlash": true, "Base": true, "Ext": true, "Clean": true},
@@ -988,7 +988,7 @@ func TestSystemPromptHandlerStaysTransportOnly(t *testing.T) {
 	forbiddenImports := map[string]map[string]bool{
 		localImportName(sessions.file, "github.com/limideck/teamforge/internal/agent"):        {"SetupUserWorkspace": true},
 		localImportName(sessions.file, "github.com/limideck/teamforge/internal/agent/prompt"): {"BuildSystemPromptFromDB": true},
-		localImportName(sessions.file, "github.com/limideck/teamforge/internal/config"):       {"StellaHome": true, "Agent": true, "Store": true},
+		localImportName(sessions.file, "github.com/limideck/teamforge/internal/config"):       {"TeamForgeHome": true, "Agent": true, "Store": true},
 		localImportName(sessions.file, "github.com/limideck/teamforge/internal/memory"):       {"SessionManager": true},
 		localImportName(sessions.file, "github.com/limideck/teamforge/internal/pluginhost"):   {"NewSkillStoreAdapter": true},
 		localImportName(sessions.file, "github.com/limideck/teamforge/internal/skills"):       {"BuildPromptSection": true},

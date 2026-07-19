@@ -1,9 +1,9 @@
-# Default values for the Stella chart.
-# Stella runs as a single replica (see the "Why only one replica?" section of
+# Default values for the TeamForge chart.
+# TeamForge runs as a single replica (see the "Why only one replica?" section of
 # the Kubernetes deployment docs). Values that have no safe default are left
 # empty and rejected at render time with an actionable message.
 
-# Stella does not support multiple replicas. This must be 1; any other value
+# TeamForge does not support multiple replicas. This must be 1; any other value
 # fails rendering. The Deployment strategy is hard-wired to Recreate and is not
 # configurable.
 replicaCount: 1
@@ -32,7 +32,7 @@ fullnameOverride: ""
 # a loopback. Required.
 baseURL: ""
 
-# Stella's required secrets are read from a Secret you create out-of-band. The
+# TeamForge's required secrets are read from a Secret you create out-of-band. The
 # chart only references it; it never creates or templates secret material.
 # Deliberate ceiling: no in-chart secret creation until a demo path needs it.
 secrets:
@@ -51,7 +51,7 @@ sandbox:
   #   local — bubblewrap isolation. EXPERIMENTAL: needs a cluster that permits
   #           unprivileged user namespaces. The chart adds no privileges and
   #           mounts no docker socket.
-  #   none  — no sandbox isolation. Agent tools run directly inside the Stella
+  #   none  — no sandbox isolation. Agent tools run directly inside the TeamForge
   #           pod. This does NOT disable agent tools; it removes their isolation.
   # The `docker` backend is intentionally unsupported here (no docker socket).
   backend: ""

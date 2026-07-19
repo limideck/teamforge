@@ -219,7 +219,7 @@ func TestUnlinkIdentityOtherUser(t *testing.T) {
 
 func TestProfileMemoryAPIWritesFactsBackedProfile(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	rr := doRequest(t, env, http.MethodPatch, "/api/users/me/memories/"+agentID, map[string]string{
 		"content": "Prefers concise answers in Chinese.",
@@ -255,7 +255,7 @@ func TestProfileMemoryAPIWritesFactsBackedProfile(t *testing.T) {
 
 func TestProfileSoulAPIWritesFactsBackedSoul(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	rr := doRequest(t, env, http.MethodPatch, "/api/users/me/soul/"+agentID, map[string]string{
 		"soul": "Be crisp and practical.",
@@ -291,7 +291,7 @@ func TestProfileSoulAPIWritesFactsBackedSoul(t *testing.T) {
 
 func TestProfileChangelogAPIReadsFactsBackedProfileAndSoul(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	if rr := doRequest(t, env, http.MethodPatch, "/api/users/me/memories/"+agentID, map[string]string{
 		"content": "Profile history entry from facts.",
@@ -337,7 +337,7 @@ func TestProfileChangelogAPIReadsFactsBackedProfileAndSoul(t *testing.T) {
 
 func TestProfileConstraintAPIWritesManualChangelogSource(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	rr := doRequest(t, env, http.MethodPost, "/api/users/me/memories/"+agentID+"/constraints", map[string]string{
 		"text": "Ask before deleting files.",
@@ -385,7 +385,7 @@ func TestProfileConstraintAPIWritesManualChangelogSource(t *testing.T) {
 
 func TestDeleteProfileMemoryResetsFactsAndConstraints(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	if rr := doRequest(t, env, http.MethodPatch, "/api/users/me/memories/"+agentID, map[string]string{
 		"content": "Profile to reset.",

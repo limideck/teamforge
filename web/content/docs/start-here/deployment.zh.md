@@ -71,11 +71,11 @@ stellad upgrade 0.50.0                             # 安装指定版本
 stellad upgrade --install-dir "$HOME/.local/bin"  # 自定义安装路径
 ```
 
-`stellad upgrade` 从 GitHub 获取稳定版本（默认最新，也可通过参数指定版本），下载与当前操作系统/架构匹配的安装包并显示下载进度，并默认替换当前正在运行的 `stellad` 二进制文件。如果目标目录不可写，请用具备对应系统权限的用户重新运行，或使用 `--install-dir` 指定其他目录。如果二进制文件被锁定或显示 busy，请先停止正在运行的 Stella 进程或服务，再重试。
+`stellad upgrade` 从 GitHub 获取稳定版本（默认最新，也可通过参数指定版本），下载与当前操作系统/架构匹配的安装包并显示下载进度，并默认替换当前正在运行的 `stellad` 二进制文件。如果目标目录不可写，请用具备对应系统权限的用户重新运行，或使用 `--install-dir` 指定其他目录。如果二进制文件被锁定或显示 busy，请先停止正在运行的 TeamForge 进程或服务，再重试。
 
 ### 启用 Structured Reflect
 
-Reflect 写入器和生命周期 curator 是两个独立的启动时开关。每次修改模式后都需要重启 Stella。
+Reflect 写入器和生命周期 curator 是两个独立的启动时开关。每次修改模式后都需要重启 TeamForge。
 
 1. 先使用 `STELLA_REFLECT_MODE=legacy` 和 `STELLA_REFLECT_CURATOR_MODE=shadow`。Shadow 会扫描生产数据并记录候选数量、命中规则、耗时和错误，但不会修改 Knowledge 或 Skill。
 2. 至少完成一次完整 Shadow 扫描后，将 `STELLA_REFLECT_MODE` 改为 `structured`，curator 继续保持 `shadow`。检查 Fact/Skill 两条线的进度、模型调用、写入、no-op 和失败情况。
@@ -136,7 +136,7 @@ stellad service logs --follow
 sudo stellad service uninstall --system
 ```
 
-Unit 文件安装至 `/etc/systemd/system/stella.service`。
+Unit 文件安装至 `/etc/systemd/system/teamforge.service`。
 
 ## Docker
 
@@ -220,13 +220,13 @@ docker buildx build --platform linux/amd64,linux/arm64 -t stella .
 
 ## 受管部署
 
-当你在编排系统（Kubernetes 等）下运行 Stella 时，两个本地环境下的便利做法会变成陷阱：内嵌的单节点数据库，以及指向 pod 自身的 base URL。Docker 镜像默认拒绝前者（`STELLA_REQUIRE_EXTERNAL_DB=1`），对后者 Stella 会发出响亮的警告。
+当你在编排系统（Kubernetes 等）下运行 TeamForge 时，两个本地环境下的便利做法会变成陷阱：内嵌的单节点数据库，以及指向 pod 自身的 base URL。Docker 镜像默认拒绝前者（`STELLA_REQUIRE_EXTERNAL_DB=1`），对后者 TeamForge 会发出响亮的警告。
 
 在 Kubernetes 上部署请使用生产级 Helm chart，完整步骤见 [Kubernetes 部署指南](/docs/admin/kubernetes)；本节其余内容解释 chart 已为你配置好的那些概念。
 
 ### 三种 URL 角色
 
-Stella 使用三个不同的地址，务必区分：
+TeamForge 使用三个不同的地址，务必区分：
 
 | 变量                | 角色                                                                                                         |
 | ------------------- | ------------------------------------------------------------------------------------------------------------ |
@@ -240,9 +240,9 @@ Stella 使用三个不同的地址，务必区分：
 
 Docker 镜像设置了 `STELLA_REQUIRE_EXTERNAL_DB=1`：当 `STELLA_DATABASE_URL` 未设置时，启动会以可操作的错误快速失败，而不是在容器的临时文件系统上静默启动内嵌 PostgreSQL 集群——多副本时每个 pod 甚至会各建一套数据库。请将 `STELLA_DATABASE_URL` 指向带 `pgvector` 与 `pg_search` 的外部 PostgreSQL。若要有意在挂载持久卷的单容器中运行内嵌 PostgreSQL，设置 `STELLA_REQUIRE_EXTERNAL_DB=0`。
 
-上传的用户资产同样需要持久化。未配置 `STELLA_BLOB_S3_*` 时，`STELLA_HOME` 下的文件系统是单节点权威，必须挂载持久卷；配置 S3 兼容对象存储后，它成为共享权威，本地文件只作为 materialization。Stella 当前只开放单副本 Helm 拓扑；未来唯一的多副本拓扑会直接要求共享权威，而不是再引入一个可能与实际存储冲突的模式开关。
+上传的用户资产同样需要持久化。未配置 `STELLA_BLOB_S3_*` 时，`STELLA_HOME` 下的文件系统是单节点权威，必须挂载持久卷；配置 S3 兼容对象存储后，它成为共享权威，本地文件只作为 materialization。TeamForge 当前只开放单副本 Helm 拓扑；未来唯一的多副本拓扑会直接要求共享权威，而不是再引入一个可能与实际存储冲突的模式开关。
 
-loopback base URL 永远不是启动错误——通过 `localhost` 或 `kubectl port-forward` 访问 Stella 时它是合法的——但当配置了 OAuth/OIDC 登录时 Stella 会发出响亮警告，因为登录跳转会指回 pod 自身。部署 chart 应将 `STELLA_BASE_URL` 作为必填值：那一层才知道自己位于 ingress 之后。
+loopback base URL 永远不是启动错误——通过 `localhost` 或 `kubectl port-forward` 访问 TeamForge 时它是合法的——但当配置了 OAuth/OIDC 登录时 TeamForge 会发出响亮警告，因为登录跳转会指回 pod 自身。部署 chart 应将 `STELLA_BASE_URL` 作为必填值：那一层才知道自己位于 ingress 之后。
 
 ### 受管部署所需的环境变量
 
@@ -257,7 +257,7 @@ loopback base URL 永远不是启动错误——通过 `localhost` 或 `kubectl 
 
 ### 优雅停机与探针
 
-Stella 暴露两个供编排器使用的免鉴权基础设施端点：
+TeamForge 暴露两个供编排器使用的免鉴权基础设施端点：
 
 | 路径       | 含义                                                                                                                             |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -312,7 +312,7 @@ terminationGracePeriodSeconds: 200
 
 ## 沙箱后端
 
-将 Stella 运行在 Docker 容器中（见上文）与使用 Docker 作为 agent 工具执行的沙箱后端是两件独立的事。Stella 支持三种沙箱后端：`docker`、`local` 和 `none`。请参阅[沙箱指南](/docs/guides/sandbox)了解如何选择后端、配置 Docker 沙箱模式和排查常见问题。
+将 TeamForge 运行在 Docker 容器中（见上文）与使用 Docker 作为 agent 工具执行的沙箱后端是两件独立的事。TeamForge 支持三种沙箱后端：`docker`、`local` 和 `none`。请参阅[沙箱指南](/docs/guides/sandbox)了解如何选择后端、配置 Docker 沙箱模式和排查常见问题。
 
 ## 卷和数据
 
@@ -336,7 +336,7 @@ PostgreSQL 数据是唯一需要备份的关键数据。它包含所有配置、
 
 | 变量                             | 必需                      | 描述                                                                                                                   |
 | -------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `STELLA_HOME`                    | 否                        | Stella 主目录（默认 `~/.stella`）                                                                                      |
+| `STELLA_HOME`                    | 否                        | TeamForge 主目录（默认 `~/.stella`）                                                                                      |
 | `STELLA_DATABASE_URL`            | Docker 中必需；其他环境否 | 外部 PostgreSQL 连接 URL；Docker 之外不设置时使用 `STELLA_HOME` 下的内嵌集群                                           |
 | `STELLA_BASE_URL`                | 否¶                       | OAuth 回调与频道外链使用的公网 canonical URL；未设置时由绑定地址推导（loopback）                                       |
 | `STELLA_REQUIRE_EXTERNAL_DB`     | 否                        | `STELLA_DATABASE_URL` 未设置时快速失败而非启动内嵌 PostgreSQL；Docker 镜像默认设为 `1`，设 `0` 可在持久卷上运行内嵌 PG |

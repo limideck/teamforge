@@ -811,7 +811,7 @@ export function CredentialsPage() {
 
       {spFlow && (
         <div className="rounded-lg border border-info/36 bg-info/8 p-3 text-xs">
-          <p className="font-semibold">{t("credentials.oauth.authorizeStella")}</p>
+          <p className="font-semibold">{t("credentials.oauth.authorizeTeamForge")}</p>
           <a
             href={spFlow.verification_uri}
             target="_blank"

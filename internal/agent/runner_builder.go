@@ -82,7 +82,7 @@ func newRunnerFunc(cfg runnerBuilderConfig) NewRunnerFunc {
 			apiName = provID
 		}
 
-		stellaHome := config.StellaHome()
+		stellaHome := config.TeamForgeHome()
 		var (
 			userDir string
 			// projectValidateRoot is the per-(principal, agent) dir a project must
@@ -136,7 +136,7 @@ func newRunnerFunc(cfg runnerBuilderConfig) NewRunnerFunc {
 			pluginView, _ = cfg.SessionPluginViewBuilder(ctx)
 		}
 		promptBuild := pkgplugins.SystemPromptContext{
-			StellaHome:          config.StellaHome(),
+			TeamForgeHome:          config.TeamForgeHome(),
 			HomeDir:             homeDir,
 			AgentRoot:           cfg.Snap.Workspace,
 			ProjectRoot:         projectRoot,
@@ -187,7 +187,7 @@ func newRunnerFunc(cfg runnerBuilderConfig) NewRunnerFunc {
 			UserID:       promptUserID,
 			AgentID:      params.AgentID,
 			GroupID:      params.GroupID,
-			StellaHome:   config.StellaHome(),
+			TeamForgeHome:   config.TeamForgeHome(),
 			AgentRoot:    cfg.Snap.Workspace,
 			ProjectRoot:  projectRoot,
 			UserRoot:     userRoot,
@@ -205,7 +205,7 @@ func newRunnerFunc(cfg runnerBuilderConfig) NewRunnerFunc {
 			SandboxConfig:    cfg.Snap.Sandbox,
 			SandboxBackendFn: cfg.SandboxBackendFn,
 			Paths: sandbox.Paths{
-				StellaHome:  config.StellaHome(),
+				TeamForgeHome:  config.TeamForgeHome(),
 				AgentRoot:   cfg.Snap.Workspace,
 				UserRoot:    userRoot,
 				ProjectRoot: projectRoot,

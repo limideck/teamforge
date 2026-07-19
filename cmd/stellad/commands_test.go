@@ -131,7 +131,7 @@ func (commandTestStore) GetSetting(context.Context, string) (string, error)     
 func (commandTestStore) SetSetting(context.Context, string, string) error              { return nil }
 func (commandTestStore) Snapshot(context.Context, string) (*config.Snapshot, error)    { return nil, nil }
 
-func setupCommandTestStellaHome(t *testing.T) string {
+func setupCommandTestTeamForgeHome(t *testing.T) string {
 	t.Helper()
 	stellaHome := t.TempDir()
 	binDir := filepath.Join(stellaHome, "bin")
@@ -140,13 +140,13 @@ func setupCommandTestStellaHome(t *testing.T) string {
 	}
 	_ = binaries.EnsureTools(stellaHome)
 	t.Setenv("STELLA_HOME", stellaHome)
-	config.ResetStellaHome()
-	t.Cleanup(config.ResetStellaHome)
+	config.ResetTeamForgeHome()
+	t.Cleanup(config.ResetTeamForgeHome)
 	return stellaHome
 }
 
 func TestCLIUserSkillsDirUsesUserScope(t *testing.T) {
-	setupCommandTestStellaHome(t)
+	setupCommandTestTeamForgeHome(t)
 	db := dbtest.New(t)
 	store := cfgstore.NewDBStore(db)
 	ctx := context.Background()
@@ -166,7 +166,7 @@ func TestCLIUserSkillsDirUsesUserScope(t *testing.T) {
 	if err != nil {
 		t.Fatalf("cliUserSkillsDir: %v", err)
 	}
-	want := filepath.Join(config.StellaHome(), "users", "1", "data", ".agents", "skills")
+	want := filepath.Join(config.TeamForgeHome(), "users", "1", "data", ".agents", "skills")
 	if dir != want {
 		t.Fatalf("cliUserSkillsDir() = %q, want %q", dir, want)
 	}

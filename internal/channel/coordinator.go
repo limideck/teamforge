@@ -36,7 +36,7 @@ type channelAuthStore interface {
 // that channels previously called directly: user/agent resolution, session
 // management, command handling, account linking, and model/agent switching.
 // A per-session message queue ensures that only one chat turn runs at a time
-// per resolved Stella session; later messages are serialised in arrival order.
+// per resolved TeamForge session; later messages are serialised in arrival order.
 // userInvalidator is satisfied by *agent.PoolManager so the coordinator can
 // invalidate per-user runners after a /config update without importing PoolManager.
 type userInvalidator interface {
@@ -583,13 +583,13 @@ func (c *Coordinator) ResolveUserRoot(ctx context.Context, msg pkgchannel.Incomi
 		return "", fmt.Errorf("resolve user root: %w", err)
 	}
 	if rc.GroupID != "" {
-		dir, err := agent.SetupGroupWorkspace(config.StellaHome(), rc.GroupID, rc.AgentID)
+		dir, err := agent.SetupGroupWorkspace(config.TeamForgeHome(), rc.GroupID, rc.AgentID)
 		if err != nil {
 			return "", fmt.Errorf("setup group workspace: %w", err)
 		}
 		return dir, nil
 	}
-	userDir, err := agent.SetupUserWorkspace(config.StellaHome(), rc.User.ID, rc.AgentID)
+	userDir, err := agent.SetupUserWorkspace(config.TeamForgeHome(), rc.User.ID, rc.AgentID)
 	if err != nil {
 		return "", fmt.Errorf("setup user workspace: %w", err)
 	}

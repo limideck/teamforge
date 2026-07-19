@@ -50,7 +50,7 @@ type SkillView struct {
 //     (/opt/stella, /user, /workspace), so host roots map identically.
 func ResolveSkillView(ctx context.Context, cfg Config, paths Paths) SkillView {
 	backend := resolveBackendName(ctx, cfg)
-	systemSkillsHost := filepath.Join(paths.StellaHome, ".agents", "skills")
+	systemSkillsHost := filepath.Join(paths.TeamForgeHome, ".agents", "skills")
 	agentSkillsHost := agentSkillsDirHost(paths)
 	systemDBSkillsHost := systemDBSkillsDirHost(paths)
 	v := SkillView{
@@ -67,7 +67,7 @@ func ResolveSkillView(ctx context.Context, cfg Config, paths Paths) SkillView {
 	}
 	if isolatingBackend(backend) {
 		v.Isolated = true
-		v.SystemSkillsView = filepath.Join(pkgsandbox.MountStellaHome, ".agents", "skills")
+		v.SystemSkillsView = filepath.Join(pkgsandbox.MountTeamForgeHome, ".agents", "skills")
 		v.AgentSkillsView = pkgsandbox.MountAgentSkills
 		v.SystemDBSkillsView = pkgsandbox.MountSystemDBSkills
 		v.UserDataView = pkgsandbox.MountUserData

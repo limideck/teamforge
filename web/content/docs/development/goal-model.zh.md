@@ -3,7 +3,7 @@ title: Goal 模型
 description: 执行架构——一个递归的 Goal 抽象，配合派生式完成、分层验收契约与有界收敛循环，把工作迭代到正确，而非把前向流水线只跑一遍。
 ---
 
-本页是 Stella 如何调度并收敛工作的权威说明。执行核心是一个递归的 **Goal** 抽象：根
+本页是 TeamForge 如何调度并收敛工作的权威说明。执行核心是一个递归的 **Goal** 抽象：根
 goal 是用户的目标，子 goal 是它的子目标，同一个形状一路向下重复。完成是从每个
 goal 的验收契约*派生*出来的，不由 agent 断言；工作通过有界收敛循环迭代，直到被接受。
 
@@ -36,7 +36,7 @@ goal 的验收契约*派生*出来的，不由 agent 断言；工作通过有界
 
 整个模型就是一个**递归应用的深模块**。
 
-> Stella 调度 **goal**。Agent 通过 **attempt** 产出 **evidence**。系统拿 evidence 对照
+> TeamForge 调度 **goal**。Agent 通过 **attempt** 产出 **evidence**。系统拿 evidence 对照
 > goal 的 **acceptance contract** 评估，迭代直到 accepted / blocked / abandoned，并**只把
 > 已验收的 output** 暴露给依赖它的 goal。
 

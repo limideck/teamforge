@@ -21,7 +21,7 @@ func TestResolvePaths_resolvesSymlinks(t *testing.T) {
 
 	cfg := Config{
 		Paths: Paths{
-			StellaHome: t.TempDir(),
+			TeamForgeHome: t.TempDir(),
 			AgentRoot:  agentRoot,
 			UserRoot:   symlinkPath,
 		},
@@ -58,7 +58,7 @@ func TestResolvePaths_projectRootSymlink(t *testing.T) {
 
 	cfg := Config{
 		Paths: Paths{
-			StellaHome:  t.TempDir(),
+			TeamForgeHome:  t.TempDir(),
 			AgentRoot:   agentRoot,
 			UserRoot:    userRoot,
 			ProjectRoot: projectLink,

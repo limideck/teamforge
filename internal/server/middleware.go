@@ -203,7 +203,7 @@ func isAuthExempt(method, path string) bool {
 		return true
 	case method == http.MethodPost && path == "/oauth/token":
 		// OAuth2 token endpoint authenticates the client itself; it must NOT
-		// require a Stella user session. /oauth/authorize is deliberately NOT
+		// require a TeamForge user session. /oauth/authorize is deliberately NOT
 		// exempt -- it needs a logged-in user to render consent.
 		return true
 	case method == http.MethodPost && strings.HasPrefix(path, "/webhooks/"):

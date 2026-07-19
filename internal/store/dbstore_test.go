@@ -72,8 +72,8 @@ func TestSeed(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ListAgents: %v", err)
 	}
-	if len(agents) != 1 || agents[0].Name != "Stella" {
-		t.Errorf("expected 1 Stella agent, got %v", agents)
+	if len(agents) != 1 || agents[0].Name != "TeamForge" {
+		t.Errorf("expected 1 TeamForge agent, got %v", agents)
 	}
 	if !agents[0].Enabled {
 		t.Error("stella agent should be enabled")
@@ -495,10 +495,10 @@ func TestSnapshot(t *testing.T) {
 	_ = s.UpdateProvider(ctx, config.Provider{ID: anthropicID, Type: "anthropic", Name: "Anthropic", APIKey: "sk-test", Enabled: true})
 	_ = s.UpdateAgent(ctx, config.Agent{
 		ID:           stellaID,
-		Name:         "Stella",
+		Name:         "TeamForge",
 		Model:        "anthropic/claude-sonnet-4-6",
 		ModelStrong:  "anthropic/claude-opus-4-6",
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 		Workspace:    "/tmp/stella",
 		Sandbox: config.SandboxConfig{
 			Network: config.SandboxNetworkConfig{Mode: config.SandboxNetworkAllowAll},
@@ -534,7 +534,7 @@ func TestSnapshot(t *testing.T) {
 	if snap.APIKey != "sk-test" {
 		t.Errorf("APIKey = %q", snap.APIKey)
 	}
-	if snap.SystemPrompt != "You are Stella." {
+	if snap.SystemPrompt != "You are TeamForge." {
 		t.Errorf("SystemPrompt = %q", snap.SystemPrompt)
 	}
 	if snap.Runner.IdleTimeout != 30 {
@@ -565,7 +565,7 @@ func TestSnapshotResolvesUniqueProviderTypeAlias(t *testing.T) {
 	if err := s.CreateProvider(ctx, config.Provider{ID: "claude", Type: "anthropic", Name: "Claude", APIKey: "sk-claude"}); err != nil {
 		t.Fatalf("CreateProvider: %v", err)
 	}
-	if err := s.CreateAgent(ctx, config.Agent{ID: "stella", Name: "Stella", Model: "anthropic/claude-sonnet-4-6", Enabled: true}); err != nil {
+	if err := s.CreateAgent(ctx, config.Agent{ID: "stella", Name: "TeamForge", Model: "anthropic/claude-sonnet-4-6", Enabled: true}); err != nil {
 		t.Fatalf("CreateAgent: %v", err)
 	}
 

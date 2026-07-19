@@ -9,7 +9,7 @@ import (
 )
 
 // CredentialService manages local password credentials stored in auth_credential.
-// These credentials are used by Stella's local password login flow.
+// These credentials are used by TeamForge's local password login flow.
 type CredentialService struct {
 	store CredentialStore
 }

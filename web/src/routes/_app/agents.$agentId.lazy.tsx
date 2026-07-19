@@ -20,7 +20,7 @@ function AgentLayout() {
   const { data: projects = [] } = useQuery(agentProjectsOptions(agentId));
   const currentAgent = agents.find((agent) => agent.id === agentId);
   const currentProject = projects.find((project) => project.id === projectId);
-  const title = currentProject?.name ?? currentAgent?.name ?? "Stella";
+  const title = currentProject?.name ?? currentAgent?.name ?? "TeamForge";
 
   const handleAgentChange = (newAgentId: string) => {
     if (newAgentId !== agentId) {

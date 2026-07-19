@@ -151,7 +151,7 @@ func acceptHeader(format string) string {
 func (t *WebFetchTool) fetch(ctx context.Context, rawURL string, parsed *url.URL, format string) (fetchResult, error) {
 	resp, err := t.client.R().
 		SetContext(ctx).
-		SetHeader("User-Agent", "Mozilla/5.0 (compatible; Stella/1.0)").
+		SetHeader("User-Agent", "Mozilla/5.0 (compatible; TeamForge/1.0)").
 		SetHeader("Accept", acceptHeader(format)).
 		Get(rawURL)
 	if err != nil {

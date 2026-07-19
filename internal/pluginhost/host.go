@@ -554,7 +554,7 @@ func (h *Host) SystemPromptSections(ctx context.Context, build pkgplugins.System
 		section, err := reg.Build(ctx, pkgplugins.SystemPromptContext{
 			Platform:            h.platform(reg.PluginID),
 			State:               state,
-			StellaHome:          build.StellaHome,
+			TeamForgeHome:          build.TeamForgeHome,
 			HomeDir:             build.HomeDir,
 			AgentRoot:           build.AgentRoot,
 			ProjectRoot:         build.ProjectRoot,

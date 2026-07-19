@@ -2,17 +2,17 @@
 title: CLI and native agent tools
 ---
 
-> This section is for developers contributing to Stella.
+> This section is for developers contributing to TeamForge.
 
 ## Overview
 
 `stellad server` is the only process that opens PostgreSQL, writes server-owned
-files, fetches feeds, or mutates Stella state. Human surfaces call the server over
+files, fetches feeds, or mutates TeamForge state. Human surfaces call the server over
 HTTP; agent surfaces call native built-in tools that run server-side with an
 `authz.Identity` facade.
 
-The old sandbox pattern is gone: the sandbox image does not ship a Stella CLI,
-and Stella no longer injects scoped bearer tokens into agent sessions. Agents cannot
+The old sandbox pattern is gone: the sandbox image does not ship a TeamForge CLI,
+and TeamForge no longer injects scoped bearer tokens into agent sessions. Agents cannot
 authenticate to the HTTP API from inside the sandbox. Give agent capabilities as
 native tools instead.
 

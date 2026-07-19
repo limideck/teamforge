@@ -2,11 +2,11 @@
 title: Plugin System
 ---
 
-> This section is for developers contributing to Stella.
+> This section is for developers contributing to TeamForge.
 
 ## Overview
 
-Stella uses a compiled-in plugin system. Plugins are built into the `stellad` binary and registered at startup through Go package initialization.
+TeamForge uses a compiled-in plugin system. Plugins are built into the `stellad` binary and registered at startup through Go package initialization.
 
 The final public design is intentionally small:
 
@@ -41,7 +41,7 @@ Examples in the current tree:
 
 The host now has one public mental model instead of multiple overlapping registration APIs.
 
-That gives Stella:
+That gives TeamForge:
 
 - plugin-scoped access to host services
 - cleaner ownership boundaries
@@ -50,7 +50,7 @@ That gives Stella:
 
 ## Built-In Plugin Areas
 
-Stella ships built-in plugins across several areas:
+TeamForge ships built-in plugins across several areas:
 
 | Kind     | Examples                                 |
 | -------- | ---------------------------------------- |
@@ -63,16 +63,16 @@ Stella ships built-in plugins across several areas:
 
 ## Declared Capabilities
 
-Stella is single-tenant, multi-user, multi-agent: one deployment serves many users and agents, with no per-org partitioning.
+TeamForge is single-tenant, multi-user, multi-agent: one deployment serves many users and agents, with no per-org partitioning.
 
-The plugin `Platform` is **not** ambient — a plugin reaches only the host capabilities it declares in `PluginInfo.RequiredCapabilities`. The host grants exactly those, returns `nil` for anything undeclared, and validates at seal time that each declared capability is backed by an injected host service before a managed runtime starts. The old "every plugin sees every service" surface is gone. See [Platform API](/docs/extend-stella/platform) for the capability list and accessor contract.
+The plugin `Platform` is **not** ambient — a plugin reaches only the host capabilities it declares in `PluginInfo.RequiredCapabilities`. The host grants exactly those, returns `nil` for anything undeclared, and validates at seal time that each declared capability is backed by an injected host service before a managed runtime starts. The old "every plugin sees every service" surface is gone. See [Platform API](/docs/extend-teamforge/platform) for the capability list and accessor contract.
 
 ## Read The Plugin Docs
 
 The feature overview is intentionally short. For the actual plugin API and authoring model, use the dedicated plugin docs:
 
-- [Plugin Overview](/docs/extend-stella/overview)
-- [Create a Plugin](/docs/extend-stella/create-a-plugin)
-- [Capabilities](/docs/extend-stella/capabilities)
-- [Platform API](/docs/extend-stella/platform)
-- [Examples](/docs/extend-stella/examples)
+- [Plugin Overview](/docs/extend-teamforge/overview)
+- [Create a Plugin](/docs/extend-teamforge/create-a-plugin)
+- [Capabilities](/docs/extend-teamforge/capabilities)
+- [Platform API](/docs/extend-teamforge/platform)
+- [Examples](/docs/extend-teamforge/examples)

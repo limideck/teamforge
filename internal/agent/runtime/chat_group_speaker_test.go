@@ -79,7 +79,7 @@ func TestRuntimeChatGroupSpeakerContextInjectedIntoModelMessageOnly(t *testing.T
 	out := make(chan Event, 10)
 	rt.chat(
 		memory.WithGroupSeq(context.Background(), 1),
-		out, info, "hi Stella",
+		out, info, "hi TeamForge",
 		chatOptions{currentSpeaker: memory.CurrentSpeaker{UserID: "alice", DisplayName: "Alice"}, hasSpeaker: true},
 	)
 	for range out { //nolint:revive // drain
@@ -93,7 +93,7 @@ func TestRuntimeChatGroupSpeakerContextInjectedIntoModelMessageOnly(t *testing.T
 		t.Fatalf("model message type = %T, want ai.UserMessage", modelMessages[0])
 	}
 	modelText := flattenRuntimeUserMessage(modelMsg)
-	for _, want := range []string{"<current_speaker>", "Name: Alice", "Linked Stella user: yes", "hi Stella"} {
+	for _, want := range []string{"<current_speaker>", "Name: Alice", "Linked TeamForge user: yes", "hi TeamForge"} {
 		if !strings.Contains(modelText, want) {
 			t.Fatalf("model message missing %q:\n%s", want, modelText)
 		}
@@ -106,7 +106,7 @@ func TestRuntimeChatGroupSpeakerContextInjectedIntoModelMessageOnly(t *testing.T
 	if !ok {
 		t.Fatalf("stored first message = %T, want ai.UserMessage", mem.messages[0])
 	}
-	if storedUser.Content != "hi Stella" {
+	if storedUser.Content != "hi TeamForge" {
 		t.Fatalf("stored user content = %#v, want original message", storedUser.Content)
 	}
 }

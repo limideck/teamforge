@@ -1,9 +1,9 @@
 ---
 title: Kubernetes
-description: 使用生产级 Helm chart 在 Kubernetes 上部署 Stella。
+description: 使用生产级 Helm chart 在 Kubernetes 上部署 TeamForge。
 ---
 
-Stella 在 `deploy/helm/stella` 提供了一个 Helm chart，用于在 Kubernetes 上运行单个
+TeamForge 在 `deploy/helm/stella` 提供了一个 Helm chart，用于在 Kubernetes 上运行单个
 生产实例。它刻意做了强约束：单副本、外部 PostgreSQL、给 `STELLA_HOME` 挂持久卷、
 健康探针，以及两阶段优雅摘流。**不支持多副本** —— 参见
 [为什么只能单副本？](#why-only-one-replica)。
@@ -11,7 +11,7 @@ Stella 在 `deploy/helm/stella` 提供了一个 Helm chart，用于在 Kubernete
 ## 前置条件
 
 - 一个 Kubernetes 集群（1.23+）和 `helm` 3。
-- **外部 PostgreSQL。** 容器内 Stella 拒绝使用内嵌数据库。你需要一台可达的
+- **外部 PostgreSQL。** 容器内 TeamForge 拒绝使用内嵌数据库。你需要一台可达的
   PostgreSQL，装有 `pgvector` 与 `pg_search` 扩展，并拿到连接串（DSN）。
 - **一个 vault key。** 用 `stellad vault keygen`（或 `age-keygen`）生成。它加密密钥、
   OAuth token 和 bearer token；每次重启都必须使用同一个 key。
@@ -31,7 +31,7 @@ kubectl -n stella create secret generic stella-secrets \
   --from-literal=STELLA_DATABASE_URL='postgres://user:pass@postgres.example.com:5432/stella?sslmode=require'
 ```
 
-Secret 里默认的 key 名（`STELLA_VAULT_KEY`、`STELLA_DATABASE_URL`）与 Stella 读取的
+Secret 里默认的 key 名（`STELLA_VAULT_KEY`、`STELLA_DATABASE_URL`）与 TeamForge 读取的
 环境变量一致，无需额外映射。若必须用不同的 key 名，设置 `secrets.keys.vaultKey`
 和 `secrets.keys.databaseURL`。
 
@@ -140,11 +140,11 @@ chart 通过 typed values 管理的变量在 `extraEnv` 里会被**拒绝**（`S
 ## 沙箱后端 {#sandbox-backend}
 
 `sandbox.backend` 必填且无默认值。它决定 agent 运行的工具（`bash`、文件编辑）如何与
-Stella 进程隔离。本 chart 支持两种后端；`docker` 后端刻意不支持（它需要挂载 Docker
+TeamForge 进程隔离。本 chart 支持两种后端；`docker` 后端刻意不支持（它需要挂载 Docker
 socket）。
 
 - **`local`**（推荐）—— bubblewrap 隔离。工具进程运行在自己独立的 user、PID、mount
-  namespace 里，且 Stella 进程的环境变量被擦除，因此读不到它的密钥。**在 Kubernetes
+  namespace 里，且 TeamForge 进程的环境变量被擦除，因此读不到它的密钥。**在 Kubernetes
   上属实验性：** 依赖集群允许 _非特权 user namespace_（bubblewrap 会调用
   `unshare(2)`）。chart 不加任何特权 securityContext，也不挂 Docker socket，并把 pod
   的 seccomp profile 默认设为 `RuntimeDefault`。若工具报 `bwrap:` / `unshare` /
@@ -152,9 +152,9 @@ socket）。
   的默认 profile 会拦掉 bubblewrap 的 namespace 系统调用）；若还不够，再把集群/节点改成
   允许非特权 user namespace —— 在多用户部署上不要用切到 `none` 来绕过。
 - **`none`** —— 无隔离。`none` 不会禁用 agent 工具；它让工具以同一用户、同一进程
-  namespace 直接在 Stella pod 内运行。
+  namespace 直接在 TeamForge pod 内运行。
 
-  > **`none` 会把部署密钥暴露给 agent 代码。** 没有进程隔离，工具可以读取 Stella
+  > **`none` 会把部署密钥暴露给 agent 代码。** 没有进程隔离，工具可以读取 TeamForge
   > 进程的环境变量（如 `/proc/1/environ`），拿到 `STELLA_VAULT_KEY`——解密**每一个
   > 用户**密钥与 token 的主密钥——以及 `STELLA_DATABASE_URL`。`secretKeyRef` 和
   > `extraEnv` 防护都挡不住这条路径。只有当每个能驱动 agent 的用户都完全可信时
@@ -167,7 +167,7 @@ socket）。
 
 ## 为什么只能单副本？ {#why-only-one-replica}
 
-chart 写死了 `replicaCount: 1` 与 `strategy: Recreate`。Stella 不是无状态的：一次
+chart 写死了 `replicaCount: 1` 与 `strategy: Recreate`。TeamForge 不是无状态的：一次
 多副本就绪度审计发现三类状态，一旦跑起第二个 pod 立刻出错。
 
 - **IM 通道在每个副本上全量启动。** 每个 pod 各自启动所有已配置的
@@ -195,7 +195,7 @@ chart 不提供 HPA（对有状态单副本自动扩缩不安全），也不提�
 
 ## 优雅停机 {#graceful-shutdown}
 
-收到 `SIGTERM` 后 Stella 走两阶段摘流：`/readyz` 翻成 `503`，在
+收到 `SIGTERM` 后 TeamForge 走两阶段摘流：`/readyz` 翻成 `503`，在
 `STELLA_HTTP_SHUTDOWN_TIMEOUT` 内排空在途 HTTP 请求，再在
 `STELLA_RIVER_SOFT_STOP_TIMEOUT` 内排空后台任务。chart 从 `shutdown.*` values
 渲染这些值，并校验 grace period 覆盖整个摘流：
@@ -221,7 +221,7 @@ terminationGracePeriodSeconds >=
 启动并通过 startup probe 期间。
 
 - **先备份。** 升级前对 PostgreSQL 做快照（`pg_dump`）并备份 `STELLA_HOME` 的 PVC。
-  Stella 启动时会自动应用待执行的数据库迁移。
+  TeamForge 启动时会自动应用待执行的数据库迁移。
 - **`helm rollback` 只回滚 workload，不回滚数据库。** 把 chart 回滚到旧镜像不会撤销
   新版本已经应用的迁移。若必须跨迁移回滚，请一并从备份恢复数据库。
 
@@ -248,7 +248,7 @@ chart 创建的 PVC 名字派生自 release/chart 名。安装后不要改
 
 ## 网络出站
 
-Stella 需要出站访问：
+TeamForge 需要出站访问：
 
 - **PostgreSQL** —— 你的外部数据库（通常 `5432`）。
 - **LLM provider API** —— Anthropic、OpenAI，或你配置的任意 provider。

@@ -96,7 +96,7 @@ func (b *Bot) fetchTenantProfile(ctx context.Context, openID string) *TenantProf
 	return profile
 }
 
-// maybeAutoProvision provisions an Stella user for the sender if auto-provisioning
+// maybeAutoProvision provisions an TeamForge user for the sender if auto-provisioning
 // is enabled and the sender belongs to the configured tenant.
 //
 // tenantKey is the sender's tenant key from the event (empty string if unavailable,
@@ -152,7 +152,7 @@ func (b *Bot) maybeAutoProvision(ctx context.Context, openID, unionID, tenantKey
 	}
 
 	// Refuse to provision with an empty external ID: every user missing union_id
-	// would be stored as (feishu, "") and resolve to the same Stella account.
+	// would be stored as (feishu, "") and resolve to the same TeamForge account.
 	if unionID == "" {
 		logger().Warn("auto-provision: skipping user with empty union_id", "open_id", openID)
 		return

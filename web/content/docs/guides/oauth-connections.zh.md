@@ -2,11 +2,11 @@
 title: OAuth 连接
 ---
 
-你可以连接 GitHub 和飞书/Lark 账号，让 Stella 代你使用这些服务。连接后，Stella 可以直接运行 `gh` 和 `lark-cli` 命令——无需每次会话手动登录。
+你可以连接 GitHub 和飞书/Lark 账号，让 TeamForge 代你使用这些服务。连接后，TeamForge 可以直接运行 `gh` 和 `lark-cli` 命令——无需每次会话手动登录。
 
 ## OAuth 连接的作用
 
-当你连接一个服务时，Stella 会安全地存储访问令牌，并将其注入每个代理会话。这意味着 Stella 可以：
+当你连接一个服务时，TeamForge 会安全地存储访问令牌，并将其注入每个代理会话。这意味着 TeamForge 可以：
 
 - 使用 `gh` 创建 GitHub issue、开 pull request、查询仓库
 - 使用 `lark-cli` 发送飞书/Lark 消息、查询日历、管理文档
@@ -17,18 +17,18 @@ title: OAuth 连接
 
 GitHub 开箱即用——不需要管理员设置。
 
-### 方式一：在聊天中让 Stella 操作
+### 方式一：在聊天中让 TeamForge 操作
 
-1. 告诉 Stella："连接我的 GitHub 账号。"
-2. Stella 会启动设备授权流程，给你一个 URL 和一次性验证码。
+1. 告诉 TeamForge："连接我的 GitHub 账号。"
+2. TeamForge 会启动设备授权流程，给你一个 URL 和一次性验证码。
 3. 在浏览器中打开 URL，输入验证码并授权。
-4. Stella 检测到授权后确认连接成功。
+4. TeamForge 检测到授权后确认连接成功。
 
 ### 方式二：使用Web UI
 
 1. 打开Web UI，进入**凭据**页面。
 2. 找到 **OAuth CLI Credentials**，点击 GitHub 旁边的**连接**。
-3. Stella 会显示一个 URL 和一次性验证码。
+3. TeamForge 会显示一个 URL 和一次性验证码。
 4. 在浏览器中打开 URL，输入验证码并授权。
 5. 授权完成后，状态会更新为已连接。
 
@@ -55,27 +55,27 @@ GitHub 开箱即用——不需要管理员设置。
 
 #### 连接你的账号
 
-步骤与 GitHub 相同——在聊天中让 Stella 操作，或使用Web UI的凭据页面。Stella 会引导你完成同样的设备授权流程。
+步骤与 GitHub 相同——在聊天中让 TeamForge 操作，或使用Web UI的凭据页面。TeamForge 会引导你完成同样的设备授权流程。
 
 ## 使用已连接的服务
 
-连接后，`gh` 和 `lark-cli` 命令在代理会话中直接可用。你可以这样问 Stella：
+连接后，`gh` 和 `lark-cli` 命令在代理会话中直接可用。你可以这样问 TeamForge：
 
 - "列出我仓库中的 open issue"
 - "用这些更改创建一个 pull request"
 - "在飞书的工程频道发一条消息"
 
-Stella 会在后台自动处理认证。
+TeamForge 会在后台自动处理认证。
 
 ## 故障排除
 
 ### 飞书/Lark 令牌过期
 
-飞书和 Lark 的令牌大约 2 小时后过期。Stella 会在令牌即将过期时自动刷新。如果你在会话中遇到认证错误，通过凭据页面重新连接或让 Stella 重新连接——下一条消息就会使用新令牌。
+飞书和 Lark 的令牌大约 2 小时后过期。TeamForge 会在令牌即将过期时自动刷新。如果你在会话中遇到认证错误，通过凭据页面重新连接或让 TeamForge 重新连接——下一条消息就会使用新令牌。
 
 ### 授权被重启中断
 
-如果 Stella 在你授权过程中重启了（你已经拿到 URL 但还没完成浏览器步骤），授权流程会丢失。重新开始连接流程即可——只需要一会儿。
+如果 TeamForge 在你授权过程中重启了（你已经拿到 URL 但还没完成浏览器步骤），授权流程会丢失。重新开始连接流程即可——只需要一会儿。
 
 ### GitHub 命令不工作
 

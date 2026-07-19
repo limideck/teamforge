@@ -2,7 +2,7 @@
 title: Architecture
 ---
 
-> This section is for developers contributing to Stella.
+> This section is for developers contributing to TeamForge.
 
 ## System Overview
 
@@ -121,7 +121,7 @@ The `/agent` slash command (handled by `AgentCommander`) lets users list enabled
 
 ## Providers
 
-LLM providers are plugin-based. Three built-in providers ship with Stella:
+LLM providers are plugin-based. Three built-in providers ship with TeamForge:
 
 | Provider          | API                  | Use Case                                                   |
 | ----------------- | -------------------- | ---------------------------------------------------------- |
@@ -216,11 +216,11 @@ type Channel interface {
 }
 ```
 
-Shared command logic for `/new`, `/compact`, `/abort`, and `/whoami` lives in the channel coordination layer, which each channel delegates to for the core logic. `/model` and `/agent` remain per-channel because they require platform-specific UI (Telegram uses inline keyboards; QQ, Feishu, and WeChat use text lists). Chat turns are serialized per resolved Stella session so overlapping channel messages cannot race the same session history; `/abort` cancels the currently running turn for that session.
+Shared command logic for `/new`, `/compact`, `/abort`, and `/whoami` lives in the channel coordination layer, which each channel delegates to for the core logic. `/model` and `/agent` remain per-channel because they require platform-specific UI (Telegram uses inline keyboards; QQ, Feishu, and WeChat use text lists). Chat turns are serialized per resolved TeamForge session so overlapping channel messages cannot race the same session history; `/abort` cancels the currently running turn for that session.
 
 ### Channel ingress ownership
 
-Stella supports one server replica ([#637](https://github.com/limideck/teamforge/issues/637)). The Helm chart enforces `replicaCount: 1` and a `Recreate` rollout, so managed channel bot pollers start unconditionally once their dependencies are wired. Running two `stellad` processes against the same channel configuration is unsupported: Telegram may return 409 and WeChat, QQ, or Feishu may duplicate delivery. Multi-replica channel ingress needs a complete offset and fencing design; a database lease alone is not that design.
+TeamForge supports one server replica ([#637](https://github.com/limideck/teamforge/issues/637)). The Helm chart enforces `replicaCount: 1` and a `Recreate` rollout, so managed channel bot pollers start unconditionally once their dependencies are wired. Running two `stellad` processes against the same channel configuration is unsupported: Telegram may return 409 and WeChat, QQ, or Feishu may duplicate delivery. Multi-replica channel ingress needs a complete offset and fencing design; a database lease alone is not that design.
 
 During graceful drain, `pluginHost.Quiesce` stops new channel polling while accepted work and notifier senders remain alive. Final `pluginHost.Stop` runs only after River drains, preserving outbound delivery for accepted work.
 

@@ -5,7 +5,7 @@ import "sync"
 // BotIdentityRegistry is an in-memory map from a bot's platform identity
 // (e.g., Telegram username) to the channel instance that owns that bot.
 // Adapters populate it at startup; the group dispatcher reads it to resolve
-// @-mentions to Stella agents.
+// @-mentions to TeamForge agents.
 type BotIdentityRegistry struct {
 	mu      sync.RWMutex
 	entries map[string]string // "platform\x00platformBotID" → channelID

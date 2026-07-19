@@ -41,7 +41,7 @@ type knowledgeAPIList struct {
 
 func TestKnowledgeAPIActiveCreateEditDeleteRemovedRestoreFlow(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	created := createKnowledgeAPI(t, env, agentID, "  remembers green tea  ")
 	if created.Content != "remembers green tea" || created.Source != "manual" || created.IsRestorable {
@@ -99,7 +99,7 @@ func TestKnowledgeAPIActiveCreateEditDeleteRemovedRestoreFlow(t *testing.T) {
 
 func TestKnowledgeAPIMapsManualAndReflectSources(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	manual := createKnowledgeAPI(t, env, agentID, "manual source")
 	reflectFact, err := memorywrite.CreateFact(context.Background(), env.db, sqlc.New(env.db), memory.FactWrite{
 		UserID: env.adminUser.ID, AgentID: agentID, Subject: memory.FactSubjectWorld, Content: "reflect source", Source: memory.SourceReflect,
@@ -120,7 +120,7 @@ func TestKnowledgeAPIMapsManualAndReflectSources(t *testing.T) {
 
 func TestKnowledgeAPIPatchRejectsMalformedAndBlankContent(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	created := createKnowledgeAPI(t, env, agentID, "original")
 
 	for name, body := range map[string]string{
@@ -171,7 +171,7 @@ func TestKnowledgePatchOpenAPIIncludesBadRequestResponse(t *testing.T) {
 func TestKnowledgeAPIFailsClosedForAuthenticationAgentAndRecordOwnership(t *testing.T) {
 	env := setupAdmin(t)
 	ctx := context.Background()
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	adminFact := createKnowledgeAPI(t, env, agentID, "admin-owned fact")
 
 	rr := doUnauthRequest(t, env.srv, http.MethodGet, knowledgeCollectionPath(agentID), nil)
@@ -215,7 +215,7 @@ func TestKnowledgeAPIFailsClosedForAuthenticationAgentAndRecordOwnership(t *test
 
 func TestKnowledgeAPIRejectsInvalidPaginationStateAndTokens(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	createKnowledgeAPI(t, env, agentID, "first")
 	createKnowledgeAPI(t, env, agentID, "second")
 
@@ -248,7 +248,7 @@ func TestKnowledgeAPIRejectsInvalidPaginationStateAndTokens(t *testing.T) {
 func TestKnowledgeAPIRestoreConflictExpiredAndReplacementStates(t *testing.T) {
 	t.Run("trimmed duplicate is conflict", func(t *testing.T) {
 		env := setupAdmin(t)
-		agentID := findStellaID(t, env)
+		agentID := findTeamForgeID(t, env)
 		removed := createKnowledgeAPI(t, env, agentID, "same content")
 		deleteKnowledgeAPI(t, env, agentID, removed.ID)
 		createKnowledgeAPI(t, env, agentID, "  same content  ")
@@ -261,7 +261,7 @@ func TestKnowledgeAPIRestoreConflictExpiredAndReplacementStates(t *testing.T) {
 
 	t.Run("exact deadline is gone", func(t *testing.T) {
 		env := setupAdmin(t)
-		agentID := findStellaID(t, env)
+		agentID := findTeamForgeID(t, env)
 		removed := createKnowledgeAPI(t, env, agentID, "expired content")
 		deleteKnowledgeAPI(t, env, agentID, removed.ID)
 		deadline := time.Now().UTC().Add(-memorywrite.KnowledgeRestoreWindow)
@@ -281,7 +281,7 @@ func TestKnowledgeAPIRestoreConflictExpiredAndReplacementStates(t *testing.T) {
 
 	t.Run("replacement is not restorable", func(t *testing.T) {
 		env := setupAdmin(t)
-		agentID := findStellaID(t, env)
+		agentID := findTeamForgeID(t, env)
 		original := createKnowledgeAPI(t, env, agentID, "old content")
 		rr := doRequest(t, env, http.MethodPatch, knowledgeItemPath(agentID, original.ID), map[string]string{"content": "new content"})
 		if rr.Code != http.StatusOK {

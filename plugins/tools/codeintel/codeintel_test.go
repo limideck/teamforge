@@ -46,7 +46,7 @@ func loadTools(t *testing.T) map[string]tools.Tool {
 	p.Register(fh)
 
 	build := pkgplugins.ToolContext{
-		Paths:   pkgplugins.ToolPaths{StellaHome: t.TempDir()},
+		Paths:   pkgplugins.ToolPaths{TeamForgeHome: t.TempDir()},
 		Runtime: sandbox.NopSession(),
 	}
 	out := make(map[string]tools.Tool)

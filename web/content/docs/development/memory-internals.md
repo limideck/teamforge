@@ -2,7 +2,7 @@
 title: Memory System Internals
 ---
 
-> This section is for developers contributing to Stella.
+> This section is for developers contributing to TeamForge.
 
 ## Provider Interface
 
@@ -105,7 +105,7 @@ This enables `profile_history`, `profile_rollback`, auditability, and versioned 
 
 Constraints are stored as a JSON array in `ctx_agent_memory.constraints`. Each entry has an ID, text, and creation timestamp.
 
-Constraints are intended for rules the user explicitly wants Stella to preserve, for example:
+Constraints are intended for rules the user explicitly wants TeamForge to preserve, for example:
 
 - "Ask before deleting files."
 - "Never run production database migrations unless I approve."
@@ -117,7 +117,7 @@ Reflect is explicitly instructed not to add, remove, or edit constraints. Normal
 
 Session snapshots prevent background memory updates from changing an active conversation mid-stream.
 
-On the first chat turn, Stella stores a frozen `ctx_agent_memory.version` in `memory_snapshots` for `(session_id, user_id, agent_id)`. On every turn, `runtime.Runtime` rebuilds the system prompt at that snapshot version and injects it with a per-run system override.
+On the first chat turn, TeamForge stores a frozen `ctx_agent_memory.version` in `memory_snapshots` for `(session_id, user_id, agent_id)`. On every turn, `runtime.Runtime` rebuilds the system prompt at that snapshot version and injects it with a per-run system override.
 
 Visibility rules:
 

@@ -1,6 +1,6 @@
 ---
 title: sqlc queries
-description: SQL query and code generation conventions for Stella's sqlc setup.
+description: SQL query and code generation conventions for TeamForge's sqlc setup.
 ---
 
 sqlc generates type-safe Go code from SQL queries. You write SQL, sqlc generates the Go.

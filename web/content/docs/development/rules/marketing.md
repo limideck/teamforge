@@ -1,11 +1,11 @@
 ---
 title: Marketing & positioning
-description: Positioning and copy rules for Stella marketing surfaces.
+description: Positioning and copy rules for TeamForge marketing surfaces.
 ---
 
-**Read this before writing any landing page, hero section, README opener, docs index, feature pitch, screenshot caption, social post, or release announcement.** Anything a prospective user reads _before_ they decide to try Stella is governed by this file. Reference docs, API specs, and in-app UI copy are not — those follow [`doc-style.md`](./doc-style.md) and [`web-design.md`](./web-design.md).
+**Read this before writing any landing page, hero section, README opener, docs index, feature pitch, screenshot caption, social post, or release announcement.** Anything a prospective user reads _before_ they decide to try TeamForge is governed by this file. Reference docs, API specs, and in-app UI copy are not — those follow [`doc-style.md`](./doc-style.md) and [`web-design.md`](./web-design.md).
 
-The source for these principles is field-tested app marketing practice, adapted to Stella's reality: a self-hosted, single-tenant, multi-user, multi-agent platform sold primarily to organizations.
+The source for these principles is field-tested app marketing practice, adapted to TeamForge's reality: a self-hosted, single-tenant, multi-user, multi-agent platform sold primarily to organizations.
 
 ## Audience priority
 
@@ -21,17 +21,17 @@ Do not write to "every person" or "every team." That is an imagined crowd, not a
 
 Before writing a headline, fill this in and keep it visible while you write:
 
-> Stella helps **\_\_\_ (who)**, when **\_\_\_ (in what moment)**, to solve **\_\_\_ (what problem)**.
+> TeamForge helps **\_\_\_ (who)**, when **\_\_\_ (in what moment)**, to solve **\_\_\_ (what problem)**.
 
 Enterprise default:
 
-> Stella helps **teams whose experts keep answering the same questions**, when **a teammate needs finance / HR / engineering help**, to solve it **without that teammate learning another internal system or interrupting the expert**.
+> TeamForge helps **teams whose experts keep answering the same questions**, when **a teammate needs finance / HR / engineering help**, to solve it **without that teammate learning another internal system or interrupting the expert**.
 
 If a headline doesn't trace back to a filled-in formula, it's decoration. Cut it.
 
 ## Translate features into value — the core rule
 
-Engineering describes Stella in feature language. Users don't buy features; they buy "what this does for me." Every feature claim must be translated to its value before it ships in marketing copy.
+Engineering describes TeamForge in feature language. Users don't buy features; they buy "what this does for me." Every feature claim must be translated to its value before it ships in marketing copy.
 
 | Feature layer (how we build it)                | Value layer (what the reader gets)                                                         |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -51,7 +51,7 @@ Banned on marketing surfaces unless immediately translated: `single-tenant`, `mu
 
 "Efficiency tool users" is not a person. "A new hire on day one asking the Feishu group how to file a reimbursement" is. Anchor copy to people you could actually point at:
 
-- **Scenario** — when do they reach for Stella? Put the feature inside a moment in their day. ("Monday morning, before standup, the Research agent has already summarized the weekend's RSS updates.")
+- **Scenario** — when do they reach for TeamForge? Put the feature inside a moment in their day. ("Monday morning, before standup, the Research agent has already summarized the weekend's RSS updates.")
 - **Emotion** — what feeling are they buying away? ("Stop being the person who answers the same onboarding question for the ninth time.")
 - **Identity** — who do they become by using it? ("A team that doesn't waste its smartest people on lookups.")
 
@@ -64,25 +64,25 @@ A visitor decides whether to keep reading in roughly one second. The hero (headl
 - The headline states a **value-layer outcome** for the primary audience, not a category label. "Your team's repeat questions don't need you" beats "Multi-agent AI platform."
 - The subhead names the **specific person and moment**.
 - The visual shows the **product doing the job in a real channel** (an agent answering in a Feishu/Telegram thread), not an abstract robot, a gradient, or a dashboard nobody can read.
-- One primary CTA. Verb-led. ("Start Stella", "Read the quickstart") — never "Learn more."
+- One primary CTA. Verb-led. ("Start TeamForge", "Read the quickstart") — never "Learn more."
 
 If you can't tell within one second who it's for and what they get, the hero has failed regardless of how correct the copy below it is.
 
 ## Match content type to product tonality
 
-There's no universally best format (deep-dive doc, problem-led demo, aesthetic shot, hook). What matters is fit with Stella's voice — **friendly, clear, direct; warmer than a terminal, never enterprise-formal** (see `web-design.md` "Voice"). No "leverage", no "synergy", no winking emoji. Pick the format that fits the channel, ship consistently, and let data — not taste — decide what to repeat.
+There's no universally best format (deep-dive doc, problem-led demo, aesthetic shot, hook). What matters is fit with TeamForge's voice — **friendly, clear, direct; warmer than a terminal, never enterprise-formal** (see `web-design.md` "Voice"). No "leverage", no "synergy", no winking emoji. Pick the format that fits the channel, ship consistently, and let data — not taste — decide what to repeat.
 
 When something works, don't use it once. Recombine it: same scenario × different role, same pain × different audience tier. Produce by multiplication.
 
-## Make Stella findable
+## Make TeamForge findable
 
 People search before they decide. Weave the terms a buyer would actually search — naturally, in headlines, body, and captions, not as a hashtag dump:
 
 - **Audience terms** — IT lead, ops team, small company, indie developer
 - **Scenario terms** — onboarding, reimbursement, candidate screening, code review, RSS digest
-- **Product terms** — Stella, and the names people give it ("Feishu AI bot", "self-hosted AI assistant")
+- **Product terms** — TeamForge, and the names people give it ("Feishu AI bot", "self-hosted AI assistant")
 - **Category terms** — self-hosted AI agent, open-source AI assistant, team AI coworker
-- **Competitor terms** — only where Stella genuinely wins; otherwise you're sending traffic to them
+- **Competitor terms** — only where TeamForge genuinely wins; otherwise you're sending traffic to them
 
 Not every page carries every term. More pages, wider coverage, higher odds of being found.
 

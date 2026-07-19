@@ -2,9 +2,9 @@
 title: OIDC Authentication
 ---
 
-Stella supports three login paths:
+TeamForge supports three login paths:
 
-1. **Local password** — Stella stores a bcrypt password and signs users in directly.
+1. **Local password** — TeamForge stores a bcrypt password and signs users in directly.
 2. **External OIDC** — one standard OpenID Connect identity provider such as Zitadel, Keycloak, Authentik, Auth0, Okta, or Azure AD.
 3. **OAuth login providers** — multiple provider buttons such as Feishu, Google, GitHub, or custom OAuth providers.
 
@@ -12,7 +12,7 @@ When external login is configured, the login page shows provider buttons that re
 
 ## Local password login
 
-When no external OIDC provider is configured (`OIDC_ISSUER_URL` is not set), Stella enables local email/password login. No OIDC issuer endpoints are exposed for local login; credential submission happens through Stella's JSON API and creates a Stella session directly.
+When no external OIDC provider is configured (`OIDC_ISSUER_URL` is not set), TeamForge enables local email/password login. No OIDC issuer endpoints are exposed for local login; credential submission happens through TeamForge's JSON API and creates a TeamForge session directly.
 
 The first user to register automatically becomes an admin. After that bootstrap account exists, local self-registration is closed by default. Set `LOCAL_PASSWORD_ALLOW_REGISTRATION=true` only when you want additional users to create their own local accounts.
 
@@ -30,7 +30,7 @@ The old `LOCAL_OIDC_ALLOW_REGISTRATION` and `LOCAL_OIDC_ALLOWED_EMAIL_DOMAINS` n
 - Local password login is protected by the password only.
 - `LOCAL_PASSWORD_ALLOWED_EMAIL_DOMAINS` only checks the submitted email string during registration. It is not email verification and does not affect existing-user login.
 - For production access control, prefer Feishu tenant allowlisting, Google/GitHub verified email allowlisting, or an external OIDC provider.
-- If Stella runs behind a reverse proxy and you want login rate limits to use the original client IP, set `STELLA_TRUSTED_PROXIES` to the proxy IPs or CIDR ranges. Without it, Stella ignores `X-Forwarded-For` and `X-Real-IP` for authentication rate limiting.
+- If TeamForge runs behind a reverse proxy and you want login rate limits to use the original client IP, set `STELLA_TRUSTED_PROXIES` to the proxy IPs or CIDR ranges. Without it, TeamForge ignores `X-Forwarded-For` and `X-Real-IP` for authentication rate limiting.
 
 ## External OIDC provider
 
@@ -51,7 +51,7 @@ Then start the server normally:
 stellad server
 ```
 
-The login page will show a **Sign in Zitadel** button. Clicking it starts the OIDC Authorization Code Flow with PKCE — no password is stored in Stella.
+The login page will show a **Sign in Zitadel** button. Clicking it starts the OIDC Authorization Code Flow with PKCE — no password is stored in TeamForge.
 
 ### Environment variables
 
@@ -68,7 +68,7 @@ When `OIDC_ISSUER_URL` is set, the external OIDC provider replaces local passwor
 
 ## OAuth login providers
 
-Use OAuth login when the provider is not a standard OIDC issuer, or when you want multiple login buttons on the same Stella instance. Stella includes presets for `github`, `google`, and `feishu`; custom providers can be added by supplying their authorization, token, and userinfo URLs.
+Use OAuth login when the provider is not a standard OIDC issuer, or when you want multiple login buttons on the same TeamForge instance. TeamForge includes presets for `github`, `google`, and `feishu`; custom providers can be added by supplying their authorization, token, and userinfo URLs.
 
 Enable providers with a comma-separated list:
 
@@ -92,7 +92,7 @@ AUTH_OAUTH_FEISHU_CLIENT_SECRET=your-feishu-app-secret
 AUTH_OAUTH_FEISHU_ALLOWED_TENANT_KEYS=tenant_key_from_feishu
 ```
 
-If `STELLA_BASE_URL` is set, Stella derives callback URLs automatically as `https://your-host/auth/callback/{provider}`. You can override each callback with `AUTH_OAUTH_{PROVIDER}_REDIRECT_URL`.
+If `STELLA_BASE_URL` is set, TeamForge derives callback URLs automatically as `https://your-host/auth/callback/{provider}`. You can override each callback with `AUTH_OAUTH_{PROVIDER}_REDIRECT_URL`.
 
 ### OAuth environment variables
 
@@ -107,7 +107,7 @@ If `STELLA_BASE_URL` is set, Stella derives callback URLs automatically as `http
 | `AUTH_OAUTH_{PROVIDER}_ALLOWED_TENANT_KEYS`    | Yes\*    | Allowed tenant keys; required for Feishu                                |
 | `AUTH_OAUTH_{PROVIDER}_REQUIRE_EMAIL_VERIFIED` | No       | For generic OAuth providers, require `email_verified`; default: `true`  |
 
-`ALLOWED_EMAIL_DOMAINS` or a provider-supported tenant allowlist is required for every OAuth provider. Google and GitHub use `ALLOWED_EMAIL_DOMAINS`; Feishu specifically requires `ALLOWED_TENANT_KEYS`. This prevents accidentally opening your Stella instance to any account from that provider.
+`ALLOWED_EMAIL_DOMAINS` or a provider-supported tenant allowlist is required for every OAuth provider. Google and GitHub use `ALLOWED_EMAIL_DOMAINS`; Feishu specifically requires `ALLOWED_TENANT_KEYS`. This prevents accidentally opening your TeamForge instance to any account from that provider.
 
 ### Feishu login
 
@@ -127,13 +127,13 @@ AUTH_OAUTH_FEISHU_CLIENT_SECRET=your-feishu-app-secret
 AUTH_OAUTH_FEISHU_ALLOWED_TENANT_KEYS=your_tenant_key
 ```
 
-Stella requests `contact:user.email:readonly` by default so it can fetch the user's email from Feishu. Feishu user email fields are directory data, not a live mailbox verification proof, so `AUTH_OAUTH_FEISHU_ALLOWED_TENANT_KEYS` is required. If Feishu does not return an email, Stella creates the account with a stable internal email like `union_id@tenant_key.feishu.local`. Email-domain allowlisting is useful as an extra filter, but if you enable it, Feishu must return a matching email.
+TeamForge requests `contact:user.email:readonly` by default so it can fetch the user's email from Feishu. Feishu user email fields are directory data, not a live mailbox verification proof, so `AUTH_OAUTH_FEISHU_ALLOWED_TENANT_KEYS` is required. If Feishu does not return an email, TeamForge creates the account with a stable internal email like `union_id@tenant_key.feishu.local`. Email-domain allowlisting is useful as an extra filter, but if you enable it, Feishu must return a matching email.
 
 #### Connecting Feishu tools
 
 Login requests only the identity scope (`contact:user.email:readonly`), so the login URL stays small and authentication is a single, fast consent. It does **not** grant access to Feishu tools.
 
-To use Feishu tools (documents, calendar, mail, etc.), connect the tool credential separately on the **Credentials** page — the Feishu provider shows a "connect to enable …" prompt naming the tools that depend on it — or by asking Stella in chat. See the [OAuth Connections](./oauth-connections) guide.
+To use Feishu tools (documents, calendar, mail, etc.), connect the tool credential separately on the **Credentials** page — the Feishu provider shows a "connect to enable …" prompt naming the tools that depend on it — or by asking TeamForge in chat. See the [OAuth Connections](./oauth-connections) guide.
 
 > Earlier releases merged tool scopes into the login request when the login and tool apps shared an App ID. That bundled 140+ Feishu scopes into one URL and tripped browser header limits (HTTP 431), so tool scopes are now always granted through the separate connect flow.
 
@@ -151,7 +151,7 @@ AUTH_OAUTH_ACME_USERINFO_URL=https://idp.example/oauth/userinfo
 AUTH_OAUTH_ACME_ALLOWED_EMAIL_DOMAINS=example.com
 ```
 
-Custom OAuth providers must return `email_verified: true` from the userinfo endpoint by default. If your provider is trusted but does not expose this claim, set `AUTH_OAUTH_{PROVIDER}_REQUIRE_EMAIL_VERIFIED=false`; Stella will still require the email domain allowlist.
+Custom OAuth providers must return `email_verified: true` from the userinfo endpoint by default. If your provider is trusted but does not expose this claim, set `AUTH_OAUTH_{PROVIDER}_REQUIRE_EMAIL_VERIFIED=false`; TeamForge will still require the email domain allowlist.
 
 ## Identity provider setup
 
@@ -169,7 +169,7 @@ Custom OAuth providers must return `email_verified: true` from the userinfo endp
 
 #### 2. Configure token settings
 
-By default, Zitadel does not include user profile claims (like `email`) in the ID token. Stella requires the `email` claim to identify users.
+By default, Zitadel does not include user profile claims (like `email`) in the ID token. TeamForge requires the `email` claim to identify users.
 
 In the application settings, go to the **Token** tab and enable:
 
@@ -184,7 +184,7 @@ If you want new users to be able to sign up through Zitadel's login page:
 1. Go to your Zitadel instance **Settings** > **Login Behavior and Security**.
 2. Enable **Self Registration**.
 
-When enabled, Zitadel shows a "Register" link on its login page. Users who register through Zitadel are automatically created in Stella on their first login.
+When enabled, Zitadel shows a "Register" link on its login page. Users who register through Zitadel are automatically created in TeamForge on their first login.
 
 #### 4. Configure scopes (optional)
 
@@ -206,20 +206,20 @@ OIDC_SCOPES=openid,email,profile,urn:zitadel:iam:org:project:id:zitadel:aud
 
 ### Other providers
 
-Any OIDC-compliant provider works. The only requirement is that the identity provider returns `email` and `email_verified: true` in the ID token — Stella rejects logins where email verification cannot be confirmed.
+Any OIDC-compliant provider works. The only requirement is that the identity provider returns `email` and `email_verified: true` in the ID token — TeamForge rejects logins where email verification cannot be confirmed.
 
 ## How accounts are linked
 
-When you log in through OIDC or OAuth, Stella links the account by the provider and subject identifier returned by that provider. Stella does not silently link a new external identity to an existing account just because the email address matches.
+When you log in through OIDC or OAuth, TeamForge links the account by the provider and subject identifier returned by that provider. TeamForge does not silently link a new external identity to an existing account just because the email address matches.
 
-- **Provider subject already linked** — Stella signs you in to that account. Your existing data (agents, conversations, vault secrets) is preserved.
-- **Provider subject not linked** — Stella creates a new account for you. The first user to register is automatically assigned the admin role; subsequent users get the regular user role.
+- **Provider subject already linked** — TeamForge signs you in to that account. Your existing data (agents, conversations, vault secrets) is preserved.
+- **Provider subject not linked** — TeamForge creates a new account for you. The first user to register is automatically assigned the admin role; subsequent users get the regular user role.
 
 Admins can manage users, roles, and explicit login identity links from **Settings > Users** in the web UI.
 
 ## Upgrading an existing installation
 
-Stella automatically copies your existing users and channel identities into the new auth tables on first startup. No manual migration is needed.
+TeamForge automatically copies your existing users and channel identities into the new auth tables on first startup. No manual migration is needed.
 
 To attach an external login to an existing account, create an explicit login identity link from **Settings > Users**. A matching email alone is not enough to link accounts automatically.
 

@@ -49,7 +49,7 @@ LOG_LEVEL_RIVER=DEBUG stellad server
 
 ### OpenTelemetry Mode
 
-Set `OTEL_EXPORTER_OTLP_ENDPOINT` to enable traces, logs, and metrics together, or use signal-specific exporter variables to enable only some signals. Metrics cover the HTTP server (request counts, durations) and the Go runtime (memory, GC, goroutines). If the backend does not support the logs service (e.g. Jaeger), Stella detects the first failure and silently disables log export. Stella delegates exporter configuration to the OpenTelemetry SDK, so standard OTel environment variables are supported:
+Set `OTEL_EXPORTER_OTLP_ENDPOINT` to enable traces, logs, and metrics together, or use signal-specific exporter variables to enable only some signals. Metrics cover the HTTP server (request counts, durations) and the Go runtime (memory, GC, goroutines). If the backend does not support the logs service (e.g. Jaeger), TeamForge detects the first failure and silently disables log export. TeamForge delegates exporter configuration to the OpenTelemetry SDK, so standard OTel environment variables are supported:
 
 | Environment Variable                 | Default                    | Description                                                                                                                                                                                               |
 | ------------------------------------ | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -119,7 +119,7 @@ stellad server
 
 Open `http://localhost:3000` (Grafana UI). Use **Explore → Tempo** for trace waterfalls and **Explore → Loki** for logs. If logs carry a `trace_id`, Grafana links them automatically.
 
-> **Working on Stella itself?** Skip the manual `docker run`. `mise run dev:docker` brings up the full `docker-compose.yml` stack — `stellad` plus an `otel-lgtm` sidecar with OTLP already wired to the `otel` service — using your locally built image. Grafana is available at `http://localhost:13413`. Stop it with `docker compose down`.
+> **Working on TeamForge itself?** Skip the manual `docker run`. `mise run dev:docker` brings up the full `docker-compose.yml` stack — `stellad` plus an `otel-lgtm` sidecar with OTLP already wired to the `otel` service — using your locally built image. Grafana is available at `http://localhost:13413`. Stop it with `docker compose down`.
 
 `grafana/otel-lgtm` is designed for local development — not production. For production deployments, use a dedicated OTel Collector or Grafana Alloy forwarding to standalone Loki, Tempo, and Mimir instances.
 
@@ -203,7 +203,7 @@ Sandbox startup is captured with `sandbox.*` spans so sandbox failures can be tr
 - JSON-RPC handshake
 - Session close or liveness loss reason
 
-These spans include Stella-specific attributes such as sandbox backend, source/destination roots, working directory, network mode, read-only bind count, and captured error type.
+These spans include TeamForge-specific attributes such as sandbox backend, source/destination roots, working directory, network mode, read-only bind count, and captured error type.
 
 ### HTTP Requests
 
@@ -258,7 +258,7 @@ Memory spans use stella-specific attributes:
 | `stella.memory.token_delta`   | Tokens saved by compaction (negative = reduction)                                |
 | `stella.memory.message_count` | Message count                                                                    |
 
-Sandbox lifecycle spans use these Stella-specific attributes:
+Sandbox lifecycle spans use these TeamForge-specific attributes:
 
 | Attribute                           | Description                                      |
 | ----------------------------------- | ------------------------------------------------ |

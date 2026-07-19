@@ -9,7 +9,7 @@ const translations = {
     heroTitle2: "for every",
     heroTitle3: "person",
     heroDescription:
-      "Stella gives every person an AI partner that remembers them, works through trusted tools, and shows up where they already chat.",
+      "TeamForge gives every person an AI partner that remembers them, works through trusted tools, and shows up where they already chat.",
     readTheDocs: "Read the docs",
     sourceOnGithub: "Source on GitHub",
     // Index - Conversation
@@ -19,10 +19,10 @@ const translations = {
       "Every user-agent relationship has its own memory. Your coding partner can learn how you work, while the same agent understands a teammate or family member on their own terms.",
     conversationLabel: "conversation",
     // Index - Features
-    featuresTitle: "Why Stella is different",
+    featuresTitle: "Why TeamForge is different",
     feature1Title: "Remembers each person",
     feature1Body:
-      "Memory is scoped per user per agent, so Stella understands different people differently without merging everyone into one profile.",
+      "Memory is scoped per user per agent, so TeamForge understands different people differently without merging everyone into one profile.",
     feature2Title: "Works through agents",
     feature2Body:
       "Create agents for coding, writing, operations, family routines, research, and support. Each agent can have its own role, tools, skills, schedules, and model.",
@@ -40,19 +40,19 @@ const translations = {
     capabilitiesSubtitle: "Everything you need, nothing you don't.",
     capSkills: "Skills",
     capSkillsDesc:
-      "Installable playbooks that teach Stella new workflows. Browse registries or write your own.",
+      "Installable playbooks that teach TeamForge new workflows. Browse registries or write your own.",
     capReading: "Reading assistant",
     capReadingDesc:
       "Save articles, subscribe to RSS feeds, get daily digests. Your personal library that summarizes everything.",
     capEmail: "Email",
     capEmailDesc:
-      "Read, send, and manage email through IMAP/SMTP. Stella handles your inbox from the conversation.",
+      "Read, send, and manage email through IMAP/SMTP. TeamForge handles your inbox from the conversation.",
     capVault: "Secrets vault",
     capVaultDesc:
       "Store API keys and tokens encrypted. Available at runtime, never exposed in conversations.",
     capOAuth: "OAuth connections",
     capOAuthDesc:
-      "Connect GitHub, Google, and other services. Stella acts on your behalf with proper authorization.",
+      "Connect GitHub, Google, and other services. TeamForge acts on your behalf with proper authorization.",
     capPlugins: "Plugins",
     capPluginsDesc:
       "Extend with custom code. Build integrations, add tools, or connect to internal services.",
@@ -64,10 +64,10 @@ const translations = {
       "Pre-built templates for coding, research, writing, and review. Create focused agents in seconds.",
     capNotifications: "Proactive notifications",
     capNotificationsDesc:
-      "Stella reaches out when something needs attention. Task done, job failed, or something you should know.",
+      "TeamForge reaches out when something needs attention. Task done, job failed, or something you should know.",
     capUsers: "Multi-user identity",
     capUsersDesc:
-      "Run one Stella for many people. Users get their own secrets, tasks, memories, and agent relationships.",
+      "Run one TeamForge for many people. Users get their own secrets, tasks, memories, and agent relationships.",
     capSandbox: "Sandboxed execution",
     capSandboxDesc:
       "Agents run tools inside explicit execution boundaries with per-agent workspace and network policy.",
@@ -75,27 +75,27 @@ const translations = {
     getStarted: "Give everyone an AI partner",
     getStartedBody: "Start locally, then add the people, agents, tools, and channels you need.",
     getStartedAlt: "Also available via go install and direct binary download.",
-    // Index - Meet Stella (used on About page)
-    meetStella: "Meet Stella",
-    meetStellaTitle: "A calm AI partner",
-    meetStellaBody1:
-      "Stella is more than a tool. She is a quiet, trustworthy partner designed for long-running relationships: a colleague at work, a manager for home routines, and a private assistant for personal projects.",
-    meetStellaBody2:
+    // Index - Meet TeamForge (used on About page)
+    meetTeamForge: "Meet TeamForge",
+    meetTeamForgeTitle: "A calm AI partner",
+    meetTeamForgeBody1:
+      "TeamForge is more than a tool. She is a quiet, trustworthy partner designed for long-running relationships: a colleague at work, a manager for home routines, and a private assistant for personal projects.",
+    meetTeamForgeBody2:
       "Built with real warmth and digital precision. Multi-user, memory-aware, tool-capable, and always composed.",
-    learnMoreAboutStella: "Learn more about Stella",
+    learnMoreAboutTeamForge: "Learn more about TeamForge",
     // About - Hero
     aboutHeroTitle1: "A quiet,",
     aboutHeroTitle2: "reliable",
     aboutHeroTitle3: "companion",
     aboutHeroDescription:
-      "Stella gives each person an AI partner with real warmth and digital precision. She remembers what matters, connects tools and channels, and stays quietly useful day after day.",
+      "TeamForge gives each person an AI partner with real warmth and digital precision. She remembers what matters, connects tools and channels, and stays quietly useful day after day.",
     // About - Traits
-    traitsTitle: "What defines Stella",
-    traitsIntro: "Stella is not another generic AI chatbot. She is a",
+    traitsTitle: "What defines TeamForge",
+    traitsIntro: "TeamForge is not another generic AI chatbot. She is a",
     traitsIntroBold: "calm digital companion",
     traitsIntroEnd: "— designed to be trustworthy, long-lasting, and aware of each user's context.",
     traitCalm: "Calm",
-    traitCalmDesc: "Quiet intelligence over loud marketing. Stella speaks with clarity, not hype.",
+    traitCalmDesc: "Quiet intelligence over loud marketing. TeamForge speaks with clarity, not hype.",
     traitTrustworthy: "Trustworthy",
     traitTrustworthyDesc:
       "Reliable and consistent. She remembers the right context for the right person and agent.",
@@ -104,17 +104,17 @@ const translations = {
       "Long-term context is a first-class feature, not an afterthought. Every user-agent relationship can build on its own history.",
     traitLocalFirst: "Local-first",
     traitLocalFirstDesc:
-      "Deploy Stella where you want, with your model keys, data, secrets, memories, and workspaces under your control.",
+      "Deploy TeamForge where you want, with your model keys, data, secrets, memories, and workspaces under your control.",
     traitCompanion: "Companion",
     traitCompanionDesc:
-      "Not a one-shot tool. Stella is designed for the long run: colleague, household manager, and private assistant.",
+      "Not a one-shot tool. TeamForge is designed for the long run: colleague, household manager, and private assistant.",
     traitElegant: "Elegant",
     traitElegantDesc:
       "Minimal and restrained. No clutter, no noise. Just the right amount of presence.",
     // About - Visual Identity
     visualIdentity: "Visual identity",
     visualIdentityIntro:
-      "Stella's look is intentional: a semi-realistic portrait that feels human but is clearly a brand character. She looks like someone real — but she is a digital assistant, and that distinction matters.",
+      "TeamForge's look is intentional: a semi-realistic portrait that feels human but is clearly a brand character. She looks like someone real — but she is a digital assistant, and that distinction matters.",
     idPalette: "Palette",
     idPaletteDetail:
       "Deep navy blue with champagne gold accents. Blue carries trust and calm; gold carries warmth and memory.",
@@ -134,7 +134,7 @@ const translations = {
     // About - Closing
     builtToStay: "Built to stay",
     builtToStayBody:
-      "Stella is not about making noise. She earns trust over time through dedicated memory, reliable assistance, and quiet presence. The kind of partner people keep coming back to.",
+      "TeamForge is not about making noise. She earns trust over time through dedicated memory, reliable assistance, and quiet presence. The kind of partner people keep coming back to.",
   },
   zh: {
     about: "关于",
@@ -144,7 +144,7 @@ const translations = {
     heroTitle2: "一个 AI",
     heroTitle3: "伙伴",
     heroDescription:
-      "Stella 为每个人提供一个会记住你、能使用可信工具做事、并出现在常用聊天工具里的 AI 伙伴。",
+      "TeamForge 为每个人提供一个会记住你、能使用可信工具做事、并出现在常用聊天工具里的 AI 伙伴。",
     readTheDocs: "阅读文档",
     sourceOnGithub: "GitHub 源码",
     memoryLabel: "专属记忆",
@@ -152,10 +152,10 @@ const translations = {
     memoryBody:
       "每个用户和每个 agent 之间都有专属记忆。你的编程伙伴可以学习你的工作方式，同一个 agent 也能以另一套上下文理解队友或家人。",
     conversationLabel: "对话",
-    featuresTitle: "Stella 的不同之处",
+    featuresTitle: "TeamForge 的不同之处",
     feature1Title: "记住每个人",
     feature1Body:
-      "记忆按用户和 agent 隔离，因此 Stella 对不同的人有不同理解，而不会把所有人合并成同一份画像。",
+      "记忆按用户和 agent 隔离，因此 TeamForge 对不同的人有不同理解，而不会把所有人合并成同一份画像。",
     feature2Title: "通过 agent 做事",
     feature2Body:
       "为编程、写作、运营、家庭事务、研究和支持创建不同 agent。每个 agent 都可以有自己的角色、工具、技能、定时任务和模型。",
@@ -168,15 +168,15 @@ const translations = {
     capabilitiesTitle: "内置能力",
     capabilitiesSubtitle: "你需要的都有，不需要的都没有。",
     capSkills: "技能",
-    capSkillsDesc: "可安装的工作流剧本，教 Stella 学习新流程。浏览注册表或自己编写。",
+    capSkillsDesc: "可安装的工作流剧本，教 TeamForge 学习新流程。浏览注册表或自己编写。",
     capReading: "阅读助手",
     capReadingDesc: "保存文章、订阅 RSS 源、获取每日摘要。你的个人图书馆，自动总结一切。",
     capEmail: "邮件",
-    capEmailDesc: "通过 IMAP/SMTP 阅读、发送和管理邮件。Stella 在对话中处理你的收件箱。",
+    capEmailDesc: "通过 IMAP/SMTP 阅读、发送和管理邮件。TeamForge 在对话中处理你的收件箱。",
     capVault: "密钥保险库",
     capVaultDesc: "加密存储 API 密钥和令牌。运行时可用，对话中不会暴露。",
     capOAuth: "OAuth 连接",
-    capOAuthDesc: "连接 GitHub、Google 等服务。Stella 以你的身份操作，具有正确的授权。",
+    capOAuthDesc: "连接 GitHub、Google 等服务。TeamForge 以你的身份操作，具有正确的授权。",
     capPlugins: "插件",
     capPluginsDesc: "用自定义代码扩展。构建集成、添加工具或连接内部服务。",
     capModels: "多供应商模型",
@@ -184,31 +184,31 @@ const translations = {
     capAgents: "专业智能体",
     capAgentsDesc: "预建编程、研究、写作和审查模板。几秒钟内创建专注的智能体。",
     capNotifications: "主动通知",
-    capNotificationsDesc: "需要你关注时 Stella 会主动联系你。任务完成、作业失败或你应该知道的事。",
+    capNotificationsDesc: "需要你关注时 TeamForge 会主动联系你。任务完成、作业失败或你应该知道的事。",
     capUsers: "多用户身份",
-    capUsersDesc: "一套 Stella 可以服务多人。每个用户都有自己的密钥、任务、记忆和 agent 关系。",
+    capUsersDesc: "一套 TeamForge 可以服务多人。每个用户都有自己的密钥、任务、记忆和 agent 关系。",
     capSandbox: "沙箱执行",
     capSandboxDesc: "agent 在明确的执行边界内运行工具，并拥有按 agent 配置的工作区和网络策略。",
     getStarted: "给每个人一个 AI 伙伴",
     getStartedBody: "先从本地开始，再加入你需要的用户、agent、工具和渠道。",
     getStartedAlt: "也支持 go install 和直接下载二进制文件。",
-    meetStella: "认识 Stella",
-    meetStellaTitle: "一位沉静的 AI 伙伴",
-    meetStellaBody1:
-      "Stella 不仅仅是一个工具。她是一位安静、值得信赖的长期伙伴：可以是工作里的同事、家庭事务的管家，也可以是个人项目的私人助手。",
-    meetStellaBody2: "融合真实温度与数字精确。多用户、记忆感知、能使用工具，并始终沉着。",
-    learnMoreAboutStella: "了解更多关于 Stella",
+    meetTeamForge: "认识 TeamForge",
+    meetTeamForgeTitle: "一位沉静的 AI 伙伴",
+    meetTeamForgeBody1:
+      "TeamForge 不仅仅是一个工具。她是一位安静、值得信赖的长期伙伴：可以是工作里的同事、家庭事务的管家，也可以是个人项目的私人助手。",
+    meetTeamForgeBody2: "融合真实温度与数字精确。多用户、记忆感知、能使用工具，并始终沉着。",
+    learnMoreAboutTeamForge: "了解更多关于 TeamForge",
     aboutHeroTitle1: "安静、",
     aboutHeroTitle2: "可靠的",
     aboutHeroTitle3: "伙伴",
     aboutHeroDescription:
-      "Stella 为每个人提供一个兼具真实温度与数字精确的 AI 伙伴。她记住重要信息，连接工具和渠道，日复一日地安静而有用。",
-    traitsTitle: "Stella 的特质",
-    traitsIntro: "Stella 不是另一个普通的 AI 聊天机器人。她是一位",
+      "TeamForge 为每个人提供一个兼具真实温度与数字精确的 AI 伙伴。她记住重要信息，连接工具和渠道，日复一日地安静而有用。",
+    traitsTitle: "TeamForge 的特质",
+    traitsIntro: "TeamForge 不是另一个普通的 AI 聊天机器人。她是一位",
     traitsIntroBold: "沉静的数字伙伴",
     traitsIntroEnd: "——值得信赖、持久陪伴，并理解每个用户的上下文。",
     traitCalm: "沉静",
-    traitCalmDesc: "安静的智慧胜过喧嚣的营销。Stella 以清晰而非炒作来表达。",
+    traitCalmDesc: "安静的智慧胜过喧嚣的营销。TeamForge 以清晰而非炒作来表达。",
     traitTrustworthy: "可信赖",
     traitTrustworthyDesc: "可靠而一致。她为正确的人和正确的 agent 记住正确的上下文。",
     traitMemoryAware: "记忆感知",
@@ -216,14 +216,14 @@ const translations = {
       "长期上下文是核心功能，而非事后补充。每组用户和 agent 的关系都可以建立在自己的历史之上。",
     traitLocalFirst: "本地优先",
     traitLocalFirstDesc:
-      "把 Stella 部署在你选择的地方，你的模型密钥、数据、记忆和工作区都由你掌控。",
+      "把 TeamForge 部署在你选择的地方，你的模型密钥、数据、记忆和工作区都由你掌控。",
     traitCompanion: "陪伴",
-    traitCompanionDesc: "不是一次性工具。Stella 为长期关系而设计：同事、家庭管家和私人助手。",
+    traitCompanionDesc: "不是一次性工具。TeamForge 为长期关系而设计：同事、家庭管家和私人助手。",
     traitElegant: "优雅",
     traitElegantDesc: "简约而克制。没有杂乱，没有噪音。恰到好处的存在感。",
     visualIdentity: "视觉形象",
     visualIdentityIntro:
-      "Stella 的外观是精心设计的：一幅半写实的肖像，既有人的感觉又明显是品牌角色。她看起来像一个真实的人——但她是数字助手，这种区分很重要。",
+      "TeamForge 的外观是精心设计的：一幅半写实的肖像，既有人的感觉又明显是品牌角色。她看起来像一个真实的人——但她是数字助手，这种区分很重要。",
     idPalette: "配色",
     idPaletteDetail: "深海军蓝搭配香槟金色调。蓝色承载信任与沉静；金色承载温暖与记忆。",
     idExpression: "表情",
@@ -238,7 +238,7 @@ const translations = {
     swatchCaption: "深海军蓝 + 香槟金",
     builtToStay: "为留下而生",
     builtToStayBody:
-      "Stella 不追求喧嚣。她通过专属记忆、可靠帮助和安静陪伴逐渐赢得信任。那种人们会一直回来找的伙伴。",
+      "TeamForge 不追求喧嚣。她通过专属记忆、可靠帮助和安静陪伴逐渐赢得信任。那种人们会一直回来找的伙伴。",
   },
 } as const;
 

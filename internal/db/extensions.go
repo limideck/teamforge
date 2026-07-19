@@ -81,9 +81,9 @@ func missingExtensionError(name string) error {
 	case "pg_search":
 		return fmt.Errorf("stella PostgreSQL runtime is missing extension %q. Expected runtime: %s. External PostgreSQL must install pg_search and set shared_preload_libraries='pg_search', then restart PostgreSQL", name, postgresRuntimeID)
 	case "vector":
-		return fmt.Errorf("stella PostgreSQL runtime is missing extension %q. Expected runtime: %s. External PostgreSQL must install pgvector before Stella starts", name, postgresRuntimeID)
+		return fmt.Errorf("stella PostgreSQL runtime is missing extension %q. Expected runtime: %s. External PostgreSQL must install pgvector before TeamForge starts", name, postgresRuntimeID)
 	default:
-		return fmt.Errorf("PostgreSQL extension %q is not available; install the extension files before starting Stella", name)
+		return fmt.Errorf("PostgreSQL extension %q is not available; install the extension files before starting TeamForge", name)
 	}
 }
 

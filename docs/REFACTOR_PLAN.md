@@ -1,8 +1,8 @@
 # TeamForge 重构计划（阶段二）
 
-> 接《INTEGRATION_DESIGN.md》阶段一。阶段一已把 Huginn 的混合检索引擎（BM25+HNSW）作为独立 `internal/codeintel/` 包接入 Stella，agent 工具 + REST API 共享内存索引，全项目编译通过。
+> 接《INTEGRATION_DESIGN.md》阶段一。阶段一已把 Huginn 的混合检索引擎（BM25+HNSW）作为独立 `internal/codeintel/` 包接入 TeamForge，agent 工具 + REST API 共享内存索引，全项目编译通过。
 >
-> 阶段二目标：**把"集成期临时拼接"升级为"平台级能力"**——持久化、产品化、架构统一。所有改动遵循 Stella 的工程规范（`web/content/docs/development/rules/`）：spec-first API、sqlc 查询、goose 迁移、AGENTS.md 约定。
+> 阶段二目标：**把"集成期临时拼接"升级为"平台级能力"**——持久化、产品化、架构统一。所有改动遵循 TeamForge 的工程规范（`web/content/docs/development/rules/`）：spec-first API、sqlc 查询、goose 迁移、AGENTS.md 约定。
 
 ---
 
@@ -11,9 +11,9 @@
 | #  | 债                                                    | 影响                                |
 | -- | ----------------------------------------------------- | ----------------------------------- |
 | T1 | 索引在内存，进程重启即丢                              | 每次重启需重新 `code_index`         |
-| T2 | HNSW 自管内存向量，未用 Stella 的 pgvector            | 与平台存储哲学冲突，无法跨实例/扩展 |
+| T2 | HNSW 自管内存向量，未用 TeamForge 的 pgvector            | 与平台存储哲学冲突，无法跨实例/扩展 |
 | T3 | 无符号图 / 影响分析                                   | agent 改文件前看不到依赖            |
-| T4 | embedder 默认 Ollama，未接 Stella `embedding.Service` | 配置割裂，无法复用平台 API key/回退 |
+| T4 | embedder 默认 Ollama，未接 TeamForge `embedding.Service` | 配置割裂，无法复用平台 API key/回退 |
 | T5 | HTTP 端点手写，非 spec-first                          | 违反 api/CLAUDE.md 规范             |
 | T6 | 无 DAG 委托 / 文件租约                                | 多 agent 并发改同一仓库有风险       |
 | T7 | `code_search` 仅返回文本 chunk，无引用溯源/可视化     | 用户体验弱                          |
@@ -22,8 +22,8 @@
 
 ## 1. 重构原则（约束）
 
-1. **存储统一走 PostgreSQL + pgvector**：Stella 已有 `vector(1536)` 表范式（`ctx_message_embedding` 等），代码智能向量复用同一模式，不引入第二套向量存储。
-2. **embedder 复用 `embedding.Service`**：通过阶段一已写的 `StellaEmbedder` 适配器，让 codeintel 直接吃 Stella 的 provider chain（API+local 回退、privacy 门控、配置热更新）。Ollama 仅作降级 fallback。
+1. **存储统一走 PostgreSQL + pgvector**：TeamForge 已有 `vector(1536)` 表范式（`ctx_message_embedding` 等），代码智能向量复用同一模式，不引入第二套向量存储。
+2. **embedder 复用 `embedding.Service`**：通过阶段一已写的 `TeamForgeEmbedder` 适配器，让 codeintel 直接吃 TeamForge 的 provider chain（API+local 回退、privacy 门控、配置热更新）。Ollama 仅作降级 fallback。
 3. **检索抽象统一**：把"代码检索 / 知识检索 / 记忆检索"收敛到一个 `Retriever` 接口，按场景路由。阶段一 HNSW 内存索引降级为"热缓存层"，pgvector 为权威存储。
 4. **所有 API 走 spec-first**：新端点先在 `api/spec/domain/codeintel/` 写 paths+schemas，再 `mise run generate:api`，最后实现生成的 `ServerInterface` 方法，删除 `routes.go` 里的手写块。
 5. **迁移用 goose**：新增表走 `internal/db/migrations/` 的 goose 流程（见 `rules/goose.md`）。
@@ -35,36 +35,41 @@
 
 ### R1 — 持久化代码索引到 pgvector（还 T1/T2/T4）✅ **已完成**（2026-07-18，issue #750）
 
-**目标**：索引落库，重启不丢，embedder 接 Stella。
+**目标**：索引落库，重启不丢，embedder 接 TeamForge。
 
 - ✅ goose 迁移 `20260718111419_add_codeintel_pgvector.sql`：`code_repo` / `code_chunk` / `code_chunk_embedding`（`vector(1536)` + HNSW `vector_cosine_ops`，对齐 `ctx_message_embedding` 范式）
 - ✅ sqlc `code_chunk.sql`：`UpsertCodeRepo` / `GetCodeRepoByPath` / `UpdateCodeRepoStats` / `DeleteCodeChunksByRepo` / `InsertCodeChunk` / `UpsertCodeChunkEmbedding` / `SearchCodeChunkEmbeddings` / `ListCodeChunksWithEmbedding` / `CountCodeChunksByRepo`
 - ✅ `internal/codeintel/store.go`：`VectorStore` 接口 + `pgStore`（pgvector 实现，用 `embedding.ToStorageVector(v, true)` 对齐 1536）
 - ✅ `Indexer` 增强：`NewIndexerWithStore(embedder, store, model)`；`IndexDir` 写 pgvector（best-effort，失败仅 warn）；`LoadRoot` 从 store 重建内存 HNSW（免重 embed）；`HybridSearcher.IndexFromStore` 新方法
-- ✅ `StellaEmbedder` 缓存 `Model()`（space key，作 store 的 model 列）；`Embedder` 接口加 `Model()`；`OllamaEmbedder` 补实现
-- ✅ 组合根 `cmd/stellad/gateway.go`：`newCodeIntelIndexer(db, embeddingSvc)` 注入 `StellaEmbedder` + `NewPGStore(db)` 替换 `codeintel.Default()`
+- ✅ `TeamForgeEmbedder` 缓存 `Model()`（space key，作 store 的 model 列）；`Embedder` 接口加 `Model()`；`OllamaEmbedder` 补实现
+- ✅ 组合根 `cmd/stellad/gateway.go`：`newCodeIntelIndexer(db, embeddingSvc)` 注入 `TeamForgeEmbedder` + `NewPGStore(db)` 替换 `codeintel.Default()`
 - ✅ `Chunk` 加 `EndLine`；`chunker.go` 两路径填 EndLine
 - ✅ 合规：`envReadAllowlist` 加 `indexer.go` 的 Ollama env 读（带注释）；gofumpt/dprint 格式化；`golangci-lint` 0 issues（含修 Huginn 移植代码的预存 gocritic/errcheck）
 - ✅ 测试：`store_pg_test.go` 验证写入 + 重启恢复（dbtest 嵌入式 PG）；`codeintel`/`server`/`config`/`cmd` 包全绿
 - **已知**：`internal/agent` 集成测试因 moonshot API 配额 429 失败（预存环境问题，与 R1 无关）
 
-**R1 后状态**：代码索引持久化到 PostgreSQL；embedder 默认走 Stella `embedding.Service`（API/local 回退、配置热更新），Ollama 仅 `Default()` 单例的 fallback；进程重启后 `LoadRoot` 可从 pgvector 恢复内存索引，无需全量重 embed。内存 HNSW 仍作热查询缓存。
+**R1 后状态**：代码索引持久化到 PostgreSQL；embedder 默认走 TeamForge `embedding.Service`（API/local 回退、配置热更新），Ollama 仅 `Default()` 单例的 fallback；进程重启后 `LoadRoot` 可从 pgvector 恢复内存索引，无需全量重 embed。内存 HNSW 仍作热查询缓存。
 
-### R2 — 统一检索抽象（还 T2 架构债，铺垫 R3/R4）
+### R2 — 统一检索抽象（还 T2 架构债，铺垫 R3/R4）✅ **已完成**（2026-07-19）
 
 **目标**：收敛代码/知识/记忆三类检索。
 
-- 定义 `internal/codeintel.Retriever` 接口：`Index(ctx, corpus)` / `Search(ctx, query, n) ([]Hit, error)`
-- `HybridSearcher` 实现该接口；pgvector-backed searcher（R1 新增）也实现
-- 在 `internal/server` + agent 工具层，通过 `Retriever` 而非具体类型调用
-- 验收：检索调用点统一，可无缝切换内存/持久化实现（接口测试覆盖）
+- 新增 `internal/retriever` 包，定义统一 `Retriever` 接口：`Kind()` / `Index(ctx, corpus)` / `Search(ctx, query, n) ([]Hit, error)`，以及统一命中结构 `Hit`（含 `Kind`/`ID`/`Title`/`Content`/`Score`/`Raw` 等）
+- 三个 adapter 全接：
+  - `CodeRetriever` 包 `codeintel.HybridSearcher`（真实 `Index`；`codeintel.Indexer` 新增 `Searcher()` 访问器）
+  - `RecallyRetriever` 包 `recally.Service`（索引随写入自动维护，`Index` 为 no-op；userID 从 `authz.FromContext` 解析）
+  - `MemoryRetriever` 包 `memory.Searcher`（索引随 append 自动维护；`Session` 从 `authz.FromContext` 解析）
+- `MultiRetriever` 联邦检索器：fan-out 到三路并合并，单路失败不影响其余
+- `cmd/stellad/gateway.go` 装配 `s.retriever = retriever.NewMultiRetriever(...)`，user/session 作用域由请求 ctx 解析
+- 验收：`internal/retriever` 单测覆盖 `CodeRetriever` 真实检索 + `MultiRetriever` 合并/部分失败；`go build ./...` + 关键包测试全绿
+- **注**：R2 仅交付抽象与装配，联邦检索尚未在 agent 工具层消费（消费点留待 R5 delegate 或独立检索工具）
 
 ### R3 — 符号图 + 影响分析（还 T3，Huginn 独家亮点）
 
 **目标**：agent 改文件前能看到依赖。
 
 - 移植 Huginn 的符号抽取思想到 `internal/codeintel/symbol/`：
-  - 用 `go/ast` 抽函数/类型/调用边（Stella 已用 `go/parser`，无新依赖）
+  - 用 `go/ast` 抽函数/类型/调用边（TeamForge 已用 `go/parser`，无新依赖）
   - 新增 `code_symbol`（`repo_id, name, kind, path, def_line`）+ `code_edge`（`upstream_id, downstream_id, kind`）表
   - 索引时一并建符号图
 - 新增 agent 工具 `code_impact`（参数：path 或 symbol）→ 返回依赖它的上下游（移植 Huginn 影响分析）
@@ -94,7 +99,7 @@
 
 **目标**：跨项目/跨团队知识沉淀（还部分 T4 延伸）。
 
-- 核心记忆保持 Stella 内建 per-user-per-agent（团队合规）
+- 核心记忆保持 TeamForge 内建 per-user-per-agent（团队合规）
 - 新增 `plugins/memory/muninn/`：通过 MCP 协议对接外部记忆服务（仿 Huginn MuninnDB 接入方式）
 - 以 plugin 形式启用/禁用，不污染主干
 - 验收：启用插件后 agent 可跨项目检索沉淀知识；禁用后零影响
@@ -104,7 +109,7 @@
 **目标**：Web UI 展示代码关系。
 
 - Web 新增 Code Intelligence 页面：触发索引、查看索引状态、搜索结果带文件跳转
-- 依赖图：基于 `code_symbol`/`code_edge` 渲染（mermaid 或轻量 SVG），复用 Stella 已有的 mermaid/shiki 前端栈
+- 依赖图：基于 `code_symbol`/`code_edge` 渲染（mermaid 或轻量 SVG），复用 TeamForge 已有的 mermaid/shiki 前端栈
 - 验收：UI 可触发索引、展示检索结果溯源、可视化文件依赖
 
 ---
@@ -131,7 +136,7 @@ R7 (可视化) ── 依赖 R3 (符号图) + R4 (API)
 
 ## 4. 风险与缓解（更新自阶段一）
 
-- **RK1 向量维度对齐**：Stella 固定 1536，`codeintel` embedder 输出经 `ToStorageVector` 零填充对齐（已有逻辑），新增表沿用 `vector(1536)`。✅ 已落地。
+- **RK1 向量维度对齐**：TeamForge 固定 1536，`codeintel` embedder 输出经 `ToStorageVector` 零填充对齐（已有逻辑），新增表沿用 `vector(1536)`。✅ 已落地。
 - **RK2 索引性能**：大仓库全量 chunk+embed 成本高 → R1 采用"全量替换"（DeleteCodeChunksByRepo + 重写），逻辑简单可靠；重启恢复走 `LoadRoot`（免重 embed，直接用存好的向量重建 HNSW）。后续如需增量可加 hash 跳过，但全量替换对代码仓库规模可接受。embed 异步化（River 队列）留待 R2/R3 优化。
 - **RK3 delegate 死锁**：R5 租约须带超时 + 有序获取，单测覆盖（移植 Huginn `leases` 测试思想）。
 - **RK4 spec-first 回归**：R4 迁移后跑 `mise run system-test` 门禁，确保现有 API 不受影响。
@@ -141,7 +146,7 @@ R7 (可视化) ── 依赖 R3 (符号图) + R4 (API)
 
 ## 5. 验收门禁（阶段二完成标准）
 
-- [x] 索引持久化 pgvector，重启不丢；embedder 复用 Stella `embedding.Service`（R1 ✅）
+- [x] 索引持久化 pgvector，重启不丢；embedder 复用 TeamForge `embedding.Service`（R1 ✅）
 - [ ] 检索统一 `Retriever` 接口，三类检索可路由
 - [ ] `code_impact` 可用，符号图落库，影响分析正确
 - [ ] 所有 codeintel 端点 spec-first，手写路由删除

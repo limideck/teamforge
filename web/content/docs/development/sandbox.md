@@ -2,7 +2,7 @@
 title: Sandbox Backend Abstraction
 ---
 
-> This section is for developers contributing to Stella. For choosing and configuring a sandbox backend, see the [Sandbox guide](/docs/guides/sandbox).
+> This section is for developers contributing to TeamForge. For choosing and configuring a sandbox backend, see the [Sandbox guide](/docs/guides/sandbox).
 
 ## Core Model
 
@@ -71,7 +71,7 @@ Remote MCP HTTP/SSE/StreamableHTTP transport is currently treated as a separate 
 
 ## Fail-Closed Behavior
 
-Stella prefers explicit denial over silent downgrade:
+TeamForge prefers explicit denial over silent downgrade:
 
 - Docker unavailable at session-create time → runner fails to start
 - unsupported policies → `PolicyCompatibilityError`, runner fails to start

@@ -165,7 +165,7 @@ components:
         status:
           type: string
           description: >-
-            Registration status. "created" is synthesized by Stella once
+            Registration status. "created" is synthesized by TeamForge once
             credentials are saved; all other values are passed through verbatim
             from the iLink scan status (e.g. wait, scaned, expired) and are not
             an exhaustive set.

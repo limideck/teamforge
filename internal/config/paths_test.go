@@ -5,27 +5,27 @@ import (
 	"testing"
 )
 
-func TestStellaHome(t *testing.T) {
+func TestTeamForgeHome(t *testing.T) {
 	t.Setenv("STELLA_HOME", "")
-	ResetStellaHome()
-	dir := StellaHome()
+	ResetTeamForgeHome()
+	dir := TeamForgeHome()
 	if !strings.HasSuffix(dir, ".stella") {
-		t.Errorf("StellaHome() = %q, want suffix .stella", dir)
+		t.Errorf("TeamForgeHome() = %q, want suffix .stella", dir)
 	}
 }
 
-func TestStellaHomeEnv(t *testing.T) {
+func TestTeamForgeHomeEnv(t *testing.T) {
 	t.Setenv("STELLA_HOME", "/custom/stella")
-	ResetStellaHome()
-	dir := StellaHome()
+	ResetTeamForgeHome()
+	dir := TeamForgeHome()
 	if dir != "/custom/stella" {
-		t.Errorf("StellaHome() = %q, want %q", dir, "/custom/stella")
+		t.Errorf("TeamForgeHome() = %q, want %q", dir, "/custom/stella")
 	}
 }
 
 func TestCachePath(t *testing.T) {
 	t.Setenv("STELLA_HOME", "/test/stella")
-	ResetStellaHome()
+	ResetTeamForgeHome()
 	p := CachePath()
 	if p != "/test/stella/cache" {
 		t.Errorf("CachePath() = %q, want %q", p, "/test/stella/cache")

@@ -455,7 +455,7 @@ function ChannelDetail({
           {/* Link code */}
           {linkCode && linkPlatform === channel.type && (
             <div className="rounded-lg border border-border bg-card p-4 space-y-2">
-              <p className="text-sm font-medium">Send this command to Stella on {platformLabel}:</p>
+              <p className="text-sm font-medium">Send this command to TeamForge on {platformLabel}:</p>
               <div className="flex items-center gap-2 flex-wrap">
                 <code className="font-mono text-lg font-semibold bg-muted text-foreground px-3 py-1 rounded select-all">
                   /link {linkCode}
@@ -1015,7 +1015,7 @@ function PublicChannelDetail({
             <p className="text-sm text-muted-foreground">
               {channel.type === "weixin"
                 ? "Link your Weixin account by scanning a QR code."
-                : `Link your ${platformLabel} account once to chat with Stella on this platform.`}
+                : `Link your ${platformLabel} account once to chat with TeamForge on this platform.`}
             </p>
             {channel.type !== "weixin" && (
               <Button
@@ -1038,7 +1038,7 @@ function PublicChannelDetail({
         {/* Link code */}
         {linkCode && linkPlatform === channel.type && (
           <div className="rounded-lg border border-border bg-card p-4 space-y-2">
-            <p className="text-sm font-medium">Send this command to Stella on {platformLabel}:</p>
+            <p className="text-sm font-medium">Send this command to TeamForge on {platformLabel}:</p>
             <div className="flex items-center gap-2 flex-wrap">
               <code className="font-mono text-lg font-semibold bg-muted text-foreground px-3 py-1 rounded select-all">
                 /link {linkCode}

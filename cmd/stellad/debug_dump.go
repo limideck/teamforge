@@ -33,7 +33,7 @@ func startDiagnostics(ctx context.Context, pprofAddr string) {
 }
 
 func dumpGoroutines() {
-	dir := filepath.Join(config.StellaHome(), "dumps")
+	dir := filepath.Join(config.TeamForgeHome(), "dumps")
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		slog.Error("goroutine dump: create dir", "error", err)
 		return

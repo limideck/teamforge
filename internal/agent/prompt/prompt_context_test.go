@@ -26,7 +26,7 @@ func TestBuildSystemPromptLoadsProjectContextWithoutInjectedHost(t *testing.T) {
 	}
 
 	p := prompt.BuildSystemPromptFromDB(context.Background(), prompt.DBPromptParams{
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 		ProjectRoot:  project,
 	})
 	if !strings.Contains(p, "root instructions") {

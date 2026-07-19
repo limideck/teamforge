@@ -25,8 +25,8 @@ func resolveUserDataRoot(policy sandboxpkg.Policy) (sandboxRoot, realRoot string
 // createSessionTmpMounts returns no temp mounts on platforms other than Linux and macOS.
 func createSessionTmpMounts(sandboxpkg.Policy) ([]tmpMount, error) { return nil, nil }
 
-// adjustStellaHome returns the sandbox-view STELLA_HOME. No remapping on this platform.
-func adjustStellaHome(stellaHome string) string { return stellaHome }
+// adjustTeamForgeHome returns the sandbox-view STELLA_HOME. No remapping on this platform.
+func adjustTeamForgeHome(stellaHome string) string { return stellaHome }
 
 // checkSandboxRequirements is a no-op on platforms other than Linux.
 func checkSandboxRequirements() error { return nil }

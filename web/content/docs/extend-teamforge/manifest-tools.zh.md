@@ -5,13 +5,13 @@ description: 从 $STELLA_HOME/plugins.yaml 加载的文件驱动 CLI 工具集�
 
 ## 概览
 
-清单工具插件是一种轻量替代方案，无需编写 Go 包，只需在 YAML 文件中声明工具，或从 Plugins 管理界面添加工具，Stella 会自动协调二进制文件的下载。
+清单工具插件是一种轻量替代方案，无需编写 Go 包，只需在 YAML 文件中声明工具，或从 Plugins 管理界面添加工具，TeamForge 会自动协调二进制文件的下载。
 
-Stella 内置了一个默认清单，声明了默认由清单管理的 CLI 集成（`tap-web`、`gh`、`lark-cli`、`rtk`）。它们会显示在对应语义标签页中，例如 **Tools** 或 **Hooks**，并带有 `manifest` 标记。你可以在 `$STELLA_HOME/plugins.yaml` 或管理界面中覆盖或扩展这些配置。
+TeamForge 内置了一个默认清单，声明了默认由清单管理的 CLI 集成（`tap-web`、`gh`、`lark-cli`、`rtk`）。它们会显示在对应语义标签页中，例如 **Tools** 或 **Hooks**，并带有 `manifest` 标记。你可以在 `$STELLA_HOME/plugins.yaml` 或管理界面中覆盖或扩展这些配置。
 
 ## 工作原理
 
-启动时，Stella 会：
+启动时，TeamForge 会：
 
 1. 加载内嵌的内置清单（`resources/oauth.yaml` 和 `resources/tools.yaml`）
 2. 如果存在，加载用户清单（`$STELLA_HOME/plugins.yaml`）
@@ -27,7 +27,7 @@ Stella 内置了一个默认清单，声明了默认由清单管理的 CLI 集�
 
 对于 Docker：
 
-- 必须开箱即用的内置 CLI 插件会预装到带版本的沙箱镜像中。沙箱镜像标签与 Stella release 绑定，因此一个 release 镜像可以包含该 Stella 版本对应的内置工具集合。镜像构建时运行 `stellad mise reconcile-builtins`（与守护进程相同的 reconcile 流程），按 `resources/tools.yaml` 声明的标识符与版本安装，无需再单独维护一份 Docker 工具列表。
+- 必须开箱即用的内置 CLI 插件会预装到带版本的沙箱镜像中。沙箱镜像标签与 TeamForge release 绑定，因此一个 release 镜像可以包含该 TeamForge 版本对应的内置工具集合。镜像构建时运行 `stellad mise reconcile-builtins`（与守护进程相同的 reconcile 流程），按 `resources/tools.yaml` 声明的标识符与版本安装，无需再单独维护一份 Docker 工具列表。
 - `$STELLA_HOME/plugins.yaml` 仍然是插件元数据、启用状态、会话环境变量、OAuth 注入以及本地沙箱二进制安装的来源。
 - 用户配置的 CLI 二进制需要一条容器原生的加载路径。它们应在 Docker 环境内按 Linux 目标安装，而不是从宿主机 `$STELLA_HOME/bin` 复制。
 
@@ -183,11 +183,11 @@ binaries:
 | `oauth.client_id`    | 注入已连接 provider 令牌包中的 client/app ID       |
 | `oauth.brand`        | 注入已连接 provider 令牌包中的品牌标识（如果存在） |
 
-`oauth.*` 来源会通过插件的 `oauth_provider` 解析。GitHub 使用 Stella 内置的 GitHub CLI 设备流程应用，无需管理员配置插件。飞书/Lark 来源仍需要先在Web UI中配置 Lark CLI 插件凭据。
+`oauth.*` 来源会通过插件的 `oauth_provider` 解析。GitHub 使用 TeamForge 内置的 GitHub CLI 设备流程应用，无需管理员配置插件。飞书/Lark 来源仍需要先在Web UI中配置 Lark CLI 插件凭据。
 
 ## 状态与缓存
 
-Stella 在 `$STELLA_HOME/plugin-manifest-state.json` 中跟踪已安装的二进制版本。后续启动时，版本正确的二进制文件会被跳过。修改 `plugins.yaml` 中的 `version` 字段可触发重新下载。启动时的协调会在后台运行，并会在关闭时取消；Stella 也会终止安装器派生出的子进程。
+TeamForge 在 `$STELLA_HOME/plugin-manifest-state.json` 中跟踪已安装的二进制版本。后续启动时，版本正确的二进制文件会被跳过。修改 `plugins.yaml` 中的 `version` 字段可触发重新下载。启动时的协调会在后台运行，并会在关闭时取消；TeamForge 也会终止安装器派生出的子进程。
 
 ## 覆盖内置插件
 

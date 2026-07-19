@@ -63,7 +63,7 @@ func setupGroupSSE(t *testing.T) (s *Server, runner *fakeGroupRunner, userID, gr
 	}
 	var stella string
 	for _, a := range agents {
-		if a.Name == "Stella" {
+		if a.Name == "TeamForge" {
 			stella = a.ID
 		}
 	}

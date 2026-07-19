@@ -34,7 +34,7 @@ func newTestScheduler(t *testing.T, db *pgxpool.Pool) *scheduler.Service {
 func setupSchedulerEnv(t *testing.T) (*testEnv, *scheduler.Service, string) {
 	t.Helper()
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	svc := newTestScheduler(t, env.db)
 	if err := svc.RegisterTemplate(scheduler.JobTemplate{
@@ -237,7 +237,7 @@ func TestPatchSubscriptionMessage400(t *testing.T) {
 func setupSchedulerEnvWithBuiltin(t *testing.T, builtinName string) (*testEnv, *scheduler.Service, string) {
 	t.Helper()
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 
 	svc := newTestScheduler(t, env.db)
 	// Register template.
@@ -349,7 +349,7 @@ func TestSystemJobNotInList(t *testing.T) {
 // return 503 when the scheduler service is not configured.
 func TestWriteEndpoints503WhenSchedulerDisabled(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	// schedulerSvc is nil — no SetSchedulerService call.
 
 	// Create a fake job ID (doesn't need to exist in DB for 503 to fire).

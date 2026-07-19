@@ -1,6 +1,6 @@
 # Share artifacts
 
-Stella can turn generated files into public, read-only links. Use this when you want to send a report, prototype, image, or document to someone who does not have access to your Stella account.
+TeamForge can turn generated files into public, read-only links. Use this when you want to send a report, prototype, image, or document to someone who does not have access to your TeamForge account.
 
 ## What you can share
 
@@ -31,19 +31,19 @@ A share link is a snapshot. If you edit the original file or article later, the 
 
 You can revoke the link from the same dialog after it is created.
 
-## Ask Stella to share a file
+## Ask TeamForge to share a file
 
-When you ask Stella to share a generated file, Stella uses the native share tool from inside the agent session. You can ask for a specific expiration, such as 1 day or never.
+When you ask TeamForge to share a generated file, TeamForge uses the native share tool from inside the agent session. You can ask for a specific expiration, such as 1 day or never.
 
-You can also ask Stella to share a Recally article by its ID.
+You can also ask TeamForge to share a Recally article by its ID.
 
-Stella returns the public URL after creating the link. Artifact shares automatically use the current agent and session.
+TeamForge returns the public URL after creating the link. Artifact shares automatically use the current agent and session.
 
 ## Public link safety
 
 Anyone with the URL can open the shared artifact until it expires or you revoke it. Treat share links like secrets.
 
-HTML artifacts can run JavaScript so interactive reports and prototypes keep working. Stella opens shared HTML in a sandboxed viewer and serves it with restrictive browser security headers, but you should still avoid sharing secrets or private data in generated artifacts.
+HTML artifacts can run JavaScript so interactive reports and prototypes keep working. TeamForge opens shared HTML in a sandboxed viewer and serves it with restrictive browser security headers, but you should still avoid sharing secrets or private data in generated artifacts.
 
 Markdown is rendered as a safe document instead of executing embedded HTML or scripts.
 
@@ -51,7 +51,7 @@ Markdown is rendered as a safe document instead of executing embedded HTML or sc
 
 ### The Share option does not appear
 
-Make sure the file is one of the supported formats listed above. For other files, download them or ask Stella to convert the content into HTML, Markdown, an image, or PDF.
+Make sure the file is one of the supported formats listed above. For other files, download them or ask TeamForge to convert the content into HTML, Markdown, an image, or PDF.
 
 ### The link says the artifact is unavailable
 
@@ -59,4 +59,4 @@ The link may have expired or been revoked. Create a new share link from the orig
 
 ### The HTML page behaves differently than the local preview
 
-Shared HTML runs in a sandbox for safety. Some browser features may be blocked. If the page depends on those features, ask Stella to produce a simpler standalone HTML file.
+Shared HTML runs in a sandbox for safety. Some browser features may be blocked. If the page depends on those features, ask TeamForge to produce a simpler standalone HTML file.

@@ -60,7 +60,7 @@ type SystemPromptBuildInput struct {
 }
 
 type SystemPromptDeps struct {
-	StellaHome string
+	TeamForgeHome string
 	HomeDir    string
 	Memory     memory.Provider
 	Agents     PromptAgentStore
@@ -77,8 +77,8 @@ type defaultSystemPromptBuilder struct {
 
 func NewSystemPromptBuilder(deps SystemPromptDeps) (SystemPromptBuilder, error) {
 	missing := ""
-	if deps.StellaHome == "" {
-		missing = "StellaHome"
+	if deps.TeamForgeHome == "" {
+		missing = "TeamForgeHome"
 	}
 	if deps.Memory == nil {
 		missing = appendMissing(missing, "Memory")
@@ -123,7 +123,7 @@ func (b *defaultSystemPromptBuilder) BuildSessionSystemPrompt(ctx context.Contex
 
 	userRoot := ""
 	if info.UserID != "" && info.AgentID != "" {
-		if root, err := b.deps.Workspace.SetupUserWorkspace(b.deps.StellaHome, info.UserID, info.AgentID); err == nil {
+		if root, err := b.deps.Workspace.SetupUserWorkspace(b.deps.TeamForgeHome, info.UserID, info.AgentID); err == nil {
 			userRoot = root
 		}
 	}
@@ -142,7 +142,7 @@ func (b *defaultSystemPromptBuilder) BuildSessionSystemPrompt(ctx context.Contex
 		return "", fmt.Errorf("%w: session plugin view: %w", ErrUnavailable, err)
 	}
 	promptBuild := pkgplugins.SystemPromptContext{
-		StellaHome:          b.deps.StellaHome,
+		TeamForgeHome:          b.deps.TeamForgeHome,
 		HomeDir:             b.deps.HomeDir,
 		AgentRoot:           agentCfg.Workspace,
 		ProjectRoot:         projectRoot,
@@ -169,7 +169,7 @@ func (b *defaultSystemPromptBuilder) BuildSessionSystemPrompt(ctx context.Contex
 		Memory:       b.deps.Memory,
 		UserID:       info.UserID,
 		AgentID:      info.AgentID,
-		StellaHome:   b.deps.StellaHome,
+		TeamForgeHome:   b.deps.TeamForgeHome,
 		AgentRoot:    agentCfg.Workspace,
 		UserRoot:     userRoot,
 		Sections:     append(promptSections, b.deps.Plugins.ManifestPluginPrompts()...),

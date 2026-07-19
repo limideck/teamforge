@@ -228,7 +228,7 @@ func (a *Access) SyncManifestPlugins(ctx context.Context) (manifestplugins.Recon
 	if err != nil {
 		return manifestplugins.ReconcileResult{}, err
 	}
-	return manifestplugins.Reconcile(ctx, merged, config.StellaHome()), nil
+	return manifestplugins.Reconcile(ctx, merged, config.TeamForgeHome()), nil
 }
 
 // resolveManifestPlugins loads the builtin manifest and overlays DB overrides.

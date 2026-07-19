@@ -8,7 +8,7 @@ title: 配置
 
 ## 提供商
 
-在Web UI中打开 **提供商** 页面，添加你的 AI 提供商凭证。Stella 支持 Anthropic、OpenAI 以及任何兼容 OpenAI API 的服务（Perplexity、Together.ai、通过 Ollama 运行的本地模型等）。
+在Web UI中打开 **提供商** 页面，添加你的 AI 提供商凭证。TeamForge 支持 Anthropic、OpenAI 以及任何兼容 OpenAI API 的服务（Perplexity、Together.ai、通过 Ollama 运行的本地模型等）。
 
 环境变量 `ANTHROPIC_API_KEY` 和 `OPENAI_API_KEY` 在Web UI中未填写凭证时可作为备用。
 
@@ -95,7 +95,7 @@ Runner 控制代理如何处理消息。你可以在Web UI的 **设置** 页面�
 | `STELLA_REFLECT_MODE`         | Reflect 写入模式：`legacy`（默认值和回滚目标）或 `structured`                            |
 | `STELLA_REFLECT_CURATOR_MODE` | 生命周期 curator：`shadow`（默认值和回滚目标）或 `armed`                                 |
 
-Reflect 模式变量在服务启动时读取，修改后需要重启 Stella。无效的写入或 curator 模式会阻止启动。启用和回滚步骤见[部署](/docs/start-here/deployment#启用-structured-reflect)，详细机制见[记忆系统内部原理](/docs/development/memory-internals#structured-reflect-与-curator-上线机制)。
+Reflect 模式变量在服务启动时读取，修改后需要重启 TeamForge。无效的写入或 curator 模式会阻止启动。启用和回滚步骤见[部署](/docs/start-here/deployment#启用-structured-reflect)，详细机制见[记忆系统内部原理](/docs/development/memory-internals#structured-reflect-与-curator-上线机制)。
 
 有关如何选择沙箱后端和配置 Docker 沙箱模式，请参阅[沙箱指南](/docs/guides/sandbox)。
 

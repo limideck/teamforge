@@ -1,4 +1,4 @@
-// Package codeintelplugin registers the code-intelligence tools as a Stella
+// Package codeintelplugin registers the code-intelligence tools as a TeamForge
 // plugin. During the integration phase it shares the process-wide
 // *codeintel.Indexer (codeintel.Default), which is backed by an Ollama embedder
 // by default. The index lives in memory; persistence to PostgreSQL (pgvector +

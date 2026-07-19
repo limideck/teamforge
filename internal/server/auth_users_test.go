@@ -160,7 +160,7 @@ func TestListAndUpdateAuthUserAgents(t *testing.T) {
 		t.Errorf("expected 0 agents, got %d", len(agentIDs))
 	}
 
-	stellaID := findStellaID(t, env)
+	stellaID := findTeamForgeID(t, env)
 	body := map[string]any{"agent_ids": []string{stellaID}}
 	rr = doRequest(t, env, "PATCH", "/api/users/"+uid+"/agents", body)
 	if rr.Code != http.StatusOK {

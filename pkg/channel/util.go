@@ -13,7 +13,7 @@ import (
 // WelcomeMessage is the shared welcome/help text for all channels.
 // It explains both slash commands and natural-language shortcuts for
 // channels without slash-command menus (like SMS or simple webhooks).
-const WelcomeMessage = `Hi! I'm Stella — your local AI assistant.
+const WelcomeMessage = `Hi! I'm TeamForge — your local AI assistant.
 
 You can chat normally or use slash commands.
 Some agents/channels also support a few short natural-language controls.
@@ -34,7 +34,7 @@ Other commands
   /agent     List or switch agents
   /whoami    Show your user ID
 
-If a short phrase is unclear, Stella treats it as a normal chat message.
+If a short phrase is unclear, TeamForge treats it as a normal chat message.
 Just send a message to get started.`
 
 // GroupCompactUnsupportedMessage is the shared reply when a user asks to compact

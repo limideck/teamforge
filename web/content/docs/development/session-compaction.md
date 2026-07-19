@@ -2,7 +2,7 @@
 title: Session Compaction
 ---
 
-> This section is for developers contributing to Stella.
+> This section is for developers contributing to TeamForge.
 
 ## Status
 

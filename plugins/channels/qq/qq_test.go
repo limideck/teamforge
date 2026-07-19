@@ -485,7 +485,7 @@ func TestHandleLocalCommandHelp(t *testing.T) {
 	if !handled {
 		t.Fatal("expected /help to be handled")
 	}
-	if !strings.Contains(reply, "Stella") {
+	if !strings.Contains(reply, "TeamForge") {
 		t.Errorf("unexpected reply: %s", reply)
 	}
 }

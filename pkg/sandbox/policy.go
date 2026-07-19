@@ -27,8 +27,8 @@ const (
 	MountWorkspace = "/workspace"
 	// MountUserData is the shared user-data root (toolchain, caches, skills, uploads).
 	MountUserData = "/user"
-	// MountStellaHome is the read-only system install tree (STELLA_HOME).
-	MountStellaHome = "/opt/stella"
+	// MountTeamForgeHome is the read-only system install tree (STELLA_HOME).
+	MountTeamForgeHome = "/opt/stella"
 	// MountAgentSkills is the read-only mount of the admin-managed, agent-bound
 	// (system_agent scope) skills dir. It lives outside the two roots (its host
 	// dir is the user-independent agent definition tree, not the per-agent

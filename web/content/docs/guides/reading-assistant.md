@@ -4,23 +4,23 @@ title: Reading Assistant
 
 ## What It Does
 
-Stella's reading assistant lets you save articles, papers, tweets, videos, and other web content into a personal library. She fetches the content, summarizes it, extracts metadata, and organizes everything so you can search and revisit it later.
+TeamForge's reading assistant lets you save articles, papers, tweets, videos, and other web content into a personal library. She fetches the content, summarizes it, extracts metadata, and organizes everything so you can search and revisit it later.
 
-Think of it as a read-it-later service that lives inside your AI assistant — you save a link, and Stella makes it searchable and summarized.
+Think of it as a read-it-later service that lives inside your AI assistant — you save a link, and TeamForge makes it searchable and summarized.
 
 ## Saving Content
 
-Just share a URL with Stella and ask her to save it:
+Just share a URL with TeamForge and ask her to save it:
 
 - **"Save this article: https://example.com/go-concurrency-patterns"**
 - **"Summarize and save this link for me: [URL]"**
 - **"Bookmark this tweet: [URL]"**
 
-Stella detects the type of content (web article, tweet, YouTube video, GitHub repo, PDF) and uses the best method to fetch and extract it. She generates a title, summary, and tags, then stores everything in your library.
+TeamForge detects the type of content (web article, tweet, YouTube video, GitHub repo, PDF) and uses the best method to fetch and extract it. She generates a title, summary, and tags, then stores everything in your library.
 
 Supported content types:
 
-| Type    | What Stella Extracts                   |
+| Type    | What TeamForge Extracts                   |
 | ------- | -------------------------------------- |
 | Web     | Full article text, title, author       |
 | Twitter | Tweet text and media                   |
@@ -29,7 +29,7 @@ Supported content types:
 | PDF     | Extracted text content                 |
 | RSS     | Feed entries (see RSS section below)   |
 
-If you save the same URL twice, Stella updates the existing entry instead of creating a duplicate.
+If you save the same URL twice, TeamForge updates the existing entry instead of creating a duplicate.
 
 ## Searching Your Library
 
@@ -40,7 +40,7 @@ Once you have saved content, you can search it anytime:
 - **"Show me what I saved last week."**
 - **"Do I have anything bookmarked about database migrations?"**
 
-Stella searches across titles, summaries, tags, and authors. When she finds a match, she can read the full content to answer specific questions about it.
+TeamForge searches across titles, summaries, tags, and authors. When she finds a match, she can read the full content to answer specific questions about it.
 
 You can also browse your library:
 
@@ -57,22 +57,22 @@ Each saved article has a status:
 - **Archived** — finished and filed away
 - **Starred** — flagged for quick access (independent of status)
 
-You can ask Stella to update these: "Mark that Go article as read" or "Star the article about Rust memory safety."
+You can ask TeamForge to update these: "Mark that Go article as read" or "Star the article about Rust memory safety."
 
 ## RSS Feeds
 
-You can subscribe to RSS feeds, and Stella will automatically collect new entries into your library.
+You can subscribe to RSS feeds, and TeamForge will automatically collect new entries into your library.
 
 ### Subscribing to a Feed
 
 - **"Subscribe to this RSS feed: https://example.com/feed.xml"**
 - **"Add this blog's RSS feed to my reading list."**
 
-Stella fetches the feed, shows you what is available, and starts tracking it.
+TeamForge fetches the feed, shows you what is available, and starts tracking it.
 
 ### Automatic Polling
 
-After subscribing, Stella can set up a scheduled job to check your feeds periodically. She will poll for new entries, fetch and summarize each one, and add them to your library automatically.
+After subscribing, TeamForge can set up a scheduled job to check your feeds periodically. She will poll for new entries, fetch and summarize each one, and add them to your library automatically.
 
 ### Managing Feeds
 
@@ -82,7 +82,7 @@ After subscribing, Stella can set up a scheduled job to check your feeds periodi
 
 ## Daily Digest
 
-Stella can give you a daily reading summary:
+TeamForge can give you a daily reading summary:
 
 - **"Give me my reading digest."**
 - **"What's new in my reading list?"**
@@ -94,8 +94,8 @@ The digest includes:
 - Articles worth revisiting (unread for more than 3 days)
 - Your most-used tags this week
 
-You can schedule this as an automatic morning briefing — just ask Stella to "give me a reading digest every morning at 8am."
+You can schedule this as an automatic morning briefing — just ask TeamForge to "give me a reading digest every morning at 8am."
 
 ## Agent and Web UI access
 
-In chat, Stella uses the native Recally tool to save articles, manage feeds, and generate digests. Outside chat, manage your reading list from the Web UI or use the HTTP API for automation.
+In chat, TeamForge uses the native Recally tool to save articles, manage feeds, and generate digests. Outside chat, manage your reading list from the Web UI or use the HTTP API for automation.

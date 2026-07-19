@@ -84,7 +84,7 @@ func (s *AuthService) processOIDCLoginTx(ctx context.Context, txner Transactione
 }
 
 // CreateSessionForUser creates a login session for a user that has already been
-// authenticated by Stella itself, such as local password login.
+// authenticated by TeamForge itself, such as local password login.
 func (s *AuthService) CreateSessionForUser(ctx context.Context, userID string, sessionMgr *SessionManager) (OIDCLoginResult, error) {
 	user, err := s.users.GetUser(ctx, userID)
 	if err != nil {
@@ -188,7 +188,7 @@ func (s *AuthService) resolveUser(ctx context.Context, ext ExternalIdentity) (Us
 		return User{}, false, err
 	}
 
-	// Create new user + identity. First user becomes admin. Stella deliberately
+	// Create new user + identity. First user becomes admin. TeamForge deliberately
 	// does not silently link external identities by matching email: provider-specific
 	// email verification strength varies, and linking needs explicit user intent.
 	count, err := s.users.CountUsers(ctx)

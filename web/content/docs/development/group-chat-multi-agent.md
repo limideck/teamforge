@@ -2,9 +2,9 @@
 title: Group-chat multi-agent
 ---
 
-> This page is for developers working on Stella's group-chat support: channel adapters, the message event log, the arbiter/dispatcher, group memory, or session identity. For the user-facing guide, see the channels docs.
+> This page is for developers working on TeamForge's group-chat support: channel adapters, the message event log, the arbiter/dispatcher, group memory, or session identity. For the user-facing guide, see the channels docs.
 
-Stella's group chat hosts **multiple agents in one physical group**. Each agent is its own platform bot; a single backend process owns all of them, so a central arbiter can act as a real, enforceable speaking gate. This page documents the data model and the identity rules that make that safe. For the target request-to-reply flow shared by Web UI and platform adapters, see [Group-chat dataflow](/docs/development/group-chat-dataflow).
+TeamForge's group chat hosts **multiple agents in one physical group**. Each agent is its own platform bot; a single backend process owns all of them, so a central arbiter can act as a real, enforceable speaking gate. This page documents the data model and the identity rules that make that safe. For the target request-to-reply flow shared by Web UI and platform adapters, see [Group-chat dataflow](/docs/development/group-chat-dataflow).
 
 The design is locked up front because most of it is hard to change once it carries data: new tables (event log, group memory, membership, ingest cursor) and the `ctx_conversation` ownership column are all "ship-it-with-data-and-you-can't-go-back" decisions.
 
@@ -115,7 +115,7 @@ Because both the bump and the insert happen only in the cache-miss branch and in
 type Mention struct {
     Raw        string // raw @ text (@username / <at open_id> ...), for audit/fallback
     PlatformID string // platform-side mentioned id (username / open_id / qq number)
-    AgentID    string // resolved Stella agent; empty if unresolved
+    AgentID    string // resolved TeamForge agent; empty if unresolved
 }
 ```
 
@@ -176,7 +176,7 @@ group message (delivered by any bot)
       → for each selected agent: runtime → publisher (through reply_channel_id)
 ```
 
-- Any `@mention` signal stays on the L0 rule path. Resolved mentions bypass `MaxRepliesPerTrigger`: if a user mentions multiple group agents, every mentioned member replies. A platform mention that cannot be resolved to a Stella group member is not silently dropped: the dispatcher falls through to the same no-mention semantic path, so an explicit `@mention` is never less reliable than a plain message. Web text mentions that do not resolve remain ordinary text and use the same no-mention path.
+- Any `@mention` signal stays on the L0 rule path. Resolved mentions bypass `MaxRepliesPerTrigger`: if a user mentions multiple group agents, every mentioned member replies. A platform mention that cannot be resolved to a TeamForge group member is not silently dropped: the dispatcher falls through to the same no-mention semantic path, so an explicit `@mention` is never less reliable than a plain message. Web text mentions that do not resolve remain ordinary text and use the same no-mention path.
 - No-mention messages use L1 semantic routing when the semantic arbiter is configured. The classifier can return silence, one agent, or a capped multi-agent broadcast. Failures, timeouts, invalid JSON, or no eligible routing model collapse to silence. Without a semantic arbiter, the only auto-reply is a Web single-member group routing to that one member; every other group stays silent, and any multi-member group also logs a WARN to configure the semantic arbiter.
 - The L1 routing model is selected by ownership, not by arbitrary member order. Web groups prefer the group owner's own agent, then system-scope agents. Platform groups allow system-scope agents only, so private agents' credentials are not used for shared routing decisions.
 - L1 sees only bounded public routing metadata: agent ID/name, member summary (the first 180 characters of `system_prompt`, intentionally sent for correct routing), and bounded prior group context with `seq < currentSeq`. Delayed outbox retries never see future messages as prior context.
@@ -231,7 +231,7 @@ The membership table closes the loop:
 
 D9 keeps the group session anonymous so no human owns the runtime. But the agent still needs to know **who is speaking right now** to personalize a reply. That is a second identity axis, deliberately kept separate from the runtime/session identity so it can never become it.
 
-`memory.CurrentSpeaker` carries the per-turn speaker: `Platform`, `PlatformUserID` (lookup/audit only), `DisplayName`, and `UserID` (the resolved Stella user when the sender is linked; empty when unlinked). It travels on the context via `WithCurrentSpeaker` / `CurrentSpeakerFromContext`, parallel to — never merged with — `UserIDFromContext`.
+`memory.CurrentSpeaker` carries the per-turn speaker: `Platform`, `PlatformUserID` (lookup/audit only), `DisplayName`, and `UserID` (the resolved TeamForge user when the sender is linked; empty when unlinked). It travels on the context via `WithCurrentSpeaker` / `CurrentSpeakerFromContext`, parallel to — never merged with — `UserIDFromContext`.
 
 The hard rules:
 

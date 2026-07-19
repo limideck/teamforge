@@ -1,4 +1,4 @@
-// Package mcp is an MCP (Model Context Protocol) client for Stella. It lets
+// Package mcp is an MCP (Model Context Protocol) client for TeamForge. It lets
 // agents connect to external MCP servers over HTTP-based transports only
 // (streamable HTTP + SSE); stdio is deliberately unsupported so the
 // multi-user sandbox boundary never spawns local processes.

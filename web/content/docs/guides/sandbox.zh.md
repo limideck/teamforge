@@ -2,7 +2,7 @@
 title: 沙箱
 ---
 
-Stella 在沙箱内运行 agent 代码。你可以为每个 agent 选择沙箱后端——不同后端提供不同的隔离级别、平台支持和权衡取舍。
+TeamForge 在沙箱内运行 agent 代码。你可以为每个 agent 选择沙箱后端——不同后端提供不同的隔离级别、平台支持和权衡取舍。
 
 ## 选择后端
 
@@ -36,7 +36,7 @@ Docker 提供完整的容器级进程、文件系统和网络隔离。Docker 守
 
 ### 运行模式
 
-当 stellad 本身运行在 Docker 容器内且 agent 使用 `docker` 沙箱后端时，你需要告诉 Stella Docker daemon 如何访问 `STELLA_HOME`。将 `STELLA_DOCKER_SANDBOX_MODE` 设置为以下之一：
+当 stellad 本身运行在 Docker 容器内且 agent 使用 `docker` 沙箱后端时，你需要告诉 TeamForge Docker daemon 如何访问 `STELLA_HOME`。将 `STELLA_DOCKER_SANDBOX_MODE` 设置为以下之一：
 
 | 模式     | 何时使用                                                | 需要的环境变量                                    |
 | -------- | ------------------------------------------------------- | ------------------------------------------------- |

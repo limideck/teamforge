@@ -154,7 +154,7 @@ func WithExternalRiver() Option {
 }
 
 // WithAgentAccess injects the Agent-domain port used to validate current job
-// targets. Without it, user access and every Stella-owned durable fire fail
+// targets. Without it, user access and every TeamForge-owned durable fire fail
 // closed.
 func WithAgentAccess(agents *agentaccess.Service) Option {
 	return func(s *Service) { s.agents = agents }
@@ -962,8 +962,8 @@ func (s *Service) dispatchJob(ctx context.Context, job Job) error {
 	s.mu.Unlock()
 
 	// Plugin-owned jobs are delivered only to their registered plugin listeners;
-	// they carry no user/system authority and never enter Stella's agent/workflow
-	// execution paths. Every Stella-owned durable fire is authorized here before
+	// they carry no user/system authority and never enter TeamForge's agent/workflow
+	// execution paths. Every TeamForge-owned durable fire is authorized here before
 	// branching, including workflow and handler-mode system jobs.
 	var fireAuthority authz.Authority
 	if job.OwnerKind != JobOwnerPlugin {

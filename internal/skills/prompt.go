@@ -16,7 +16,7 @@ func BuildPromptSection(ctx context.Context, build pkgplugins.SystemPromptContex
 		store = build.Platform.SkillStore()
 	}
 
-	svc := NewService(store, build.StellaHome)
+	svc := NewService(store, build.TeamForgeHome)
 	vc := pkgplugins.SkillViewContext{
 		UserID:  build.UserID,
 		AgentID: build.AgentID,

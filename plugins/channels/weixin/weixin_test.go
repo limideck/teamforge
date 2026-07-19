@@ -1163,9 +1163,9 @@ func TestBuildBaseInfo(t *testing.T) {
 		t.Error("BotAgent must not be empty")
 	}
 	// In test/dev builds version.Version is empty, so BotAgent falls back to "OpenClaw".
-	// Production builds inject a version via ldflags → BotAgent = "Stella/<version>".
-	if info.BotAgent != "OpenClaw" && !strings.HasPrefix(info.BotAgent, "Stella/") {
-		t.Errorf("BotAgent %q must be 'OpenClaw' or start with 'Stella/'", info.BotAgent)
+	// Production builds inject a version via ldflags → BotAgent = "TeamForge/<version>".
+	if info.BotAgent != "OpenClaw" && !strings.HasPrefix(info.BotAgent, "TeamForge/") {
+		t.Errorf("BotAgent %q must be 'OpenClaw' or start with 'TeamForge/'", info.BotAgent)
 	}
 }
 

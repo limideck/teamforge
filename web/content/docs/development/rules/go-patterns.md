@@ -1,6 +1,6 @@
 ---
 title: Go patterns
-description: Recurring correctness patterns for Stella's Go backend.
+description: Recurring correctness patterns for TeamForge's Go backend.
 ---
 
 ## Locks and happens-before

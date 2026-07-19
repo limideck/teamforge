@@ -1,6 +1,6 @@
 ---
 title: API design rules
-description: REST API conventions for Stella, following Google's API Improvement Proposals (AIP).
+description: REST API conventions for TeamForge, following Google's API Improvement Proposals (AIP).
 ---
 
 > This is a **rule file** for contributors. When you add or change any HTTP API,
@@ -8,7 +8,7 @@ description: REST API conventions for Stella, following Google's API Improvement
 > [`api/CLAUDE.md`](https://github.com/limideck/teamforge/blob/main/api/CLAUDE.md);
 > this page is the design contract those specs must satisfy.
 
-Stella follows Google's API Design Guide and its AIP (API Improvement Proposals).
+TeamForge follows Google's API Design Guide and its AIP (API Improvement Proposals).
 The core philosophy: APIs are **resource-oriented** — model the domain as
 resources (nouns) with a small set of standard methods (verbs), and let HTTP do
 what HTTP does.
@@ -246,7 +246,7 @@ Every paginated List method uses cursor-based pagination with these names.
 
 ### Rules
 
-- Tokens are opaque — clients must not parse them. Stella encodes a base64
+- Tokens are opaque — clients must not parse them. TeamForge encodes a base64
   offset; treat it as a cursor, not a number.
 - Clients must not change request parameters between pages (except `page_size`
   and `page_token`); the server returns 400 if they do.
@@ -391,7 +391,7 @@ are gone. Model plugin facets as sub-resources of the plugin.
 
 ## Versioning
 
-Stella's API is internal — served only to the CLI, Web UI, and first-party
+TeamForge's API is internal — served only to the CLI, Web UI, and first-party
 clients — so it is unversioned and evolves together with its clients. Never
 break an existing field's type or meaning; add new fields instead, and remove
 fields only after confirming no client uses them.

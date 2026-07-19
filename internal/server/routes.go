@@ -44,7 +44,7 @@ func (s *Server) registerStaticRoutes() {
 	s.mux.HandleFunc("GET /auth/login/{provider}", s.handleOIDCLogin)
 	s.mux.HandleFunc("GET /auth/callback/{provider}", s.handleOIDCCallback)
 	// OAuth2 authorization server (issue #613) — protocol wire endpoints, not
-	// OpenAPI/JSON API. /oauth/authorize needs a Stella session (consent);
+	// OpenAPI/JSON API. /oauth/authorize needs a TeamForge session (consent);
 	// /oauth/token authenticates the client and is auth-exempt (middleware.go).
 	s.mux.HandleFunc("GET /oauth/authorize", s.handleOAuthAuthorize)
 	s.mux.HandleFunc("POST /oauth/authorize", s.handleOAuthAuthorize)

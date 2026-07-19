@@ -6,19 +6,19 @@
   <a href="README.md">English</a> | 中文
 </p>
 
-# Stella — 为每个团队打造共享的 AI 同事
+# TeamForge — 为每个团队打造共享的 AI 同事
 
-> **⚠️ 正在快速开发中** — Stella 还不稳定。API、配置格式和行为都可能变化。不建议用于生产环境。
+> **⚠️ 正在快速开发中** — TeamForge 还不稳定。API、配置格式和行为都可能变化。不建议用于生产环境。
 
-Stella 把团队里重复的专业能力——财务、HR、工程、研究——变成共享的 AI 同事。配置一次，其他人就能在自己已经在用的聊天工具里直接问它。
+TeamForge 把团队里重复的专业能力——财务、HR、工程、研究——变成共享的 AI 同事。配置一次，其他人就能在自己已经在用的聊天工具里直接问它。
 
-业务负责人为 agent 配置 instructions、skills、tools、knowledge 和记忆策略。配置好之后，谁都不必再为了推进工作去学财务系统、招聘工具或内部工具链——把目标告诉 agent，它就会在你设定的边界内把事做完。每个人和 agent 之间都有独立的记忆，因此 Stella 理解不同的同事，而不是把所有人压成同一份画像。
+业务负责人为 agent 配置 instructions、skills、tools、knowledge 和记忆策略。配置好之后，谁都不必再为了推进工作去学财务系统、招聘工具或内部工具链——把目标告诉 agent，它就会在你设定的边界内把事做完。每个人和 agent 之间都有独立的记忆，因此 TeamForge 理解不同的同事，而不是把所有人压成同一份画像。
 
-在底层，Stella 是一个多租户、多用户、多 agent 系统，但它带给你的价值很简单：很多人可以同时依赖同一个 agent，每个 agent 都有自己的角色、模型、技能、工具、定时任务、工作区和安全边界，而控制权始终在你手里。你可以把它部署在自己选择的环境里，使用自己的模型 API 密钥，并从 Telegram、QQ、飞书、微信、Web UI 或终端访问它。
+在底层，TeamForge 是一个多租户、多用户、多 agent 系统，但它带给你的价值很简单：很多人可以同时依赖同一个 agent，每个 agent 都有自己的角色、模型、技能、工具、定时任务、工作区和安全边界，而控制权始终在你手里。你可以把它部署在自己选择的环境里，使用自己的模型 API 密钥，并从 Telegram、QQ、飞书、微信、Web UI 或终端访问它。
 
-小团队和独立开发者也可以用同一套配置——让一个 agent 去做没人有空做的后台工作——但 Stella 首先是为那些反复花钱让专家回答同样问题的团队打造的。
+小团队和独立开发者也可以用同一套配置——让一个 agent 去做没人有空做的后台工作——但 TeamForge 首先是为那些反复花钱让专家回答同样问题的团队打造的。
 
-## 为什么使用 Stella
+## 为什么使用 TeamForge
 
 - **谁都能直接问。** 同事不必为了得到帮助去学财务或 HR 系统——在聊天里问 agent，它就会把事做完。
 - **一个专家，全员共享。** 业务负责人把 agent 配置一次；整个团队复用它，而不是去打扰那个专家。
@@ -44,11 +44,11 @@ stellad server
 
 你也可以使用 `go install github.com/limideck/teamforge/cmd/stellad@latest` 安装，或从 [Releases](https://github.com/limideck/teamforge/releases) 下载二进制文件。
 
-详见[完整快速开始指南](web/content/docs/getting-started/quickstart.zh.md)。要在 Kubernetes 上运行 Stella，请使用生产级 [Helm chart](web/content/docs/admin/kubernetes.zh.md)。
+详见[完整快速开始指南](web/content/docs/getting-started/quickstart.zh.md)。要在 Kubernetes 上运行 TeamForge，请使用生产级 [Helm chart](web/content/docs/admin/kubernetes.zh.md)。
 
 ## 连接聊天渠道
 
-所有渠道共享同一套记忆。你可以从一个渠道开始，再切换到另一个渠道，Stella 会接上之前的上下文。
+所有渠道共享同一套记忆。你可以从一个渠道开始，再切换到另一个渠道，TeamForge 会接上之前的上下文。
 
 | 渠道     | 连接方式               | 流式响应支持         |
 | -------- | ---------------------- | -------------------- |
@@ -63,7 +63,7 @@ stellad server
 
 ## 技能
 
-技能是可复用的操作手册，教会 Stella 如何执行特定任务。Stella 通过内置工具管理技能——直接在对话中让她搜索、安装或加载技能。
+技能是可复用的操作手册，教会 TeamForge 如何执行特定任务。TeamForge 通过内置工具管理技能——直接在对话中让她搜索、安装或加载技能。
 
 ## 文档
 

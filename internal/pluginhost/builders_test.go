@@ -66,7 +66,7 @@ func TestBuildEnabledToolsBuildsOptionalAndRequiredToolsWithRuntimeContext(t *te
 		Paths: pkgplugins.ToolPaths{
 			UserRoot:    "/user",
 			ToolsBinDir: "/tools/bin",
-			StellaHome:  "/stella",
+			TeamForgeHome:  "/stella",
 			AgentRoot:   "/agent",
 			ProjectRoot: "/project",
 		},

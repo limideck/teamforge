@@ -62,7 +62,7 @@ type CreateOptions struct {
 	Network        string      // optional Docker network to join (e.g. to reach stellad in DooD); ignored when NetworkMode is disabled
 	Env            map[string]string
 	User           string            // optional container user override
-	Labels         map[string]string // must include LabelSessionID + LabelStellaHome + LabelCreatedAt
+	Labels         map[string]string // must include LabelSessionID + LabelTeamForgeHome + LabelCreatedAt
 	Name           string            // optional; caller builds "stella-sandbox-<session-id>"
 }
 

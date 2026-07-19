@@ -8,14 +8,14 @@ The webhook channel turns an agent into an HTTP endpoint you can trigger from an
 
 Before you start, make sure you have:
 
-- A running Stella server (`stellad server`)
+- A running TeamForge server (`stellad server`)
 - At least one AI provider configured in the Web UI (e.g. Anthropic, OpenAI)
 - An enabled agent you want the webhook to run
 
 ## How it works
 
 1. An admin creates a webhook channel in the Web UI and binds it to **an agent**. It is enabled the moment it's created.
-2. Stella gives you an ingress URL: `https://your-host/webhooks/<channel-id>`.
+2. TeamForge gives you an ingress URL: `https://your-host/webhooks/<channel-id>`.
 3. A caller sends `POST` to that URL with a personal access token (PAT). The token's user must be allowed to run the bound agent.
 4. The request body becomes the agent's message. The agent runs **as the calling user** — with that user's tools, memory, and permissions. Different callers hitting the same URL each run as themselves.
 5. Depending on the reply mode, the caller gets an immediate `202 Accepted` or waits for the agent's reply.
@@ -83,7 +83,7 @@ Any other value than `true`/`false` (or `1`/`0`) for `?wait=` is rejected with `
 
 > **Persistent sessions and concurrency:** a persistent session runs one trigger at a time. If a trigger arrives while a previous run is still in flight, it is rejected with `429 Too Many Requests` (in both reply modes) -- wait for the in-flight run to finish and retry. Ephemeral mode is not affected: every trigger gets its own session.
 
-> **Persistent sessions:** persistent mode uses one long-lived agent runner per caller. Stella supports one server replica; the Helm chart enforces that topology.
+> **Persistent sessions:** persistent mode uses one long-lived agent runner per caller. TeamForge supports one server replica; the Helm chart enforces that topology.
 
 ## Response codes
 

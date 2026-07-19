@@ -256,7 +256,7 @@ func TestWrapCommand_linux_outOfRootWritableBind(t *testing.T) {
 	if err := os.MkdirAll(userDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	sandboxUserDir := filepath.Join(sandboxStellaHome, "users", "u1", ".mise-tools")
+	sandboxUserDir := filepath.Join(sandboxTeamForgeHome, "users", "u1", ".mise-tools")
 
 	policy := sandboxpkg.Policy{
 		Filesystem: sandboxpkg.FilesystemPolicy{
@@ -306,7 +306,7 @@ func TestWrapCommand_linux_inWorkspaceWritableMountSkipped(t *testing.T) {
 	if err := os.MkdirAll(miseDir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	sandboxMiseDir := filepath.Join(sandboxStellaHome, "users", "u1", ".mise-tools")
+	sandboxMiseDir := filepath.Join(sandboxTeamForgeHome, "users", "u1", ".mise-tools")
 
 	policy := sandboxpkg.Policy{
 		Filesystem: sandboxpkg.FilesystemPolicy{
@@ -324,7 +324,7 @@ func TestWrapCommand_linux_inWorkspaceWritableMountSkipped(t *testing.T) {
 
 	joined := strings.Join(args, " ")
 	if strings.Contains(joined, sandboxMiseDir) {
-		t.Errorf("in-workspace writable mount must not be re-bound under %s: %v", sandboxStellaHome, args)
+		t.Errorf("in-workspace writable mount must not be re-bound under %s: %v", sandboxTeamForgeHome, args)
 	}
 	if !strings.Contains(joined, "--bind "+userHome+" /workspace") {
 		t.Errorf("expected realRoot bind to /workspace covering the mise tree, got %v", args)
@@ -355,7 +355,7 @@ func TestWrapCommand_linux_inUserDataWritableMountSkipped(t *testing.T) {
 		Filesystem: sandboxpkg.FilesystemPolicy{
 			WorkspaceRoot: agentDir,
 			WorkingDir:    "/workspace",
-			Mounts:        []sandboxpkg.Mount{{HostPath: agentDir, SandboxPath: "/workspace", Access: sandboxpkg.MountReadWrite}, {HostPath: userData, SandboxPath: "/user", Access: sandboxpkg.MountReadWrite}, {HostPath: writableDir, SandboxPath: filepath.Join(sandboxStellaHome, "users", "u1", "data", "scratch"), Access: sandboxpkg.MountReadWrite}},
+			Mounts:        []sandboxpkg.Mount{{HostPath: agentDir, SandboxPath: "/workspace", Access: sandboxpkg.MountReadWrite}, {HostPath: userData, SandboxPath: "/user", Access: sandboxpkg.MountReadWrite}, {HostPath: writableDir, SandboxPath: filepath.Join(sandboxTeamForgeHome, "users", "u1", "data", "scratch"), Access: sandboxpkg.MountReadWrite}},
 		},
 		Network: sandboxpkg.NetworkPolicy{Mode: sandboxpkg.NetworkAllowAll},
 	}
@@ -366,9 +366,9 @@ func TestWrapCommand_linux_inUserDataWritableMountSkipped(t *testing.T) {
 	}
 
 	joined := strings.Join(args, " ")
-	sandboxWritableDir := filepath.Join(sandboxStellaHome, "users", "u1", "data", "scratch")
+	sandboxWritableDir := filepath.Join(sandboxTeamForgeHome, "users", "u1", "data", "scratch")
 	if strings.Contains(joined, sandboxWritableDir) {
-		t.Errorf("under-/user writable mount must not be re-bound under %s: %v", sandboxStellaHome, args)
+		t.Errorf("under-/user writable mount must not be re-bound under %s: %v", sandboxTeamForgeHome, args)
 	}
 	if !strings.Contains(joined, "--bind "+userData+" /user") {
 		t.Errorf("expected --bind %s /user covering the writable mount, got %v", userData, args)

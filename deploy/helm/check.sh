@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lint and render-assert the Stella Helm chart. All secret material here is fake.
+# Lint and render-assert the TeamForge Helm chart. All secret material here is fake.
 set -euo pipefail
 
 CHART_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/stella" && pwd)"

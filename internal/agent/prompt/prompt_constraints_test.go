@@ -25,7 +25,7 @@ func TestBuildSystemPrompt_ConstraintsInjected(t *testing.T) {
 	}
 
 	p := prompt.BuildSystemPromptFromDB(ctx, prompt.DBPromptParams{
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 		Memory:       fake,
 		UserID:       "1",
 		AgentID:      "agent1",
@@ -46,7 +46,7 @@ func TestBuildSystemPrompt_NoConstraints_SectionAbsent(t *testing.T) {
 	fake := memorytest.New()
 
 	p := prompt.BuildSystemPromptFromDB(context.Background(), prompt.DBPromptParams{
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 		Memory:       fake,
 		UserID:       "1",
 		AgentID:      "agent1",
@@ -67,7 +67,7 @@ func TestBuildSystemPrompt_ConstraintsBefore_AgentSoul(t *testing.T) {
 	}
 
 	p := prompt.BuildSystemPromptFromDB(ctx, prompt.DBPromptParams{
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 		Memory:       fake,
 		UserID:       "1",
 		AgentID:      "agent1",
@@ -90,7 +90,7 @@ func TestBuildSystemPrompt_ConstraintsBefore_AgentSoul(t *testing.T) {
 func TestBuildSystemPrompt_WithoutMemoryProvider(t *testing.T) {
 	// When no memory provider is given, Constraints should be nil and section absent.
 	p := prompt.BuildSystemPromptFromDB(context.Background(), prompt.DBPromptParams{
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 	})
 
 	if strings.Contains(p, "## Constraints") {

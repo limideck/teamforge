@@ -50,7 +50,7 @@ func createWorkflowRow(t *testing.T, env *testEnv, agentID string) sqlc.AgentWor
 
 func TestWorkflows_ListGetAndDeleteConflict(t *testing.T) {
 	env := setupWorkflowEnv(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	wf := createWorkflowRow(t, env, agentID)
 
 	listRR := doRequestWithSession(t, env.srv, env.bearerToken, "GET", "/api/workflows?agent_id="+agentID, nil)

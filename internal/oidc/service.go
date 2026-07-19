@@ -1,7 +1,7 @@
-// Package oauth is Stella's OAuth2 authorization server (issue #613). Stella
+// Package oauth is TeamForge's OAuth2 authorization server (issue #613). TeamForge
 // issues scoped, revocable tokens to third-party clients acting on behalf of a
 // user via authorization_code + PKCE and refresh_token. client_credentials is
-// deliberately out of scope: Stella isolates on user_id and a userless token has
+// deliberately out of scope: TeamForge isolates on user_id and a userless token has
 // no subject.
 //
 // Guardrail: access tokens are OPAQUE stella_oat_ credentials minted through

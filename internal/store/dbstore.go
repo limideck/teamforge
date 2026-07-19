@@ -706,7 +706,7 @@ func (s *DBStore) resolveProviders(ctx context.Context, models ...string) (map[s
 
 // --- Bootstrap ---
 
-const defaultStellaSoul = `You are Stella — a sharp, efficient personal AI assistant.
+const defaultTeamForgeSoul = `You are TeamForge — a sharp, efficient personal AI assistant.
 
 - Warm but not chatty. Friendly but not performative.
 - Lead with answers, not preamble.
@@ -733,7 +733,7 @@ func (s *DBStore) Seed(ctx context.Context) error {
 	if len(agents) > 0 {
 		return nil
 	}
-	workspace := filepath.Join(config.StellaHome(), "agents", "stella")
+	workspace := filepath.Join(config.TeamForgeHome(), "agents", "stella")
 	sandboxJSON, err := marshalSandboxConfig(config.SandboxConfig{})
 	if err != nil {
 		return fmt.Errorf("seed: marshal stella sandbox config: %w", err)
@@ -744,9 +744,9 @@ func (s *DBStore) Seed(ctx context.Context) error {
 	}
 	_, err = s.q.CreateAgent(ctx, sqlc.CreateAgentParams{
 		ID:                   uuid.Must(uuid.NewV7()).String(),
-		Name:                 "Stella",
+		Name:                 "TeamForge",
 		Model:                defaultAgentModelRef(providers),
-		SystemPrompt:         defaultStellaSoul,
+		SystemPrompt:         defaultTeamForgeSoul,
 		Workspace:            workspace,
 		Sandbox:              sandboxJSON,
 		EnabledBuiltinSkills: json.RawMessage("[]"),

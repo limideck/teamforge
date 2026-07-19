@@ -135,8 +135,8 @@ func setupAdmin(t *testing.T) *testEnv {
 	t.Helper()
 	t.Setenv("STELLA_HOME", filepath.Join(t.TempDir(), "stella-home"))
 	t.Setenv("STELLA_SCOPED_TOKEN_SECRET", "test-scoped-secret")
-	config.ResetStellaHome()
-	t.Cleanup(config.ResetStellaHome)
+	config.ResetTeamForgeHome()
+	t.Cleanup(config.ResetTeamForgeHome)
 	db := dbtest.New(t)
 
 	store := cfgstore.NewDBStore(db)
@@ -230,7 +230,7 @@ func setupAdmin(t *testing.T) *testEnv {
 	credSvc := connections.NewService(nil, sqlc.New(db), oauth.NewFlowStore(), baseURL)
 	homeDir, _ := os.UserHomeDir()
 	systemPromptBuilder, err := sessionaccess.NewSystemPromptBuilder(sessionaccess.SystemPromptDeps{
-		StellaHome: config.StellaHome(),
+		TeamForgeHome: config.TeamForgeHome(),
 		HomeDir:    homeDir,
 		Memory:     mem,
 		Agents:     sessionaccess.ConfigPromptAgentStore{Store: store},
@@ -570,8 +570,8 @@ func TestListAgents(t *testing.T) {
 	if len(agents) == 0 {
 		t.Fatal("expected at least one agent")
 	}
-	if agents[0].Name != "Stella" {
-		t.Errorf("agent Name = %q, want %q", agents[0].Name, "Stella")
+	if agents[0].Name != "TeamForge" {
+		t.Errorf("agent Name = %q, want %q", agents[0].Name, "TeamForge")
 	}
 }
 
@@ -891,7 +891,7 @@ func TestUpdateWeixinChannelUsesPluginHostRuntime(t *testing.T) {
 func TestPublicChannelsOnlyIncludeEnabledChannels(t *testing.T) {
 	env := setupAdmin(t)
 	octx := context.Background()
-	stellaID := findStellaID(t, env)
+	stellaID := findTeamForgeID(t, env)
 	enableChannelPlugin(t, env, pkgchannel.PlatformTelegram)
 	enableChannelPlugin(t, env, pkgchannel.PlatformFeishu)
 

@@ -46,7 +46,7 @@ func postgresDownloadRuntimeCommand() *ucli.Command {
 					return fmt.Errorf("postgres download-runtime: no default runtime source for %s/%s. %s", runtime.GOOS, runtime.GOARCH, pgruntime.MissingRuntimeHint())
 				}
 			}
-			root, err := downloadPostgresRuntime(c.Context, os.Stderr, config.StellaHome(), c.String("repo"), source, c.Bool("force"))
+			root, err := downloadPostgresRuntime(c.Context, os.Stderr, config.TeamForgeHome(), c.String("repo"), source, c.Bool("force"))
 			if err != nil {
 				return err
 			}

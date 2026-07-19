@@ -1,6 +1,6 @@
 ---
 title: Project tracker
-description: GitHub Projects and Issues workflow for Stella requirements and status.
+description: GitHub Projects and Issues workflow for TeamForge requirements and status.
 ---
 
 Manage requirements and development status entirely in GitHub. **GitHub Projects**
@@ -15,9 +15,9 @@ Use these coordinates directly — do not re-resolve or guess:
 
 | Project                                                        | Repo              | Number | Node ID                |
 | -------------------------------------------------------------- | ----------------- | ------ | ---------------------- |
-| [Stella](https://github.com/orgs/CherryHQ/projects/14/views/1) | `limideck/teamforge` | 14     | `PVT_kwDOCzFCf84BXEej` |
+| [TeamForge](https://github.com/orgs/CherryHQ/projects/14/views/1) | `limideck/teamforge` | 14     | `PVT_kwDOCzFCf84BXEej` |
 
-### Project fields (Stella #14)
+### Project fields (TeamForge #14)
 
 | Field      | ID                               | Type          | Options                                                                                    |
 | ---------- | -------------------------------- | ------------- | ------------------------------------------------------------------------------------------ |

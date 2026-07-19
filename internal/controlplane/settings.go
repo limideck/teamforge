@@ -55,12 +55,12 @@ func (a *Access) SetEmbeddingSettings(ctx context.Context, upd EmbeddingUpdate) 
 // SearchCliToolRegistry searches the mise tool registry so the UI can add a CLI
 // tool by name instead of a hand-written backend key.
 func (a *Access) SearchCliToolRegistry(ctx context.Context, query string, limit int) ([]manifestplugins.RegistryTool, error) {
-	return manifestplugins.SearchRegistry(ctx, config.StellaHome(), query, limit)
+	return manifestplugins.SearchRegistry(ctx, config.TeamForgeHome(), query, limit)
 }
 
 // CliToolLatest resolves the latest installable version for a mise tool key.
 func (a *Access) CliToolLatest(ctx context.Context, tool string) (string, error) {
-	return manifestplugins.LatestVersion(ctx, config.StellaHome(), tool)
+	return manifestplugins.LatestVersion(ctx, config.TeamForgeHome(), tool)
 }
 
 // GetOAuthProviderConfig returns the stored OAuth provider client configuration.

@@ -85,9 +85,9 @@ func createSessionTmpMounts(policy sandboxpkg.Policy) ([]tmpMount, error) {
 	}, nil
 }
 
-// adjustStellaHome returns the sandbox-view STELLA_HOME directory.
+// adjustTeamForgeHome returns the sandbox-view STELLA_HOME directory.
 // On macOS (Seatbelt), no path remapping; uses the real host path.
-func adjustStellaHome(stellaHome string) string { return stellaHome }
+func adjustTeamForgeHome(stellaHome string) string { return stellaHome }
 
 // checkSandboxRequirements verifies that sandbox-exec is available and functional.
 func checkSandboxRequirements() error {

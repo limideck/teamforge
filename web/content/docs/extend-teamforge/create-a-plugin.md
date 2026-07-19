@@ -1,6 +1,6 @@
 ---
 title: Create A Plugin
-description: Step-by-step guide for adding a new built-in plugin to Stella.
+description: Step-by-step guide for adding a new built-in plugin to TeamForge.
 ---
 
 ## Start With The Plugin ID
@@ -185,7 +185,7 @@ host.SetInfo(pkgplugins.PluginInfo{
     Kind:        "tool",
     Name:        "notify",
     DisplayName: "Notify",
-    Description: "Send notifications through Stella's configured notification routes.",
+    Description: "Send notifications through TeamForge's configured notification routes.",
     Capabilities: []string{
         pkgplugins.CapabilityTool,
     },
@@ -261,6 +261,6 @@ Good examples already exist in:
 
 ## Next Reading
 
-- [Capabilities](/docs/extend-stella/capabilities)
-- [Platform API](/docs/extend-stella/platform)
-- [Examples](/docs/extend-stella/examples)
+- [Capabilities](/docs/extend-teamforge/capabilities)
+- [Platform API](/docs/extend-teamforge/platform)
+- [Examples](/docs/extend-teamforge/examples)

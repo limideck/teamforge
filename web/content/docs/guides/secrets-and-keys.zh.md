@@ -4,15 +4,15 @@ title: 密钥管理
 
 ## 保险库的作用
 
-Stella 的保险库会加密存储 API key、令牌和其他机密信息。用户密钥只有三个部分：**名称、值、作用域**。
+TeamForge 的保险库会加密存储 API key、令牌和其他机密信息。用户密钥只有三个部分：**名称、值、作用域**。
 
-投递是自动的。Agent 会话启动时，Stella 会把所有匹配作用域的用户密钥放进 sandbox 环境变量，环境变量名就是密钥名。如果某个 CLI 需要 `GITHUB_TOKEN`，就把密钥命名为 `GITHUB_TOKEN`。
+投递是自动的。Agent 会话启动时，TeamForge 会把所有匹配作用域的用户密钥放进 sandbox 环境变量，环境变量名就是密钥名。如果某个 CLI 需要 `GITHUB_TOKEN`，就把密钥命名为 `GITHUB_TOKEN`。
 
-OAuth 凭据等系统托管密钥只供 Stella 内部代码读取，不会暴露成 sandbox 环境变量。
+OAuth 凭据等系统托管密钥只供 TeamForge 内部代码读取，不会暴露成 sandbox 环境变量。
 
 ## 设置
 
-使用保险库前，先生成主加密密钥并提供给 Stella。
+使用保险库前，先生成主加密密钥并提供给 TeamForge。
 
 ### 1. 生成主密钥
 
@@ -22,7 +22,7 @@ stellad vault keygen
 
 复制以 `AGE-SECRET-KEY-1` 开头的那一行。`stellad vault keygen --help` 是引导参数的权威来源。
 
-### 2. 使用密钥启动 Stella
+### 2. 使用密钥启动 TeamForge
 
 ```bash
 export STELLA_VAULT_KEY="AGE-SECRET-KEY-1..."
@@ -31,7 +31,7 @@ stellad server
 
 > **请备份主密钥。** 如果丢失，所有已存储密钥都会永久无法恢复。请把它保存在密码管理器或其他安全位置。
 
-这就是全部设置。新用户加入时，Stella 会自动处理每个用户的加密。
+这就是全部设置。新用户加入时，TeamForge 会自动处理每个用户的加密。
 
 ## 添加密钥
 
@@ -53,19 +53,19 @@ stellad server
 | 管理员凭据 · 全局       | 管理员     | 所有用户的 Agent 会话 |
 | 管理员凭据 · 指定 Agent | 管理员     | 所选 Agent 的会话     |
 
-多个作用域定义同名密钥时，Stella 按这个优先级取值：你的指定 Agent 密钥、你的所有 Agent 密钥、管理员指定 Agent 密钥、管理员全局密钥。
+多个作用域定义同名密钥时，TeamForge 按这个优先级取值：你的指定 Agent 密钥、你的所有 Agent 密钥、管理员指定 Agent 密钥、管理员全局密钥。
 
 ### 从聊天会话
 
-你也可以在对话中存储密钥。当 Stella 需要一个 key 时，用 config 命令发送：
+你也可以在对话中存储密钥。当 TeamForge 需要一个 key 时，用 config 命令发送：
 
 ```text
 /config SECRET_NAME your-secret-value
 ```
 
-这会把值直接写入保险库，不会暴露在对话历史中。密钥存储后，Stella 会继续你的任务。
+这会把值直接写入保险库，不会暴露在对话历史中。密钥存储后，TeamForge 会继续你的任务。
 
-你也可以让 Stella 管理密钥：
+你也可以让 TeamForge 管理密钥：
 
 - **“列出我的保险库密钥。”**
 - **“删除 GITHUB_TOKEN 密钥。”**
@@ -82,7 +82,7 @@ stellad server
 
 每次会话都会重新加载密钥。如果你添加或更新了密钥，更改会在下次会话生效。
 
-Agent 会话不会收到 Stella API bearer token。Agent 使用内置工具访问 Stella 能力，而不是在 sandbox 内调用 HTTP API。
+Agent 会话不会收到 TeamForge API bearer token。Agent 使用内置工具访问 TeamForge 能力，而不是在 sandbox 内调用 HTTP API。
 
 ## 密钥命名规则
 

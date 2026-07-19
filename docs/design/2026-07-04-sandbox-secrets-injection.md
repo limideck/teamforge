@@ -15,7 +15,7 @@ Sandbox 内的工具依赖 secrets 才能工作,当前做法是把凭证以环�
 当前实现放大了这个风险面,三个具体问题(按严重度排序):
 
 1. **Vault 全量注入**。`buildSandboxEnv` 把用户 vault 的所有 entry `maps.Copy` 进每个 sandbox(`internal/agent/sandbox/env.go:173`),与本次 session 用不用无关。跑纯写作任务的 agent 也持有用户全部 API key。
-2. **Legacy `STELLA_TOKEN` 绕过 API-scope 检查**。vault 注入的 90 天自动 token(`internal/auth/token_service.go:88`)被 `Enforce` 豁免 scope 校验(`internal/credential/enforce.go`,`KindLegacyStellaToken`;handler 层 ownership/admin 检查仍在)。泄露即近乎全量 API 面、90 天有效。
+2. **Legacy `STELLA_TOKEN` 绕过 API-scope 检查**。vault 注入的 90 天自动 token(`internal/auth/token_service.go:88`)被 `Enforce` 豁免 scope 校验(`internal/credential/enforce.go`,`KindLegacyTeamForgeToken`;handler 层 ownership/admin 检查仍在)。泄露即近乎全量 API 面、90 天有效。
 3. **Egress 只有两档**。`NetworkMode` 仅 `disabled` / `allow_all`(`pkg/sandbox/policy.go:12-17`)。泄露的最后一跳没有任何拦截。
 
 ## 2. 威胁模型与诚实边界
@@ -78,7 +78,7 @@ vault entry 增加注入语义(复用现有 per-user / per-agent scope 骨架,`i
 
 ### Phase 1c — 凭证降值
 
-- **砍掉 legacy `STELLA_TOKEN`**:停止注入 90 天 auto token,scoped session token 成为唯一形态;移除 `KindLegacyStellaToken` 的 scope 豁免。机制(签发、轮转)已齐备,主要是清理与兼容排查。
+- **砍掉 legacy `STELLA_TOKEN`**:停止注入 90 天 auto token,scoped session token 成为唯一形态;移除 `KindLegacyTeamForgeToken` 的 scope 豁免。机制(签发、轮转)已齐备,主要是清理与兼容排查。
 - **OAuth 派生凭证短时效化**:照抄 raw-bundle-剥除的先例再进一步,provider 支持的场景换成短时效窄 scope 形式(如 GitHub App installation token:1 小时过期、可限 repo)。泄露从"灾难"降为"一小时窗口内的有限 scope"。
 
 ### Phase 2 — Egress 白名单(承重墙)
@@ -128,7 +128,7 @@ sandbox 只持有无价值的 session placeholder;出站流量经 stellad 侧代
 ## 8. Refs
 
 - 注入单点: `internal/agent/sandbox/env.go:132,173,193,237`
-- Scope 豁免: `internal/credential/enforce.go`、`internal/credential/principal.go`(`KindLegacyStellaToken`)
+- Scope 豁免: `internal/credential/enforce.go`、`internal/credential/principal.go`(`KindLegacyTeamForgeToken`)
 - NetworkPolicy: `pkg/sandbox/policy.go:12-17`
 - Vault scope 骨架: `internal/vault/service.go:278,283`
 - Token 签发/轮转: `internal/auth/token_service.go:88,196`、`internal/agent/sandbox/refresh.go`

@@ -1,11 +1,11 @@
 ---
 title: Plugin Overview
-description: Concepts, architecture, and lifecycle for Stella's built-in plugin system.
+description: Concepts, architecture, and lifecycle for TeamForge's built-in plugin system.
 ---
 
 ## What A Plugin Is
 
-In Stella, a plugin is the ownership unit for a feature area.
+In TeamForge, a plugin is the ownership unit for a feature area.
 
 A plugin:
 
@@ -14,7 +14,7 @@ A plugin:
 - can register one or more capabilities against the plugin host
 - is compiled into the `stellad` binary at build time
 
-Stella does not load third-party binaries or subprocess plugins. Built-in plugins register themselves during process startup through Go `init()` functions.
+TeamForge does not load third-party binaries or subprocess plugins. Built-in plugins register themselves during process startup through Go `init()` functions.
 
 ## The Public Design
 
@@ -76,7 +76,7 @@ This matters because one plugin can own more than one capability.
 
 ## Capability Model
 
-Stella's built-in plugin system supports these capability types:
+TeamForge's built-in plugin system supports these capability types:
 
 - `AdminSpec`: config defaults, schema, validation, redaction, and status
 - `ToolSpec`: agent-callable tools
@@ -101,7 +101,7 @@ Examples:
 
 ## CLI-Backed Tool Plugins
 
-Some `tool/*` plugins do not expose an Stella JSON tool at all. Instead, they own
+Some `tool/*` plugins do not expose an TeamForge JSON tool at all. Instead, they own
 CLI integration that affects bash sessions and prompt guidance.
 
 Examples now include:
@@ -189,7 +189,7 @@ Do not add a plugin for generic internal helpers. Plugins are feature boundaries
 
 ## Next Reading
 
-- [Create a Plugin](/docs/extend-stella/create-a-plugin)
-- [Capabilities](/docs/extend-stella/capabilities)
-- [Platform API](/docs/extend-stella/platform)
-- [Examples](/docs/extend-stella/examples)
+- [Create a Plugin](/docs/extend-teamforge/create-a-plugin)
+- [Capabilities](/docs/extend-teamforge/capabilities)
+- [Platform API](/docs/extend-teamforge/platform)
+- [Examples](/docs/extend-teamforge/examples)

@@ -810,7 +810,7 @@ function RecallySection({ lang }: { lang: Lang }) {
                     : "Self-hosting team AI: the model isn't the hard part"}
                 </h3>
                 <div className="reader-article-meta">
-                  {isZh ? "作者 Stella 团队 · 5 分钟读完" : "Stella team · 5 min read"}
+                  {isZh ? "作者 TeamForge 团队 · 5 分钟读完" : "TeamForge team · 5 min read"}
                 </div>
                 <div className="reader-article-body">
                   <p>

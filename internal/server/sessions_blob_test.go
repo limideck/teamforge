@@ -91,8 +91,8 @@ func (assetSessionAssignments) ListUserAgentIDs(context.Context, string) ([]stri
 func TestGetWorkspaceFileContentRestoresAssetFromAuthorityOnMiss(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("STELLA_HOME", home)
-	config.ResetStellaHome()
-	defer config.ResetStellaHome()
+	config.ResetTeamForgeHome()
+	defer config.ResetTeamForgeHome()
 	remote, err := blob.NewFSStore(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
@@ -131,8 +131,8 @@ func TestGetWorkspaceFileContentRestoresAssetFromAuthorityOnMiss(t *testing.T) {
 func TestGetWorkspaceRawContentUsesConstrainedInlineResponse(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("STELLA_HOME", home)
-	config.ResetStellaHome()
-	defer config.ResetStellaHome()
+	config.ResetTeamForgeHome()
+	defer config.ResetTeamForgeHome()
 	mem := memorytest.New()
 	if err := mem.SaveInfo(context.Background(), memory.SessionInfo{ID: "s1", UserID: "u1", AgentID: "a1"}); err != nil {
 		t.Fatal(err)
@@ -176,8 +176,8 @@ func (failingPutStore) Put(context.Context, string, io.Reader) error {
 func TestCreateWorkspaceFilePersistsAssetToAuthority(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("STELLA_HOME", home)
-	config.ResetStellaHome()
-	defer config.ResetStellaHome()
+	config.ResetTeamForgeHome()
+	defer config.ResetTeamForgeHome()
 	remote, err := blob.NewFSStore(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
@@ -214,8 +214,8 @@ func TestCreateWorkspaceFilePersistsAssetToAuthority(t *testing.T) {
 func TestCreateWorkspaceFileRollsBackLocalOnAuthorityFailure(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("STELLA_HOME", home)
-	config.ResetStellaHome()
-	defer config.ResetStellaHome()
+	config.ResetTeamForgeHome()
+	defer config.ResetTeamForgeHome()
 	mem := memorytest.New()
 	if err := mem.SaveInfo(context.Background(), memory.SessionInfo{ID: "s1", UserID: "u1", AgentID: "a1"}); err != nil {
 		t.Fatal(err)
@@ -251,8 +251,8 @@ func (lazyMissingReader) Read([]byte) (int, error) { return 0, os.ErrNotExist }
 func TestMoveWorkspaceFileMirrorsAssetToAuthority(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("STELLA_HOME", home)
-	config.ResetStellaHome()
-	defer config.ResetStellaHome()
+	config.ResetTeamForgeHome()
+	defer config.ResetTeamForgeHome()
 	remote, err := blob.NewFSStore(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
@@ -307,8 +307,8 @@ func TestMoveWorkspaceFileMirrorsAssetToAuthority(t *testing.T) {
 func TestUpdateWorkspaceFileContentMirrorsAssetToAuthority(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("STELLA_HOME", home)
-	config.ResetStellaHome()
-	defer config.ResetStellaHome()
+	config.ResetTeamForgeHome()
+	defer config.ResetTeamForgeHome()
 	remote, err := blob.NewFSStore(t.TempDir())
 	if err != nil {
 		t.Fatal(err)
@@ -345,8 +345,8 @@ func TestUpdateWorkspaceFileContentMirrorsAssetToAuthority(t *testing.T) {
 func TestGetWorkspaceFileContentRestoreMissLeavesNoAssetDir(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("STELLA_HOME", home)
-	config.ResetStellaHome()
-	defer config.ResetStellaHome()
+	config.ResetTeamForgeHome()
+	defer config.ResetTeamForgeHome()
 	mem := memorytest.New()
 	if err := mem.SaveInfo(context.Background(), memory.SessionInfo{ID: "s1", UserID: "u1", AgentID: "a1"}); err != nil {
 		t.Fatal(err)
@@ -368,8 +368,8 @@ func TestGetWorkspaceFileContentRestoreMissLeavesNoAssetDir(t *testing.T) {
 func TestUploadWorkspaceFileMirrorsToAuthority(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("STELLA_HOME", home)
-	config.ResetStellaHome()
-	defer config.ResetStellaHome()
+	config.ResetTeamForgeHome()
+	defer config.ResetTeamForgeHome()
 	remote, err := blob.NewFSStore(t.TempDir())
 	if err != nil {
 		t.Fatal(err)

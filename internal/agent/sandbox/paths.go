@@ -10,7 +10,7 @@ import (
 
 // Paths is the path set sandbox policy creation and tool registration depend on.
 type Paths struct {
-	StellaHome string
+	TeamForgeHome string
 	AgentRoot  string
 	UserRoot   string
 	// WorkspaceRoot is the agent's workspace root — the sandbox HOME and cwd in
@@ -26,15 +26,15 @@ type Paths struct {
 	WorkDir string
 }
 
-// ResolvePaths validates cfg.Paths and fills derived fields (StellaHome default, WorkDir).
+// ResolvePaths validates cfg.Paths and fills derived fields (TeamForgeHome default, WorkDir).
 // When ProjectRoot is set and is a valid subpath of UserRoot, WorkDir is set to ProjectRoot.
 func ResolvePaths(cfg Config) (Paths, error) {
 	p := cfg.Paths
-	if p.StellaHome == "" {
-		p.StellaHome = config.StellaHome()
+	if p.TeamForgeHome == "" {
+		p.TeamForgeHome = config.TeamForgeHome()
 	}
-	if resolved, err := filepath.EvalSymlinks(p.StellaHome); err == nil {
-		p.StellaHome = resolved
+	if resolved, err := filepath.EvalSymlinks(p.TeamForgeHome); err == nil {
+		p.TeamForgeHome = resolved
 	}
 	if p.AgentRoot == "" {
 		return Paths{}, fmt.Errorf("agent_root is required")
@@ -109,8 +109,8 @@ func workspaceRoot(userRoot string, cfg Config) string {
 // bind-mount path.
 func ProcessEnv(paths Paths) map[string]string {
 	env := map[string]string{}
-	if paths.StellaHome != "" {
-		env["STELLA_HOME"] = paths.StellaHome
+	if paths.TeamForgeHome != "" {
+		env["STELLA_HOME"] = paths.TeamForgeHome
 	}
 	return env
 }

@@ -6,19 +6,19 @@
   English | <a href="README.zh.md">中文</a>
 </p>
 
-# Stella — Shared AI coworkers for every team
+# TeamForge — Shared AI coworkers for every team
 
-> **⚠️ Under Heavy Development** — Stella is not stable. APIs, config formats, and behavior may change without notice. Not recommended for production use.
+> **⚠️ Under Heavy Development** — TeamForge is not stable. APIs, config formats, and behavior may change without notice. Not recommended for production use.
 
-Stella turns the expertise your team repeats — finance, HR, engineering, research — into shared AI coworkers. Set an agent up once; everyone else just asks it in the chat tools they already use.
+TeamForge turns the expertise your team repeats — finance, HR, engineering, research — into shared AI coworkers. Set an agent up once; everyone else just asks it in the chat tools they already use.
 
-A domain owner gives an agent its instructions, skills, tools, knowledge, and memory rules. After that, nobody has to learn the finance system, the recruiting tool, or the internal toolchain to move work forward — they tell the agent the goal, and it does the work within the boundaries you set. Each person gets their own memory with the agent, so Stella understands different teammates without flattening everyone into one profile.
+A domain owner gives an agent its instructions, skills, tools, knowledge, and memory rules. After that, nobody has to learn the finance system, the recruiting tool, or the internal toolchain to move work forward — they tell the agent the goal, and it does the work within the boundaries you set. Each person gets their own memory with the agent, so TeamForge understands different teammates without flattening everyone into one profile.
 
 Under the hood it's a single-tenant, multi-user, multi-agent system: one deployment is one trust boundary, many people can rely on it at once, and each agent has its own role, model, skills, tools, schedules, workspace, and safety boundaries. Deploy it where you want, use your own model API keys, and reach it from Telegram, QQ, Feishu, WeChat, the Web UI, or the terminal.
 
-Small teams and individual developers can run the same setup — one agent doing the back-office work no one has time for — but Stella is built first for teams who keep paying their experts to answer the same questions.
+Small teams and individual developers can run the same setup — one agent doing the back-office work no one has time for — but TeamForge is built first for teams who keep paying their experts to answer the same questions.
 
-## Why use Stella
+## Why use TeamForge
 
 - **Anyone just asks.** A teammate doesn't learn the finance or HR system to get help — they ask the agent in chat, and it does the work.
 - **One expert, shared by everyone.** A domain owner builds an agent once; the whole team reuses it instead of interrupting the specialist.
@@ -44,11 +44,11 @@ stellad server
 
 You can also install with `go install github.com/limideck/teamforge/cmd/stellad@latest` or download binaries from [Releases](https://github.com/limideck/teamforge/releases).
 
-See the [full quickstart guide](web/content/docs/getting-started/quickstart.md) for detailed steps. To run Stella on Kubernetes, use the production [Helm chart](web/content/docs/admin/kubernetes.md).
+See the [full quickstart guide](web/content/docs/getting-started/quickstart.md) for detailed steps. To run TeamForge on Kubernetes, use the production [Helm chart](web/content/docs/admin/kubernetes.md).
 
 ## Connect your channels
 
-All channels share the same memory. Chat from one, switch to another, and Stella picks up where you left off.
+All channels share the same memory. Chat from one, switch to another, and TeamForge picks up where you left off.
 
 | Channel  | How to connect               | Streaming support |
 | -------- | ---------------------------- | ----------------- |
@@ -63,7 +63,7 @@ You can bind a channel to a specific agent, or let users switch agents with `/ag
 
 ## Skills
 
-Skills are reusable playbooks that teach Stella how to perform specific tasks. Stella manages skills through a built-in tool — ask her to search, install, or load skills directly in conversation.
+Skills are reusable playbooks that teach TeamForge how to perform specific tasks. TeamForge manages skills through a built-in tool — ask her to search, install, or load skills directly in conversation.
 
 ## Documentation
 

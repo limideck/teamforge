@@ -33,7 +33,7 @@ const userDataMount = sandboxpkg.MountUserData
 
 // stellaHomeMount is the in-container root for the read-only host STELLA_HOME
 // assets sessions need. Only selected subdirectories are bind-mounted.
-const stellaHomeMount = sandboxpkg.MountStellaHome
+const stellaHomeMount = sandboxpkg.MountTeamForgeHome
 
 func nextSessionID() string { return sandboxpkg.NewSessionID() }
 
@@ -54,19 +54,19 @@ type dockerFactory struct {
 
 // NewFactory returns a Factory backed by a Docker container-per-session strategy.
 //
-// When cfg.StellaHome is non-empty, construction performs I/O:
+// When cfg.TeamForgeHome is non-empty, construction performs I/O:
 //   - Runtime mode resolution: reads $STELLA_DOCKER_SANDBOX_MODE and the
 //     matching mode-specific env ($STELLA_HOME_HOST or $STELLA_HOME_VOLUME).
 //     No container runtime auto-detection is used.
 //   - User tool resolution: loads the builtin and user plugin manifests
 //     ($STELLA_HOME/plugins.yaml) to populate UserToolBinaries.
 //
-// Both steps are skipped when StellaHome is empty (e.g. unit tests), making
+// Both steps are skipped when TeamForgeHome is empty (e.g. unit tests), making
 // construction cheap and infallible in that case.
 func NewFactory(cfg Config) (sandboxpkg.Factory, error) {
-	if cfg.StellaHome != "" {
+	if cfg.TeamForgeHome != "" {
 		var err error
-		cfg, err = applyDockerMode(cfg, cfg.StellaHome)
+		cfg, err = applyDockerMode(cfg, cfg.TeamForgeHome)
 		if err != nil {
 			return nil, err
 		}
@@ -74,7 +74,7 @@ func NewFactory(cfg Config) (sandboxpkg.Factory, error) {
 		cfg = autodetectServerReachability(detectCtx, cfg)
 		cancel()
 		if len(cfg.UserToolBinaries) == 0 {
-			tools, err := resolveUserToolBinaries(cfg.StellaHome)
+			tools, err := resolveUserToolBinaries(cfg.TeamForgeHome)
 			if err != nil {
 				return nil, fmt.Errorf("resolve docker user tools: %w", err)
 			}
@@ -117,11 +117,11 @@ func (f *dockerFactory) Supported(policy sandboxpkg.Policy) error {
 // EnsureReady performs preflight checks (daemon reachability, image availability)
 // and orphan cleanup. Safe to call multiple times; orphan cleanup runs at most once.
 func (f *dockerFactory) EnsureReady(ctx context.Context) error {
-	if err := Preflight(ctx, PreflightConfig{StellaHome: f.cfg.StellaHome, Docker: f.cfg}); err != nil {
+	if err := Preflight(ctx, PreflightConfig{TeamForgeHome: f.cfg.TeamForgeHome, Docker: f.cfg}); err != nil {
 		return err
 	}
 	f.cleanupOrphansOnce.Do(func() {
-		scope := f.cfg.cleanupScope(f.cfg.StellaHome)
+		scope := f.cfg.cleanupScope(f.cfg.TeamForgeHome)
 		if scope == "" {
 			return
 		}
@@ -151,7 +151,7 @@ func (f *dockerFactory) CreateSession(ctx context.Context, policy sandboxpkg.Pol
 		return nil, fmt.Errorf("docker session: Image is required")
 	}
 
-	if f.cfg.StellaHome != "" {
+	if f.cfg.TeamForgeHome != "" {
 		if err := f.EnsureReady(ctx); err != nil {
 			return nil, err
 		}
@@ -199,7 +199,7 @@ func (f *dockerFactory) CreateSession(ctx context.Context, policy sandboxpkg.Pol
 		Env:            mergeEnv(policy.Env, nil),
 		Labels: map[string]string{
 			dockerclient.LabelSessionID:  sessionID,
-			dockerclient.LabelStellaHome: cleanupScope,
+			dockerclient.LabelTeamForgeHome: cleanupScope,
 			dockerclient.LabelCreatedAt:  time.Now().UTC().Format(time.RFC3339),
 			dockerclient.LabelOwnerPID:   strconv.Itoa(os.Getpid()),
 		},
@@ -361,15 +361,15 @@ func (f *dockerFactory) configureSessionMounts(opts *dockerclient.CreateOptions,
 }
 
 func (f *dockerFactory) configureVolumeMounts(opts *dockerclient.CreateOptions, policy sandboxpkg.Policy, workspaceHost, userDataHost string) ([]sandboxpkg.Mount, string, error) {
-	workspaceSubpath, ok := relativePathWithin(f.cfg.StellaHome, workspaceHost)
+	workspaceSubpath, ok := relativePathWithin(f.cfg.TeamForgeHome, workspaceHost)
 	if !ok {
-		return nil, "", fmt.Errorf("docker session: workspace %q is not inside STELLA_HOME %q; cannot use volume mode", workspaceHost, f.cfg.StellaHome)
+		return nil, "", fmt.Errorf("docker session: workspace %q is not inside STELLA_HOME %q; cannot use volume mode", workspaceHost, f.cfg.TeamForgeHome)
 	}
 	if workspaceSubpath == "." {
 		return nil, "", fmt.Errorf("docker session: workspace must be a subdirectory of STELLA_HOME, not STELLA_HOME itself")
 	}
 	opts.ExtraMounts = append(opts.ExtraMounts, dockerclient.Mount{
-		HostPath:      f.cfg.StellaHomeVolume,
+		HostPath:      f.cfg.TeamForgeHomeVolume,
 		ContainerPath: workspaceMount,
 		ReadOnly:      false,
 		Type:          dockerclient.MountTypeVolume,
@@ -381,13 +381,13 @@ func (f *dockerFactory) configureVolumeMounts(opts *dockerclient.CreateOptions, 
 		if m.Access == sandboxpkg.MountReadOnly && !dirExists(m.HostPath) {
 			continue
 		}
-		subpath, ok := relativePathWithin(f.cfg.StellaHome, m.HostPath)
+		subpath, ok := relativePathWithin(f.cfg.TeamForgeHome, m.HostPath)
 		if !ok || subpath == "." {
 			logSkippedSandboxMount(DockerSandboxModeVolume, m.HostPath, "path is outside STELLA_HOME and cannot be mounted from the named volume")
 			continue
 		}
 		opts.ExtraMounts = append(opts.ExtraMounts, dockerclient.Mount{
-			HostPath:      f.cfg.StellaHomeVolume,
+			HostPath:      f.cfg.TeamForgeHomeVolume,
 			ContainerPath: m.SandboxPath,
 			ReadOnly:      m.Access == sandboxpkg.MountReadOnly,
 			Type:          dockerclient.MountTypeVolume,
@@ -398,7 +398,7 @@ func (f *dockerFactory) configureVolumeMounts(opts *dockerclient.CreateOptions, 
 			mountedUserDataHost = m.HostPath
 		}
 		if m.Access == sandboxpkg.MountReadOnly {
-			appendWorkspaceRelativeReadOnlyMount(opts, f.cfg.StellaHomeVolume, m.HostPath, workspaceHost, subpath, dockerclient.MountTypeVolume)
+			appendWorkspaceRelativeReadOnlyMount(opts, f.cfg.TeamForgeHomeVolume, m.HostPath, workspaceHost, subpath, dockerclient.MountTypeVolume)
 		}
 	}
 	opts.WorkspaceHost = ""
@@ -408,7 +408,7 @@ func (f *dockerFactory) configureVolumeMounts(opts *dockerclient.CreateOptions, 
 func (f *dockerFactory) configureBindMounts(opts *dockerclient.CreateOptions, policy sandboxpkg.Policy, workspaceHost, userDataHost string) ([]sandboxpkg.Mount, string, string, error) {
 	daemonWorkspaceHost, ok := f.cfg.daemonPath(workspaceHost)
 	if !ok {
-		return nil, "", "", fmt.Errorf("docker session: workspace %q is not under STELLA_HOME %q; cannot use bind-mount mode", workspaceHost, f.cfg.StellaHome)
+		return nil, "", "", fmt.Errorf("docker session: workspace %q is not under STELLA_HOME %q; cannot use bind-mount mode", workspaceHost, f.cfg.TeamForgeHome)
 	}
 	opts.WorkspaceHost = daemonWorkspaceHost
 	mounted := []sandboxpkg.Mount{{HostPath: workspaceHost, SandboxPath: workspaceMount, Access: sandboxpkg.MountReadWrite}}
@@ -492,7 +492,7 @@ func dockerMountProvidedByImage(m sandboxpkg.Mount) bool {
 	if err != nil {
 		return false
 	}
-	_, ok := dockerImageProvidedStellaDirs[rel]
+	_, ok := dockerImageProvidedTeamForgeDirs[rel]
 	return ok
 }
 
@@ -521,12 +521,12 @@ func appendWorkspaceRelativeReadOnlyMount(opts *dockerclient.CreateOptions, sour
 	})
 }
 
-// dockerImageProvidedStellaDirs are STELLA_HOME subdirs the sandbox image bakes
+// dockerImageProvidedTeamForgeDirs are STELLA_HOME subdirs the sandbox image bakes
 // itself, built for the container's linux platform: the mise binary (bin) and the
 // shared system mise tree (.mise-tools). They must NOT be mounted from the host —
 // whose binaries may be a different platform — so the /opt/stella image versions
 // win and the per-user relative symlinks resolve against a runnable system tree.
-var dockerImageProvidedStellaDirs = map[string]struct{}{
+var dockerImageProvidedTeamForgeDirs = map[string]struct{}{
 	"bin":         {},
 	".mise-tools": {},
 }
@@ -548,13 +548,13 @@ func (f *dockerFactory) mountPerUserToolTrees(opts *dockerclient.CreateOptions, 
 		if m.Access != sandboxpkg.MountReadWrite || m.SandboxPath == workspaceMount || m.SandboxPath == userDataMount {
 			continue
 		}
-		sub, ok := relativePathWithin(f.cfg.StellaHome, m.HostPath)
+		sub, ok := relativePathWithin(f.cfg.TeamForgeHome, m.HostPath)
 		if !ok || sub == "." {
 			logSkippedSandboxMount(f.cfg.RuntimeMode, m.HostPath, "writable mount is outside STELLA_HOME and cannot be remapped")
 			continue
 		}
 		if f.cfg.RuntimeMode == DockerSandboxModeVolume {
-			opts.ExtraMounts = append(opts.ExtraMounts, dockerclient.Mount{HostPath: f.cfg.StellaHomeVolume, ContainerPath: m.SandboxPath, Type: dockerclient.MountTypeVolume, VolumeSubpath: filepath.ToSlash(sub)})
+			opts.ExtraMounts = append(opts.ExtraMounts, dockerclient.Mount{HostPath: f.cfg.TeamForgeHomeVolume, ContainerPath: m.SandboxPath, Type: dockerclient.MountTypeVolume, VolumeSubpath: filepath.ToSlash(sub)})
 		} else if daemonPath, ok := f.cfg.daemonPath(m.HostPath); ok {
 			opts.ExtraMounts = append(opts.ExtraMounts, dockerclient.Mount{HostPath: daemonPath, ContainerPath: m.SandboxPath})
 		} else {
@@ -595,7 +595,7 @@ type mountTableOptions struct {
 
 // buildMountTable returns the process-view bind mount set that path resolution
 // should consult. Host paths here are intentionally not daemon-translated: file
-// tools run in the Stella process namespace, not the Docker daemon namespace.
+// tools run in the TeamForge process namespace, not the Docker daemon namespace.
 func buildMountTable(opts mountTableOptions) []dockerclient.Mount {
 	mounts := make([]dockerclient.Mount, 0, len(opts.Mounts)+1)
 	if len(opts.Mounts) == 0 {

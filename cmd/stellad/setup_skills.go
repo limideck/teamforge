@@ -11,7 +11,7 @@ import (
 const cliSkillsUserID = "1"
 
 func cliUserSkillsDir(snap *config.Snapshot) (string, error) {
-	userDir, err := agent.SetupUserWorkspace(config.StellaHome(), cliSkillsUserID, snap.AgentID)
+	userDir, err := agent.SetupUserWorkspace(config.TeamForgeHome(), cliSkillsUserID, snap.AgentID)
 	if err != nil {
 		return "", err
 	}

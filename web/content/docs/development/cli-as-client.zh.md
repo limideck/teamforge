@@ -2,15 +2,15 @@
 title: CLI 与原生 agent 工具
 ---
 
-> 本节面向为 Stella 贡献代码的开发者。
+> 本节面向为 TeamForge 贡献代码的开发者。
 
 ## 概述
 
 `stellad server` 是唯一会打开 PostgreSQL、写 server 自有文件、抓取 feed、或修改
-Stella 状态的进程。人类使用的界面通过 HTTP 调 server；agent 使用原生内置工具，
+TeamForge 状态的进程。人类使用的界面通过 HTTP 调 server；agent 使用原生内置工具，
 这些工具在 server 侧以 `authz.Identity` facade 执行。
 
-旧的 sandbox 模式已经移除：sandbox 镜像不再携带 Stella CLI，Stella 也不再向
+旧的 sandbox 模式已经移除：sandbox 镜像不再携带 TeamForge CLI，TeamForge 也不再向
 agent 会话注入 scoped bearer token。agent 不能在 sandbox 内认证到 HTTP API。需要给
 agent 能力时，提供原生工具。
 

@@ -75,6 +75,6 @@ Rules:
 
 ## Timeline and recovery
 
-Each goal has an append-only timeline. The Web UI uses it as the human surface for plan submissions, attempt start/finish, acceptance results, lifecycle changes, and human messages; one-shot execution sessions are internal audit plumbing and are hidden from normal user session lists. If a non-dependency blocked goal receives a human timeline message, Stella records the message, authorizes one extra attempt, and dispatches it with that guidance. Dependency-blocked goals record the message but do not retry until the upstream changes or is waived.
+Each goal has an append-only timeline. The Web UI uses it as the human surface for plan submissions, attempt start/finish, acceptance results, lifecycle changes, and human messages; one-shot execution sessions are internal audit plumbing and are hidden from normal user session lists. If a non-dependency blocked goal receives a human timeline message, TeamForge records the message, authorizes one extra attempt, and dispatches it with that guidance. Dependency-blocked goals record the message but do not retry until the upstream changes or is waived.
 
-Attempts carry a lease and heartbeat. If a worker crashes or Stella restarts, the lease expires and the dispatcher reclaims the goal if the convergence budget remains. Submitted evidence and terminal state are durable because they are written to the append-only acceptance ledger and goal timeline.
+Attempts carry a lease and heartbeat. If a worker crashes or TeamForge restarts, the lease expires and the dispatcher reclaims the goal if the convergence budget remains. Submitted evidence and terminal state are durable because they are written to the append-only acceptance ledger and goal timeline.

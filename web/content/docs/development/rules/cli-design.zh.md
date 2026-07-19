@@ -1,11 +1,11 @@
 ---
 title: CLI 设计规则
-description: Stella 的 stellad 运维命令约定。
+description: TeamForge 的 stellad 运维命令约定。
 ---
 
-> 这是给贡献者看的**规则文件**。新增或修改 `stellad` 命令前，先读这页并遵守它。Stella 遵循 [Command Line Interface Guidelines](https://github.com/cli-guidelines/cli-guidelines) 的精神：命令要可预测、可脚本化、可组合，并且善待凌晨两点还在终端里的用户。
+> 这是给贡献者看的**规则文件**。新增或修改 `stellad` 命令前，先读这页并遵守它。TeamForge 遵循 [Command Line Interface Guidelines](https://github.com/cli-guidelines/cli-guidelines) 的精神：命令要可预测、可脚本化、可组合，并且善待凌晨两点还在终端里的用户。
 
-Stella 现在只有一个二进制：`stellad`。它负责启动服务器、后台服务管理、升级、引导工具和数据库维护。它不是人类聊天客户端，也不是代理集成面。代理能力通过 x-agent-tool/toolgen 以原生工具交付，并使用服务端身份；不要新增面向 sandbox 的 CLI 命令、scoped bearer token 捷径，或第二个客户端二进制。
+TeamForge 现在只有一个二进制：`stellad`。它负责启动服务器、后台服务管理、升级、引导工具和数据库维护。它不是人类聊天客户端，也不是代理集成面。代理能力通过 x-agent-tool/toolgen 以原生工具交付，并使用服务端身份；不要新增面向 sandbox 的 CLI 命令、scoped bearer token 捷径，或第二个客户端二进制。
 
 当前 `stellad` 命令面包括：
 
@@ -161,7 +161,7 @@ abc123    open      Fix scheduler retry
 错误应简短、具体、可行动：
 
 ```text
-connect to Stella server: connection refused (start it with `stellad server`)
+connect to TeamForge server: connection refused (start it with `stellad server`)
 ```
 
 坏错误会泄漏实现细节或让用户猜：
@@ -226,7 +226,7 @@ flag > environment variable > persisted config > default
 
 | 变量                  | 用途                              |
 | --------------------- | --------------------------------- |
-| `STELLA_HOME`         | Stella 主目录                     |
+| `STELLA_HOME`         | TeamForge 主目录                     |
 | `STELLA_DATABASE_URL` | 外部 PostgreSQL 连接 URL          |
 | `STELLA_VAULT_KEY`    | 守护进程保险库加密用的 age 私钥   |
 | `LOG_LEVEL`           | CLI 日志详细程度（默认 `INFO`）   |
@@ -248,7 +248,7 @@ flag > environment variable > persisted config > default
 如果命令需要服务器但服务器不可用，说明怎么修：
 
 ```text
-connect to Stella server: connection refused (start it with `stellad server`)
+connect to TeamForge server: connection refused (start it with `stellad server`)
 ```
 
 ## 日志与详细程度
@@ -268,7 +268,7 @@ CLI 用户什么都会脚本化。命令名、flag 名、JSON 字段和退出行
 - JSON 字段优先增量添加，不改变字段类型。
 - 移除行为前检查文档、测试和已知调用方。
 
-**发布前例外。** Stella 还没有稳定发布，所以没有外部脚本需要保护。在第一个 release 前，优先完全符合新设计，而不是保留兼容垫片：把命令改成正确形状，并直接删除 legacy alias。发布后再完整执行上面的兼容性规则。
+**发布前例外。** TeamForge 还没有稳定发布，所以没有外部脚本需要保护。在第一个 release 前，优先完全符合新设计，而不是保留兼容垫片：把命令改成正确形状，并直接删除 legacy alias。发布后再完整执行上面的兼容性规则。
 
 ## 实现检查清单
 

@@ -2,9 +2,9 @@
 title: 群聊多 Agent
 ---
 
-> 本页面面向开发 Stella 群聊支持的开发者:channel 适配器、消息 event log、arbiter/dispatcher、群记忆、session 身份。面向用户的指南见 channel 文档。
+> 本页面面向开发 TeamForge 群聊支持的开发者:channel 适配器、消息 event log、arbiter/dispatcher、群记忆、session 身份。面向用户的指南见 channel 文档。
 
-Stella 的群聊**让多个 agent 进入同一个物理群**。每个 agent 是独立的平台 bot;单个后端进程托管全部 bot,因此中央 arbiter 能成为真正可执行的发言闸门。本页记录让这件事安全的数据模型与身份规则。Web UI 与平台适配器共用的目标请求到回复流程见[群聊数据流](/docs/development/group-chat-dataflow)。
+TeamForge 的群聊**让多个 agent 进入同一个物理群**。每个 agent 是独立的平台 bot;单个后端进程托管全部 bot,因此中央 arbiter 能成为真正可执行的发言闸门。本页记录让这件事安全的数据模型与身份规则。Web UI 与平台适配器共用的目标请求到回复流程见[群聊数据流](/docs/development/group-chat-dataflow)。
 
 设计在动手前一次定死,因为大部分一旦带数据就难回头:新表(event log、群记忆、membership、ingest cursor)和 `ctx_conversation` 的归属列都是「上线带数据就回不去」的难改门。
 
@@ -42,7 +42,7 @@ Stella 的群聊**让多个 agent 进入同一个物理群**。每个 agent 是�
 - **同一条人类消息可能被多个 bot 投递。** event log 的幂等键无论哪个 bot 送达都收敛成一行。
 - **dispatch/arbiter 只触发一次**,仅在该消息首次成功插入 event log 时。
 
-否掉的方案:一个 bot 扮演多个虚拟 agent。平台无法区分虚拟身份,@mention 和投递都要 Stella 自己模拟,arbiter 退化成建议。
+否掉的方案:一个 bot 扮演多个虚拟 agent。平台无法区分虚拟身份,@mention 和投递都要 TeamForge 自己模拟,arbiter 退化成建议。
 
 ## Event log(D2)
 
@@ -115,7 +115,7 @@ AppendGroupMessage(ctx, msg) -> (result{inserted|existing}, seq)
 type Mention struct {
     Raw        string // 平台原始 @ 文本(@username / <at open_id> ...),审计/兜底
     PlatformID string // 平台侧被 @ 的标识(username / open_id / qq number)
-    AgentID    string // 解析命中的 Stella agent;解析不到则空
+    AgentID    string // 解析命中的 TeamForge agent;解析不到则空
 }
 ```
 
@@ -176,7 +176,7 @@ CREATE TABLE ctx_group_memory (
       → 对选中的 agent 逐个:runtime → publisher(通过 reply_channel_id)
 ```
 
-- 任何 `@mention` 信号都留在 L0 规则路径。已解析的 mention 绕过 `MaxRepliesPerTrigger`:用户一条消息 @ 多个群成员时,所有被 @ 的成员都会回复。平台 mention 无法解析到 Stella 群成员时不会被静默丢弃:dispatcher 会 fall-through 到同一条无 mention 语义路径,因此显式 `@mention` 绝不会比普通消息更不可靠。Web 文本 mention 解析不出成员时仍按普通文本进入同一条无 mention 路径。
+- 任何 `@mention` 信号都留在 L0 规则路径。已解析的 mention 绕过 `MaxRepliesPerTrigger`:用户一条消息 @ 多个群成员时,所有被 @ 的成员都会回复。平台 mention 无法解析到 TeamForge 群成员时不会被静默丢弃:dispatcher 会 fall-through 到同一条无 mention 语义路径,因此显式 `@mention` 绝不会比普通消息更不可靠。Web 文本 mention 解析不出成员时仍按普通文本进入同一条无 mention 路径。
 - 无 mention 消息在配置了语义仲裁时走 L1 语义路由。分类器可以返回静默、单 agent 或受上限保护的多 agent 广播。失败、超时、无效 JSON 或无合格路由模型都折叠为静默。未配置语义仲裁时,唯一的自动回复是 Web 单成员群路由到唯一成员;其余任何群都静默,且多成员群会额外写 WARN 提示配置语义仲裁。
 - L1 路由模型按归属选择,不是随便取第一个成员。Web 群优先群 owner 自己的 agent,再退到 system-scope agent。Platform 群只允许 system-scope agent,避免把私有 agent 的凭据用于共享路由决策。
 - L1 只接收有界的公开路由元数据:agent ID/name、成员摘要(`system_prompt` 前 180 字符,有意发送以便正确路由),以及 `seq < currentSeq` 的有界历史群上下文。延迟 outbox 重试不会把未来消息当成历史上下文。
@@ -231,7 +231,7 @@ membership 表闭环:
 
 D9 让群 session 保持匿名,没有任何真人拥有运行时。但 agent 仍需知道**此刻是谁在说话**才能个性化回复。这是第二条身份轴,刻意与运行时/session 身份分离,使它永远不会变成后者。
 
-`memory.CurrentSpeaker` 携带逐轮发言人:`Platform`、`PlatformUserID`(仅查询/审计)、`DisplayName`、以及 `UserID`(发送者已关联时为解析出的 Stella 用户,未关联时为空)。它经由 `WithCurrentSpeaker` / `CurrentSpeakerFromContext` 走 context,与 `UserIDFromContext` 平行——绝不合并。
+`memory.CurrentSpeaker` 携带逐轮发言人:`Platform`、`PlatformUserID`(仅查询/审计)、`DisplayName`、以及 `UserID`(发送者已关联时为解析出的 TeamForge 用户,未关联时为空)。它经由 `WithCurrentSpeaker` / `CurrentSpeakerFromContext` 走 context,与 `UserIDFromContext` 平行——绝不合并。
 
 硬规则:
 

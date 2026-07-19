@@ -25,8 +25,8 @@ func TestProjectStoreResolveAndEnsure(t *testing.T) {
 
 	// Isolate the on-disk workspace this test creates under Ensure.
 	t.Setenv("STELLA_HOME", t.TempDir())
-	config.ResetStellaHome()
-	t.Cleanup(config.ResetStellaHome)
+	config.ResetTeamForgeHome()
+	t.Cleanup(config.ResetTeamForgeHome)
 
 	user, err := oidc.CreateUser(ctx, auth.User{ID: uuid.NewString(), Email: "projects@test.local", Name: "Projects"})
 	if err != nil {
@@ -95,7 +95,7 @@ func TestProjectStoreResolveAndEnsure(t *testing.T) {
 		t.Fatalf("Ensure not idempotent: %q != %q", again, newID)
 	}
 	// The created project's base_dir resolves to the agent's private area.
-	wantBase := UserAgentDir(config.StellaHome(), user.ID, freshAgent)
+	wantBase := UserAgentDir(config.TeamForgeHome(), user.ID, freshAgent)
 	gotBase, err := resolve(ctx, newID, user.ID)
 	if err != nil {
 		t.Fatalf("Resolve (created): %v", err)
@@ -164,8 +164,8 @@ func TestProjectStoreCRUDOwnershipAndTraversal(t *testing.T) {
 	oidc := appdb.NewOIDCStore(db)
 
 	t.Setenv("STELLA_HOME", t.TempDir())
-	config.ResetStellaHome()
-	t.Cleanup(config.ResetStellaHome)
+	config.ResetTeamForgeHome()
+	t.Cleanup(config.ResetTeamForgeHome)
 
 	user, err := oidc.CreateUser(ctx, auth.User{ID: uuid.NewString(), Email: "owner@test.local", Name: "Owner"})
 	if err != nil {
@@ -198,7 +198,7 @@ func TestProjectStoreCRUDOwnershipAndTraversal(t *testing.T) {
 	}
 
 	// Valid create under the agent's workspace.
-	validDir := UserAgentDir(config.StellaHome(), user.ID, agentID)
+	validDir := UserAgentDir(config.TeamForgeHome(), user.ID, agentID)
 	created, err := ps.Create(ctx, auth, agentID, "p1", validDir, nil)
 	if err != nil {
 		t.Fatalf("create: %v", err)

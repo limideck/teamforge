@@ -2,7 +2,7 @@
 title: 架构
 ---
 
-> 本节面向为 Stella 贡献代码的开发者。
+> 本节面向为 TeamForge 贡献代码的开发者。
 
 ## 系统概述
 
@@ -121,7 +121,7 @@ plugins/
 
 ## 提供商
 
-LLM 提供商采用插件模式。Stella 内置三种提供商：
+LLM 提供商采用插件模式。TeamForge 内置三种提供商：
 
 | 提供商            | API                  | 使用场景                                      |
 | ----------------- | -------------------- | --------------------------------------------- |
@@ -216,11 +216,11 @@ type Channel interface {
 }
 ```
 
-共享命令逻辑（`/new`、`/compact`、`/abort`、`/whoami`）位于通道协调层，每个通道委托给它以处理核心逻辑。`/model` 和 `/agent` 保持按通道处理，因为它们需要特定于平台的 UI（Telegram 使用内联键盘；QQ、Feishu 和微信使用文本列表）。聊天轮次按解析的 Stella 会话进行序列化，因此重叠的通道消息不会竞争相同的会话历史；`/abort` 取消该会话当前正在运行的轮次。
+共享命令逻辑（`/new`、`/compact`、`/abort`、`/whoami`）位于通道协调层，每个通道委托给它以处理核心逻辑。`/model` 和 `/agent` 保持按通道处理，因为它们需要特定于平台的 UI（Telegram 使用内联键盘；QQ、Feishu 和微信使用文本列表）。聊天轮次按解析的 TeamForge 会话进行序列化，因此重叠的通道消息不会竞争相同的会话历史；`/abort` 取消该会话当前正在运行的轮次。
 
 ### 通道入口归属
 
-Stella 只支持一个服务副本（[#637](https://github.com/limideck/teamforge/issues/637)）。Helm chart 强制 `replicaCount: 1` 和 `Recreate` 发布策略，因此托管通道机器人会在依赖完成装配后无条件启动。针对同一份通道配置运行两个 `stellad` 进程不受支持：Telegram 可能返回 409，微信、QQ 和 Feishu 可能重复投递。多副本通道入口需要完整的 offset 与 fencing 设计；单独的数据库租约并不能解决它。
+TeamForge 只支持一个服务副本（[#637](https://github.com/limideck/teamforge/issues/637)）。Helm chart 强制 `replicaCount: 1` 和 `Recreate` 发布策略，因此托管通道机器人会在依赖完成装配后无条件启动。针对同一份通道配置运行两个 `stellad` 进程不受支持：Telegram 可能返回 409，微信、QQ 和 Feishu 可能重复投递。多副本通道入口需要完整的 offset 与 fencing 设计；单独的数据库租约并不能解决它。
 
 优雅排空时，`pluginHost.Quiesce` 停止新的通道轮询，同时保留已接受的工作和通知发送器。最终的 `pluginHost.Stop` 只在 River 排空后执行，确保已接受工作仍可向外投递。
 

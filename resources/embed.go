@@ -1,5 +1,5 @@
 // Package resources bundles embedded resources (skills, souls, delegates, templates,
-// and builtin plugin manifest) that Stella ships with its binary.
+// and builtin plugin manifest) that TeamForge ships with its binary.
 // Runtime code accesses them through Registry, not by walking the filesystem directly.
 package resources
 

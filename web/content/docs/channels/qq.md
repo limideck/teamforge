@@ -2,20 +2,20 @@
 title: QQ Bot
 ---
 
-Stella includes a QQ bot that connects via WebSocket -- a persistent connection with no public URL required. You can chat with your AI assistant directly in QQ, send images and files for analysis, and use it in group chats.
+TeamForge includes a QQ bot that connects via WebSocket -- a persistent connection with no public URL required. You can chat with your AI assistant directly in QQ, send images and files for analysis, and use it in group chats.
 
 ## Prerequisites
 
 Before you start, make sure you have:
 
-- A running Stella server (`stellad server`)
+- A running TeamForge server (`stellad server`)
 - At least one AI provider configured in the Web UI (e.g. Anthropic, OpenAI)
 - A QQ Bot registered at the [QQ Bot Platform](https://q.qq.com/) with your AppID and AppSecret
 
 ## Setup
 
 1. Register a QQ Bot at [QQ Bot Platform](https://q.qq.com/) and note your AppID and AppSecret.
-2. Start your Stella server if it is not already running:
+2. Start your TeamForge server if it is not already running:
 
    ```bash
    stellad server

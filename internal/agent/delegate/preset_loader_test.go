@@ -331,7 +331,7 @@ func TestLoadDelegatePresetsAllFourTiers(t *testing.T) {
 	}
 
 	writeTestFile(t, filepath.Join(stellaHome, ".agents", "delegates", "stella-only.md"), preset("stella-only", "From stella"), 0o644)
-	writeTestFile(t, filepath.Join(stellaHome, ".agents", "delegates", "overlap.md"), preset("overlap", "Stella loses"), 0o644)
+	writeTestFile(t, filepath.Join(stellaHome, ".agents", "delegates", "overlap.md"), preset("overlap", "TeamForge loses"), 0o644)
 
 	writeTestFile(t, filepath.Join(agentRoot, ".agents", "delegates", "agent-only.md"), preset("agent-only", "From agent root"), 0o644)
 	writeTestFile(t, filepath.Join(agentRoot, ".agents", "delegates", "overlap.md"), preset("overlap", "Agent loses"), 0o644)
@@ -379,7 +379,7 @@ func TestLoadDelegatePresets_publicWrapper(t *testing.T) {
 	writeTestFile(t, filepath.Join(delegatesDir, "helper.md"),
 		[]byte("---\nname: helper\ndescription: A helper delegate\n---\nHelp the user."), 0o644)
 
-	presets := LoadDelegatePresets(LoadDelegatePresetsConfig{StellaHome: dir})
+	presets := LoadDelegatePresets(LoadDelegatePresetsConfig{TeamForgeHome: dir})
 	if len(presets) != 1 {
 		t.Fatalf("expected 1 preset, got %d", len(presets))
 	}

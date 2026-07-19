@@ -52,7 +52,7 @@ In group chats the bot participates automatically and group routing is decided s
 
 ### Access control
 
-Channel access is enforced by Stella's Authority-based services. Use the Web UI to manage users and channel configuration.
+Channel access is enforced by TeamForge's Authority-based services. Use the Web UI to manage users and channel configuration.
 
 ### Notifications
 
@@ -113,7 +113,7 @@ Connects via WebSocket (no public URL or webhook needed).
 - Edit-in-place streaming for progressive responses
 - Private (p2p) and group @mention support
 - Commands: `/new`, `/compact`, `/model`, `/agent`, `/whoami`
-- Feishu OAuth login and Feishu channel chat share `union_id`; Feishu OAuth login immediately links the channel identity to the same Stella user, with first channel message as a fallback.
+- Feishu OAuth login and Feishu channel chat share `union_id`; Feishu OAuth login immediately links the channel identity to the same TeamForge user, with first channel message as a fallback.
 - Chat transport only. Workspace automation moved out of builtin `feishu_*` tools; add a `lark-cli` skill yourself if you want that workflow.
 
 ## WeChat bot (iLink)
@@ -122,7 +122,7 @@ Connects via WebSocket (no public URL or webhook needed).
 2. Select Weixin, enter a name, keep the fixed channel ID `weixin`, and bind an enabled agent
 3. Click "Scan to create WeChat bot"
 4. Scan the QR code with WeChat and confirm bot creation
-5. Stella saves the returned iLink credentials automatically
+5. TeamForge saves the returned iLink credentials automatically
 
 WeChat channel config (JSON):
 
@@ -135,7 +135,7 @@ WeChat channel config (JSON):
 }
 ```
 
-Manual setup remains available in the Web UI under "I already have WeChat iLink credentials". WeChat is singleton-only in Stella because one iLink account does not support multiple independent bots.
+Manual setup remains available in the Web UI under "I already have WeChat iLink credentials". WeChat is singleton-only in TeamForge because one iLink account does not support multiple independent bots.
 
 Uses long-polling via iLink Bot API (no public URL needed). DM only for v1.
 

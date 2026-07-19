@@ -71,11 +71,11 @@ stellad upgrade 0.50.0                             # install a specific release
 stellad upgrade --install-dir "$HOME/.local/bin"  # custom install path
 ```
 
-`stellad upgrade` fetches a stable release from GitHub (the latest by default, or the version you pass as an argument), downloads the matching archive for the current OS/architecture while showing download progress, and replaces the running `stellad` binary by default. If the target directory is not writable, rerun the command with the required OS permission or use `--install-dir`. If the binary is locked or busy, stop the running Stella process or service first, then retry.
+`stellad upgrade` fetches a stable release from GitHub (the latest by default, or the version you pass as an argument), downloads the matching archive for the current OS/architecture while showing download progress, and replaces the running `stellad` binary by default. If the target directory is not writable, rerun the command with the required OS permission or use `--install-dir`. If the binary is locked or busy, stop the running TeamForge process or service first, then retry.
 
 ### Roll Out Structured Reflect
 
-Reflect's writer and lifecycle curator are independent boot-time controls. Restart Stella after each mode change.
+Reflect's writer and lifecycle curator are independent boot-time controls. Restart TeamForge after each mode change.
 
 1. Start with `STELLA_REFLECT_MODE=legacy` and `STELLA_REFLECT_CURATOR_MODE=shadow`. Shadow scans production data and records candidate volume, matched rules, runtime, and errors without changing Knowledge or Skills.
 2. After at least one complete Shadow scan, set `STELLA_REFLECT_MODE=structured` while keeping the curator in `shadow`. Verify Fact/Skill line progress, model calls, writes, no-ops, and failures.
@@ -136,7 +136,7 @@ stellad service logs --follow
 sudo stellad service uninstall --system
 ```
 
-The unit file is installed to `/etc/systemd/system/stella.service`.
+The unit file is installed to `/etc/systemd/system/teamforge.service`.
 
 ## Docker
 
@@ -220,13 +220,13 @@ docker buildx build --platform linux/amd64,linux/arm64 -t stella .
 
 ## Managed Deployment
 
-When you run Stella under an orchestrator (Kubernetes and similar), two things that are convenient locally become traps: the embedded single-node database and a base URL that points back at the pod. The Docker image refuses the first by default (`STELLA_REQUIRE_EXTERNAL_DB=1`), and Stella warns loudly about the second.
+When you run TeamForge under an orchestrator (Kubernetes and similar), two things that are convenient locally become traps: the embedded single-node database and a base URL that points back at the pod. The Docker image refuses the first by default (`STELLA_REQUIRE_EXTERNAL_DB=1`), and TeamForge warns loudly about the second.
 
 For Kubernetes, use the production Helm chart and its walkthrough in the [Kubernetes deployment guide](/docs/admin/kubernetes); the rest of this section explains the concepts the chart configures for you.
 
 ### The three URL roles
 
-Stella uses three distinct addresses. Keep them separate:
+TeamForge uses three distinct addresses. Keep them separate:
 
 | Variable            | Role                                                                                                                                                                     |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -240,9 +240,9 @@ Binding to `0.0.0.0` (`HOST`) does **not** give you a public URL: with `STELLA_B
 
 The Docker image sets `STELLA_REQUIRE_EXTERNAL_DB=1`: startup fails with an actionable error when `STELLA_DATABASE_URL` is unset, instead of silently starting the embedded PostgreSQL cluster on the container's ephemeral filesystem — with multiple replicas, each pod would even create its own database. Point `STELLA_DATABASE_URL` at an external PostgreSQL with `pgvector` and `pg_search`. To deliberately run embedded PostgreSQL in a single container backed by a persistent volume, set `STELLA_REQUIRE_EXTERNAL_DB=0`.
 
-Uploaded user assets also need durable storage. Without `STELLA_BLOB_S3_*`, the filesystem under `STELLA_HOME` is the single-node authority and must be persisted. Configuring an S3-compatible object store makes it the shared authority and treats local files as materializations. Stella currently exposes only the single-replica Helm topology; the future multi-replica topology will require the shared authority directly rather than introducing a second mode switch.
+Uploaded user assets also need durable storage. Without `STELLA_BLOB_S3_*`, the filesystem under `STELLA_HOME` is the single-node authority and must be persisted. Configuring an S3-compatible object store makes it the shared authority and treats local files as materializations. TeamForge currently exposes only the single-replica Helm topology; the future multi-replica topology will require the shared authority directly rather than introducing a second mode switch.
 
-A loopback base URL is never a startup error — it is legitimate when you reach Stella via `localhost` or `kubectl port-forward` — but Stella logs a loud warning when OAuth/OIDC login is configured against one, because login redirects would point back at the pod. Deployment charts should make `STELLA_BASE_URL` a required value; that layer knows it sits behind an ingress.
+A loopback base URL is never a startup error — it is legitimate when you reach TeamForge via `localhost` or `kubectl port-forward` — but TeamForge logs a loud warning when OAuth/OIDC login is configured against one, because login redirects would point back at the pod. Deployment charts should make `STELLA_BASE_URL` a required value; that layer knows it sits behind an ingress.
 
 ### Required environment for a managed deployment
 
@@ -257,7 +257,7 @@ A full Kubernetes manifest walkthrough is out of scope here.
 
 ### Graceful shutdown and probes
 
-Stella exposes two unauthenticated infrastructure endpoints for orchestrators:
+TeamForge exposes two unauthenticated infrastructure endpoints for orchestrators:
 
 | Path       | Meaning                                                                                                                              |
 | ---------- | ------------------------------------------------------------------------------------------------------------------------------------ |
@@ -312,7 +312,7 @@ terminationGracePeriodSeconds: 200
 
 ## Sandbox Backends
 
-Running Stella inside a Docker container (described above) is separate from using Docker as a sandbox backend for agent tool execution. Stella supports three sandbox backends: `docker`, `local`, and `none`. See the [Sandbox guide](/docs/guides/sandbox) for how to choose a backend, configure Docker sandbox modes, and troubleshoot common issues.
+Running TeamForge inside a Docker container (described above) is separate from using Docker as a sandbox backend for agent tool execution. TeamForge supports three sandbox backends: `docker`, `local`, and `none`. See the [Sandbox guide](/docs/guides/sandbox) for how to choose a backend, configure Docker sandbox modes, and troubleshoot common issues.
 
 ## Volumes & Data
 
@@ -336,7 +336,7 @@ Configuration is managed through the Web UI (default `http://localhost:25678`; u
 
 | Variable                         | Required                  | Description                                                                                                                                                                   |
 | -------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `STELLA_HOME`                    | No                        | Stella home directory (default `~/.stella`)                                                                                                                                   |
+| `STELLA_HOME`                    | No                        | TeamForge home directory (default `~/.stella`)                                                                                                                                   |
 | `STELLA_DATABASE_URL`            | Docker: yes; otherwise no | External PostgreSQL connection URL; unset uses the embedded cluster under `STELLA_HOME` outside Docker                                                                        |
 | `STELLA_BASE_URL`                | No¶                       | Public canonical URL for OAuth callbacks and channel deep links; unset derives from the bind host (loopback)                                                                  |
 | `STELLA_REQUIRE_EXTERNAL_DB`     | No                        | Fail startup when `STELLA_DATABASE_URL` is unset instead of starting embedded PostgreSQL; the Docker image sets `1`, override with `0` for embedded PG on a persistent volume |

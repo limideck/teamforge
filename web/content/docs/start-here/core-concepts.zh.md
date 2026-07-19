@@ -2,7 +2,7 @@
 title: 核心概念
 ---
 
-这些概念会贯穿 Stella。
+这些概念会贯穿 TeamForge。
 
 ## Tenant
 
@@ -24,9 +24,9 @@ Session 是用户和 Agent 之间的一次持续协作。它保存对话上下�
 
 ## Memory
 
-Memory 让 Agent 能长期认识一个人。Stella 支持每用户、每 Agent 的独立记忆，所以同一个 HR Agent 可以用不同上下文理解 Alice 和 Bob。
+Memory 让 Agent 能长期认识一个人。TeamForge 支持每用户、每 Agent 的独立记忆，所以同一个 HR Agent 可以用不同上下文理解 Alice 和 Bob。
 
-当你希望多个 Agent 共享同一套用户偏好时，Stella 也可以使用共享用户记忆。
+当你希望多个 Agent 共享同一套用户偏好时，TeamForge 也可以使用共享用户记忆。
 
 ## Knowledge
 
@@ -48,7 +48,7 @@ Tools 回答的问题是：这个 Agent 实际能做什么？
 
 ## Goal
 
-Goal 是用户交给 Agent 的目标。好的 goal 描述期望结果，而不是列出所有实现步骤。Stella 会把每个 goal 追踪为一棵子目标树，包括依赖关系、blocker、运行记录和 review 状态，并持续推进直到验收通过。
+Goal 是用户交给 Agent 的目标。好的 goal 描述期望结果，而不是列出所有实现步骤。TeamForge 会把每个 goal 追踪为一棵子目标树，包括依赖关系、blocker、运行记录和 review 状态，并持续推进直到验收通过。
 
 ## Review
 

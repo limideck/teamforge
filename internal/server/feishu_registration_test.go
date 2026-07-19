@@ -82,7 +82,7 @@ func TestPollFeishuRegistrationCreatesChannel(t *testing.T) {
 	defer server.SetFeishuRegistrationEndpointForTesting(upstream.URL)()
 
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	rr := doRequest(t, env, "POST", "/api/channels/feishu/register/poll", map[string]any{
 		"device_code": "device-1",
 		"channel_id":  "feishu-auto",
@@ -158,7 +158,7 @@ func TestPollFeishuRegistrationDeniesNonAdminBeforeAgentLookup(t *testing.T) {
 
 func TestPollFeishuRegistrationRejectsSamePlatformAgentBinding(t *testing.T) {
 	env := setupAdmin(t)
-	agentID := findStellaID(t, env)
+	agentID := findTeamForgeID(t, env)
 	if err := env.store.UpsertChannel(context.Background(), config.Channel{
 		ID:      "feishu-existing",
 		Name:    "Existing Feishu",
@@ -194,7 +194,7 @@ func TestPollFeishuRegistrationPendingDoesNotCreateChannel(t *testing.T) {
 	rr := doRequest(t, env, "POST", "/api/channels/feishu/register/poll", map[string]any{
 		"device_code": "device-1",
 		"channel_id":  "feishu-auto",
-		"agent_id":    findStellaID(t, env),
+		"agent_id":    findTeamForgeID(t, env),
 	})
 	if rr.Code != http.StatusOK {
 		t.Fatalf("status = %d, want %d (body: %s)", rr.Code, http.StatusOK, rr.Body.String())

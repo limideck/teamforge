@@ -35,7 +35,7 @@ func miseDirEnv(dataDir string) map[string]string {
 	}
 }
 
-// miseBaseEnv returns the mise env entries shared by every Stella mise
+// miseBaseEnv returns the mise env entries shared by every TeamForge mise
 // invocation — the system data-dir layout plus the non-interactive flags.
 func miseBaseEnv(stellaHome string) map[string]string {
 	env := miseDirEnv(miseToolsDir(stellaHome))

@@ -12,7 +12,7 @@ metadata:
 
 Use scheduler for time-based triggers. If the user wants to repeat an accepted goal's plan ("save this goal and run it every morning"), save it as a workflow first, then schedule the workflow. If the scheduled work may be long-running, need human review, or need restart resilience, schedule a workflow or a short prompt that creates an async goal instead of doing the whole job inline.
 
-Agents manage schedules with the native `scheduler` tool. Do not use the Stella CLI from an agent session.
+Agents manage schedules with the native `scheduler` tool. Do not use the TeamForge CLI from an agent session.
 
 ## Actions
 

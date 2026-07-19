@@ -126,7 +126,7 @@ func configSchema() map[string]any {
 			},
 			"auto_provision": map[string]any{
 				"type":        "boolean",
-				"description": "Automatically create Stella accounts for members of the bot's Feishu tenant.",
+				"description": "Automatically create TeamForge accounts for members of the bot's Feishu tenant.",
 				"default":     false,
 			},
 		},

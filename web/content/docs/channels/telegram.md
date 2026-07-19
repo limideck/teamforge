@@ -2,20 +2,20 @@
 title: Telegram Bot
 ---
 
-Stella includes a Telegram bot that connects via long polling -- no webhook or public IP needed. You can chat with your AI assistant directly in Telegram, send images and documents for analysis, and use it in group chats.
+TeamForge includes a Telegram bot that connects via long polling -- no webhook or public IP needed. You can chat with your AI assistant directly in Telegram, send images and documents for analysis, and use it in group chats.
 
 ## Prerequisites
 
 Before you start, make sure you have:
 
-- A running Stella server (`stellad server`)
+- A running TeamForge server (`stellad server`)
 - At least one AI provider configured in the Web UI (e.g. Anthropic, OpenAI)
 - A Telegram account
 
 ## Setup
 
 1. Open Telegram and message [@BotFather](https://t.me/BotFather) to create a new bot. Save the bot token it gives you.
-2. Start your Stella server if it is not already running:
+2. Start your TeamForge server if it is not already running:
 
    ```bash
    stellad server
@@ -98,7 +98,7 @@ The agent can then use the `kreuzberg extract` command to parse the file.
 
 ## Group Support
 
-The bot supports group chats. In group chats it participates automatically: @mentions always route to the mentioned bot, and other clear group questions may also be routed by Stella's semantic group routing when an eligible routing model is available, otherwise they stay silent. To stop a bot from participating in a group, remove it from that group.
+The bot supports group chats. In group chats it participates automatically: @mentions always route to the mentioned bot, and other clear group questions may also be routed by TeamForge's semantic group routing when an eligible routing model is available, otherwise they stay silent. To stop a bot from participating in a group, remove it from that group.
 
 For semantic no-mention routing, the bot must be able to read normal group messages. In Telegram, disable privacy mode for the bot in BotFather.
 

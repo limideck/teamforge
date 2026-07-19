@@ -1017,7 +1017,7 @@ ALTER TABLE "vault_entry" ADD CONSTRAINT "vault_entry_agent_id_fkey" FOREIGN KEY
 -- source id so the BM25 lane (index on the source table) and this vector lane
 -- share a join key for hybrid ranking. Kept out of the hot source tables so
 -- re-embedding never rewrites them, and CASCADE cleans the embedding up with the
--- source. Stella commits to a single configured embedding model whose output is
+-- source. TeamForge commits to a single configured embedding model whose output is
 -- 1536-dimensional; the HNSW index requires a fixed dimension, so changing the
 -- model/dimension is a migration plus a full re-embed. The model column records
 -- which model produced the row and content_hash detects stale rows that need

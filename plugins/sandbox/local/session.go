@@ -28,9 +28,9 @@ var sandboxEnvDenyList = []string{"STELLA_VAULT_KEY"}
 
 // Config configures the local sandbox factory.
 type Config struct {
-	// StellaHome is the host path to the stella home directory, used for
+	// TeamForgeHome is the host path to the stella home directory, used for
 	// building a sandboxed PATH that includes $STELLA_HOME/bin.
-	StellaHome string
+	TeamForgeHome string
 }
 
 // Factory creates local sandbox sessions that run directly on the host OS.
@@ -64,7 +64,7 @@ type tmpMount struct {
 }
 
 // CreateSession creates a new localSession.
-// If a StellaHome was provided via Config, the factory adjusts the policy env
+// If a TeamForgeHome was provided via Config, the factory adjusts the policy env
 // with a sandboxed PATH, HOME, and an allowlist of host variables so callers
 // don't need to know about host-execution specifics.
 func (f *Factory) CreateSession(_ context.Context, policy sandboxpkg.Policy) (sandboxpkg.Session, error) {
@@ -73,7 +73,7 @@ func (f *Factory) CreateSession(_ context.Context, policy sandboxpkg.Policy) (sa
 		return nil, err
 	}
 
-	hostStellaHome := f.cfg.StellaHome
+	hostTeamForgeHome := f.cfg.TeamForgeHome
 	// Resolve the sandbox-space root first: adjustPolicy needs it to point HOME
 	// and the XDG dirs at the user home as the agent sees it. resolveSandboxRoot
 	// reads only WorkspaceRoot, which adjustPolicy leaves untouched.
@@ -92,8 +92,8 @@ func (f *Factory) CreateSession(_ context.Context, policy sandboxpkg.Policy) (sa
 		sandboxRoot:       sandboxRoot,
 		userDataReal:      userDataReal,
 		userDataSandbox:   userDataSandbox,
-		stellaHomeHost:    hostStellaHome,
-		stellaHomeSandbox: adjustStellaHome(hostStellaHome),
+		stellaHomeHost:    hostTeamForgeHome,
+		stellaHomeSandbox: adjustTeamForgeHome(hostTeamForgeHome),
 		tmpMounts:         tmpMounts,
 		done:              make(chan struct{}),
 	}
@@ -107,15 +107,15 @@ func (f *Factory) CreateSession(_ context.Context, policy sandboxpkg.Policy) (sa
 // root (empty when none). HOME and the XDG dirs are anchored to the sandbox-space
 // views so the agent sees a clean /workspace + /user pair.
 func (f *Factory) adjustPolicy(policy sandboxpkg.Policy, sandboxRoot, realRoot, userDataSandbox, userDataReal string) sandboxpkg.Policy {
-	if f.cfg.StellaHome == "" {
+	if f.cfg.TeamForgeHome == "" {
 		return policy
 	}
 	env := maps.Clone(policy.Env)
 	if env == nil {
 		env = make(map[string]string)
 	}
-	sandboxSH := adjustStellaHome(f.cfg.StellaHome)
-	hostSH := f.cfg.StellaHome
+	sandboxSH := adjustTeamForgeHome(f.cfg.TeamForgeHome)
+	hostSH := f.cfg.TeamForgeHome
 	// remapMise rewrites a mise path to the agent's view. The per-user mise tree
 	// lives under the STELLA_HOME frame ($STELLA_HOME/users/{id}/.mise-tools), so it
 	// falls through the user-data (/user) and workspace (/workspace) frames and
@@ -127,7 +127,7 @@ func (f *Factory) adjustPolicy(policy sandboxpkg.Policy, sandboxRoot, realRoot, 
 	remapMise := func(p string) string {
 		p = remapToSandboxRoot(p, userDataReal, userDataSandbox)
 		p = remapToSandboxRoot(p, realRoot, sandboxRoot)
-		return remapStellaHomePath(p, hostSH, sandboxSH)
+		return remapTeamForgeHomePath(p, hostSH, sandboxSH)
 	}
 	// Recover the per-user mise home from the runtime env (MISE_DATA_DIR, still a
 	// host path here) and remap it to the sandbox tree to put its shims on PATH.
@@ -228,12 +228,12 @@ func remapToSandboxRoot(hostPath, realRoot, sandboxRoot string) string {
 	return filepath.Join(sandboxRoot, rel)
 }
 
-// remapStellaHomePath rewrites a host path under hostSH to its sandbox-adjusted
+// remapTeamForgeHomePath rewrites a host path under hostSH to its sandbox-adjusted
 // location under sandboxSH, leaving paths outside hostSH (e.g. /workspace)
 // untouched. When hostSH == sandboxSH (macOS, no remap) it is a no-op. Shared by
 // the env rewrite in adjustPolicy and the bwrap mount path in session_linux.go so
 // the two can't drift.
-func remapStellaHomePath(p, hostSH, sandboxSH string) string {
+func remapTeamForgeHomePath(p, hostSH, sandboxSH string) string {
 	switch {
 	case p == hostSH:
 		return sandboxSH
@@ -423,7 +423,7 @@ func (s *localSession) pathResolver() *sandboxpkg.PathResolver {
 }
 
 // stellaHomeSubdirs returns the {sandboxRoot, hostRoot} pairs for each subtree of
-// STELLA_HOME that an isolating backend RO-mounts (see StellaHomeSandboxDirs).
+// STELLA_HOME that an isolating backend RO-mounts (see TeamForgeHomeSandboxDirs).
 // File tools mirror exactly these mounts — reads are scoped to them and nothing
 // broader, so the sibling users/ and agents/ host trees nested under STELLA_HOME
 // stay invisible. Returns nil on identity backends (sandbox == host).
@@ -431,8 +431,8 @@ func (s *localSession) stellaHomeSubdirs() [][2]string {
 	if s.stellaHomeHost == "" || s.stellaHomeSandbox == s.stellaHomeHost {
 		return nil
 	}
-	out := make([][2]string, 0, len(sandboxpkg.StellaHomeSandboxDirs()))
-	for _, name := range sandboxpkg.StellaHomeSandboxDirs() {
+	out := make([][2]string, 0, len(sandboxpkg.TeamForgeHomeSandboxDirs()))
+	for _, name := range sandboxpkg.TeamForgeHomeSandboxDirs() {
 		out = append(out, [2]string{
 			filepath.Join(s.stellaHomeSandbox, name),
 			filepath.Join(s.stellaHomeHost, name),

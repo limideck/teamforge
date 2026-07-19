@@ -2,19 +2,19 @@
 title: Feishu Bot
 ---
 
-Stella includes a Feishu (Lark) bot that connects over WebSocket, so you do not need a public webhook URL. You can chat with your AI assistant in Feishu, send images and documents, and use it in group chats with threading support. Agent-created task, goal, and article references render as compact Feishu cards, with an "Open Web UI" button to jump to the item when `STELLA_BASE_URL` is set.
+TeamForge includes a Feishu (Lark) bot that connects over WebSocket, so you do not need a public webhook URL. You can chat with your AI assistant in Feishu, send images and documents, and use it in group chats with threading support. Agent-created task, goal, and article references render as compact Feishu cards, with an "Open Web UI" button to jump to the item when `STELLA_BASE_URL` is set.
 
 ## Prerequisites
 
 Before you start, make sure you have:
 
-- A running Stella server (`stellad server`)
+- A running TeamForge server (`stellad server`)
 - At least one AI provider configured in the Web UI (e.g. Anthropic, OpenAI)
 - The Feishu mobile app, signed in as a tenant user who can create internal apps
 
 ## Setup
 
-1. Start your Stella server if it is not already running:
+1. Start your TeamForge server if it is not already running:
 
    ```bash
    stellad server
@@ -26,7 +26,7 @@ Before you start, make sure you have:
 5. Select the agent this bot should represent.
 6. Click **Scan to create Feishu bot**.
 7. Scan the QR code with the Feishu mobile app and confirm the app creation request.
-8. Stella saves the returned App ID and App Secret on the channel and starts the bot.
+8. TeamForge saves the returned App ID and App Secret on the channel and starts the bot.
 
 You can create multiple Feishu channel instances in the Web UI. Each instance gets its own Feishu PersonalAgent app and can optionally be bound to a dedicated agent.
 
@@ -48,7 +48,7 @@ If you already have a Feishu app, you can still enter credentials manually:
 
 The old built-in `feishu_*` tools and `/auth` flow were removed.
 
-Stella now ships a generated builtin `lark` system skill, and release builds embed `lark-cli` automatically. For calendar, tasks, docs, wiki, sheets, drive, contacts, and other workspace operations, enable the builtin `lark` skill and use it with [`lark-cli`](https://github.com/larksuite/cli).
+TeamForge now ships a generated builtin `lark` system skill, and release builds embed `lark-cli` automatically. For calendar, tasks, docs, wiki, sheets, drive, contacts, and other workspace operations, enable the builtin `lark` skill and use it with [`lark-cli`](https://github.com/larksuite/cli).
 
 Typical setup:
 
@@ -63,24 +63,24 @@ The builtin `lark` skill maps the retired `feishu_calendar`, `feishu_task`, `fei
 
 ## Auto-Provisioning
 
-When a user signs in to Stella with Feishu OAuth, Stella links the Feishu channel identity immediately using the Feishu `union_id`. No `/link` command is needed.
+When a user signs in to TeamForge with Feishu OAuth, TeamForge links the Feishu channel identity immediately using the Feishu `union_id`. No `/link` command is needed.
 
-When you enable auto-provisioning for a Feishu channel instance, Stella can also create an account for each employee the first time they message that bot. This is for users who have not signed in with Feishu OAuth yet.
+When you enable auto-provisioning for a Feishu channel instance, TeamForge can also create an account for each employee the first time they message that bot. This is for users who have not signed in with Feishu OAuth yet.
 
 ### How it works
 
 1. A user messages the bot.
-2. Auto-provision runs only for messages that the bot actually handles. In groups, the most reliable first-contact trigger is an `@` mention. Non-mention messages may be handled when Stella's semantic group routing confidently selects this bot.
-3. Stella determines the bot tenant key:
+2. Auto-provision runs only for messages that the bot actually handles. In groups, the most reliable first-contact trigger is an `@` mention. Non-mention messages may be handled when TeamForge's semantic group routing confidently selects this bot.
+3. TeamForge determines the bot tenant key:
    - If you configured `tenant_key`, that value is used.
-   - Otherwise Stella tries to auto-detect it at startup via the Feishu tenant API.
-4. If the message event includes a `tenant_key` that does not match the bot tenant, Stella skips auto-provision for that sender.
-5. Stella calls the Feishu Contact API to retrieve the user's `union_id`, display name, and email.
-6. A new Stella user is created with the email local-part as username (`alice` from `alice@corp.com`), falling back to `feishu-<union_id[:8]>` if no email is available. Username collisions get a `-2`, `-3`, ... suffix.
+   - Otherwise TeamForge tries to auto-detect it at startup via the Feishu tenant API.
+4. If the message event includes a `tenant_key` that does not match the bot tenant, TeamForge skips auto-provision for that sender.
+5. TeamForge calls the Feishu Contact API to retrieve the user's `union_id`, display name, and email.
+6. A new TeamForge user is created with the email local-part as username (`alice` from `alice@corp.com`), falling back to `feishu-<union_id[:8]>` if no email is available. Username collisions get a `-2`, `-3`, ... suffix.
 7. The provisioned user has no password -- they can chat with the bot immediately but cannot log into the Web UI until an admin sets a password for them.
 8. Provisioned users are assigned the `user` role and the system default agent.
 
-Auto-provisioning is best-effort. If tenant detection or the Contact API lookup fails, the message still goes through the normal channel flow, but no Stella user is created. If a matching Feishu OAuth login identity already exists and was not linked during Web UI login, Stella links the channel identity from that login identity instead of creating a separate user.
+Auto-provisioning is best-effort. If tenant detection or the Contact API lookup fails, the message still goes through the normal channel flow, but no TeamForge user is created. If a matching Feishu OAuth login identity already exists and was not linked during Web UI login, TeamForge links the channel identity from that login identity instead of creating a separate user.
 
 ### Required app scopes
 
@@ -93,7 +93,7 @@ Add these scopes to your Feishu app under **Permissions & Scopes**:
 
 In the Feishu Admin Console, go to **Enterprise Information**. The tenant key is labeled **Tenant Key**.
 
-Setting `tenant_key` explicitly is recommended because it removes one failure mode and makes auto-provisioning more predictable, though Stella can auto-detect it at startup.
+Setting `tenant_key` explicitly is recommended because it removes one failure mode and makes auto-provisioning more predictable, though TeamForge can auto-detect it at startup.
 
 ### Configuration
 
@@ -106,15 +106,15 @@ Setting `tenant_key` explicitly is recommended because it removes one failure mo
 }
 ```
 
-> **Warning:** External guests in shared groups are not auto-provisioned. If their tenant key differs from the bot tenant, Stella skips account creation for them. This is by design.
+> **Warning:** External guests in shared groups are not auto-provisioned. If their tenant key differs from the bot tenant, TeamForge skips account creation for them. This is by design.
 
 > **Note:** If no admin user exists yet, auto-provisioning is refused until the first admin registers via the Web UI. This prevents stranding a fresh deployment with zero admins.
 
 ## Multi-User Support
 
-Each Feishu user is identified from their platform identity automatically. Stella prefers Feishu `union_id` when the event payload includes it, and falls back to `open_id` for older links. Feishu OAuth login uses the same `union_id`, so Web UI login and Feishu channel chat resolve to the same Stella user automatically. This makes multi-instance Feishu setups work across multiple Feishu apps owned by the same developer account, because `union_id` is stable across those apps while `open_id` is app-scoped.
+Each Feishu user is identified from their platform identity automatically. TeamForge prefers Feishu `union_id` when the event payload includes it, and falls back to `open_id` for older links. Feishu OAuth login uses the same `union_id`, so Web UI login and Feishu channel chat resolve to the same TeamForge user automatically. This makes multi-instance Feishu setups work across multiple Feishu apps owned by the same developer account, because `union_id` is stable across those apps while `open_id` is app-scoped.
 
-Existing older Feishu links stored as `open_id` are upgraded automatically the next time the user messages from the linked bot after upgrading Stella. If a user was linked only on an older bot, they can also re-run `/link` once from any Feishu app to refresh the link.
+Existing older Feishu links stored as `open_id` are upgraded automatically the next time the user messages from the linked bot after upgrading TeamForge. If a user was linked only on an older bot, they can also re-run `/link` once from any Feishu app to refresh the link.
 
 Sessions are scoped per user and per agent, so different users keep separate memory and default-agent state.
 
@@ -168,7 +168,7 @@ Agents can include clickable buttons in their responses using a double-curly-bra
 | `type`    | No       | Style: `default`, `primary`, `danger`                   |
 | `confirm` | No       | Confirmation dialog text shown before the click is sent |
 
-When you click a button, Stella forwards the action to the agent as a message (e.g. `[User clicked: retry]`), so the agent can decide what to do in context. A toast notification ("Processing...") appears immediately while the agent processes the action.
+When you click a button, TeamForge forwards the action to the agent as a message (e.g. `[User clicked: retry]`), so the agent can decide what to do in context. A toast notification ("Processing...") appears immediately while the agent processes the action.
 
 Consecutive buttons are grouped horizontally. A single button takes a full row.
 
@@ -194,11 +194,11 @@ Consecutive buttons are grouped horizontally. A single button takes a full row.
 
 ## Native Threading
 
-When you message inside a Feishu thread, Stella keeps the response in that thread and scopes the session to the thread root. Replies outside threads stay in the parent chat session.
+When you message inside a Feishu thread, TeamForge keeps the response in that thread and scopes the session to the thread root. Replies outside threads stay in the parent chat session.
 
 ## Group Behavior
 
-In group chats the bot participates automatically. @mentions always route to the mentioned bot; other clear group questions may also be routed by Stella's semantic group routing when an eligible routing model is available, otherwise they stay silent. To stop a bot from participating in a group, remove it from that group.
+In group chats the bot participates automatically. @mentions always route to the mentioned bot; other clear group questions may also be routed by TeamForge's semantic group routing when an eligible routing model is available, otherwise they stay silent. To stop a bot from participating in a group, remove it from that group.
 
 You can also set per-group overrides with the `groups` map in channel config.
 
@@ -241,8 +241,8 @@ Feishu supports the standard chat commands:
 | `encrypt_key`        | Optional event encryption key                                                                                        |
 | `verification_token` | Optional event verification token                                                                                    |
 | `enable_notify`      | Allow scheduler and notify output to target Feishu                                                                   |
-| `tenant_key`         | Your enterprise tenant key. Optional: Stella can auto-detect it at startup, but setting it explicitly is recommended |
-| `auto_provision`     | Automatically create Stella accounts for users handled by this Feishu channel instance                               |
+| `tenant_key`         | Your enterprise tenant key. Optional: TeamForge can auto-detect it at startup, but setting it explicitly is recommended |
+| `auto_provision`     | Automatically create TeamForge accounts for users handled by this Feishu channel instance                               |
 | `groups`             | Optional per-chat overrides keyed by Feishu `chat_id`                                                                |
 
 ## Troubleshooting
@@ -264,7 +264,7 @@ Feishu supports the standard chat commands:
 2. In groups, ask the user to @mention the bot for first contact. Non-mention messages can stay silent if semantic routing does not select the bot.
 3. Verify that `tenant_key` is set or that startup auto-detection succeeded. If neither works, auto-provision is skipped.
 4. Confirm your Feishu app has these scopes: `contact:user.base:readonly` and `contact:user.id:readonly`.
-5. At least one Stella admin must already exist. Fresh deployments refuse auto-provision until the first admin account is created.
+5. At least one TeamForge admin must already exist. Fresh deployments refuse auto-provision until the first admin account is created.
 6. External guests are intentionally not auto-provisioned. Only internal tenant members qualify.
 7. Restart `stellad server` after changing any configuration.
 

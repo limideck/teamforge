@@ -2,20 +2,20 @@
 title: 微信机器人
 ---
 
-Stella 内置了一个通过 iLink Bot API 长轮询连接的微信机器人 —— 无需公网 URL。你可以在微信中与 AI 助手对话、发送图片和文件进行分析，也可以接收通知。
+TeamForge 内置了一个通过 iLink Bot API 长轮询连接的微信机器人 —— 无需公网 URL。你可以在微信中与 AI 助手对话、发送图片和文件进行分析，也可以接收通知。
 
 ## 前提条件
 
 开始之前，请确保你已具备：
 
-- 一个正在运行的 Stella 服务器（`stellad server`）
+- 一个正在运行的 TeamForge 服务器（`stellad server`）
 - 至少在Web UI中配置了一个 AI 提供商（如 Anthropic、OpenAI）
 - 一个微信账号，用于扫码创建机器人
-- 一个已启用的 Stella Agent，用来接收这个机器人的消息
+- 一个已启用的 TeamForge Agent，用来接收这个机器人的消息
 
 ## 设置
 
-1. 如果尚未启动，先启动 Stella 服务器：
+1. 如果尚未启动，先启动 TeamForge 服务器：
 
    ```bash
    stellad server
@@ -26,13 +26,13 @@ Stella 内置了一个通过 iLink Bot API 长轮询连接的微信机器人 —
 4. 选择 **Weixin**，填写名称，保留固定频道 ID `weixin`，并选择接收这个机器人消息的 Agent。
 5. 点击 **扫码创建微信机器人**。
 6. 在手机上打开微信，扫描二维码并确认创建机器人。
-7. 确认后，Stella 会保存返回的 iLink 凭据并启动频道。
+7. 确认后，TeamForge 会保存返回的 iLink 凭据并启动频道。
 
-所有频道配置都通过Web UI管理。微信在 Stella 中是单例频道，因为一个 iLink 账号不支持多个独立机器人。如果你已经有 iLink 凭据，展开 **我已有微信 iLink 凭据** 后手动填写。
+所有频道配置都通过Web UI管理。微信在 TeamForge 中是单例频道，因为一个 iLink 账号不支持多个独立机器人。如果你已经有 iLink 凭据，展开 **我已有微信 iLink 凭据** 后手动填写。
 
 ## 工作原理
 
-微信频道使用 iLink Bot 协议。扫码登录后，Stella 会获得一个 `bot_token`，用于后续所有 API 调用。消息通过长轮询接收，响应通过同一 API 发送。
+微信频道使用 iLink Bot 协议。扫码登录后，TeamForge 会获得一个 `bot_token`，用于后续所有 API 调用。消息通过长轮询接收，响应通过同一 API 发送。
 
 ### 会话过期
 
@@ -112,7 +112,7 @@ Stella 内置了一个通过 iLink Bot API 长轮询连接的微信机器人 —
 
 **通知无法送达？**
 
-- 微信通知需要接收者先向机器人发送过消息（这样 Stella 才有缓存的 context token）。
+- 微信通知需要接收者先向机器人发送过消息（这样 TeamForge 才有缓存的 context token）。
 - 重启 `stellad server` 后，所有用户需要至少发送一条消息才能再次接收通知。
 
 **图片或文件未被分析？**
@@ -122,4 +122,4 @@ Stella 内置了一个通过 iLink Bot API 长轮询连接的微信机器人 —
 
 **消息被截断？**
 
-- 微信每条消息有 2000 字符的限制。Stella 会自动分割较长的响应，但非常长的工具输出可能会被截断。
+- 微信每条消息有 2000 字符的限制。TeamForge 会自动分割较长的响应，但非常长的工具输出可能会被截断。

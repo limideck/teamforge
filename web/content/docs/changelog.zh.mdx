@@ -72,7 +72,7 @@ icon: History
 
 ## [0.50.0] - 2026-06-23
 
-> **重大变更：** Stella 现已从 SQLite 切换到 PostgreSQL。后端默认内置嵌入式 PostgreSQL 集群，也可通过 `STELLA_DATABASE_URL` 指向外部服务器。现有 SQLite 部署需在升级前迁移数据。
+> **重大变更：** TeamForge 现已从 SQLite 切换到 PostgreSQL。后端默认内置嵌入式 PostgreSQL 集群，也可通过 `STELLA_DATABASE_URL` 指向外部服务器。现有 SQLite 部署需在升级前迁移数据。
 
 ### ✨ 功能
 
@@ -95,7 +95,7 @@ icon: History
 
 ### 📝 文档
 
-- 定位：将 Stella 统一为面向团队的共享 AI 同事。([#570](https://github.com/limideck/teamforge/pull/570))
+- 定位：将 TeamForge 统一为面向团队的共享 AI 同事。([#570](https://github.com/limideck/teamforge/pull/570))
 - Web：围绕 commit-graph 主线重新设计落地页。([#572](https://github.com/limideck/teamforge/pull/572))
 
 **完整变更日志**：[v0.49.4...v0.50.0](https://github.com/limideck/teamforge/compare/v0.49.4...v0.50.0)
@@ -626,7 +626,7 @@ icon: History
 
 ### ♻️ 重构
 
-- **沙盒**：提取 `StellaHomeSandboxDirs()` 作为 STELLA_HOME 子目录允许列表的唯一数据源，供所有沙盒后端共享。
+- **沙盒**：提取 `TeamForgeHomeSandboxDirs()` 作为 STELLA_HOME 子目录允许列表的唯一数据源，供所有沙盒后端共享。
 
 **完整变更日志**：[v0.38.0...v0.38.1](https://github.com/limideck/teamforge/compare/v0.38.0...v0.38.1)
 
@@ -635,7 +635,7 @@ icon: History
 ### ⚠️ 破坏性变更
 
 - **API**：HTTP API 采用 Google AIP 风格资源模型，包括裸 JSON 响应、`items` 列表包装、201/204 语义、PATCH 语义以及生成客户端更新。任务、目标、用户和技能等多组路由被扁平化或重命名。([#252](https://github.com/limideck/teamforge/pull/252), [#259](https://github.com/limideck/teamforge/pull/259))
-- **认证**：Stella 切换为仅 OIDC 认证，并由 Stella 管理组织；新增本地 OIDC issuer、邀请、引导流程、账户/会话管理和基于成员身份的角色。([#219](https://github.com/limideck/teamforge/pull/219))
+- **认证**：TeamForge 切换为仅 OIDC 认证，并由 TeamForge 管理组织；新增本地 OIDC issuer、邀请、引导流程、账户/会话管理和基于成员身份的角色。([#219](https://github.com/limideck/teamforge/pull/219))
 - **插件**：移除旧 MCP 插件路径和过期的 MCP prompt-inventory 代码。([#239](https://github.com/limideck/teamforge/pull/239))
 
 ### ✨ 功能
@@ -660,7 +660,7 @@ icon: History
 - **认证与租户**：在落地组织范围认证和存储隔离后，移除多组织行为，回到更简单的单租户模型。([#249](https://github.com/limideck/teamforge/pull/249))
 - **插件**：将 reflect 和 memory 从插件系统解耦；按组织管理 runtime；移除无用的插件同步/迁移代码。([#229](https://github.com/limideck/teamforge/pull/229), [#240](https://github.com/limideck/teamforge/pull/240))
 - **沙盒**：简化 `pkg/sandbox` 和 `internal/agent/sandbox`；移除未使用的 registry/log 代码；去重 backend 解析逻辑。([#218](https://github.com/limideck/teamforge/pull/218))
-- **Web 与文档**：重新设计 landing workflow hero，并将 Stella 重新定位为共享专业 Agent。([#255](https://github.com/limideck/teamforge/pull/255), [#257](https://github.com/limideck/teamforge/pull/257))
+- **Web 与文档**：重新设计 landing workflow hero，并将 TeamForge 重新定位为共享专业 Agent。([#255](https://github.com/limideck/teamforge/pull/255), [#257](https://github.com/limideck/teamforge/pull/257))
 
 ### 📝 文档
 
@@ -814,7 +814,7 @@ icon: History
 
 ### 📝 文档
 
-- 精炼 Stella 产品定位 ([#185](https://github.com/limideck/teamforge/pull/185))
+- 精炼 TeamForge 产品定位 ([#185](https://github.com/limideck/teamforge/pull/185))
 
 ### 📦 依赖
 
@@ -902,7 +902,7 @@ icon: History
 - **插件**：重新设计 manifest 安装编辑器，修复主题化下拉框
 - **微信**：iLink 协议集成——基础框架、会话守卫、流式 API、语音处理、CDN/上传对齐
 - **Vault**：启动时强制要求 `STELLA_VAULT_KEY`，并自动从 `.env` 加载
-- **Stella**：启动时自动加载 `$STELLA_HOME/.env`
+- **TeamForge**：启动时自动加载 `$STELLA_HOME/.env`
 
 ### 🐛 修复
 

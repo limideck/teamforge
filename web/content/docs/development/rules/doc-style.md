@@ -1,6 +1,6 @@
 ---
 title: Documentation style
-description: Documentation structure and writing conventions for Stella docs.
+description: Documentation structure and writing conventions for TeamForge docs.
 ---
 
 ## Diátaxis framework
@@ -40,7 +40,7 @@ Maintain both English (`*.md`, `*.mdx`) and Chinese (`*.zh.md`, `*.zh.mdx`) vers
 
 User-facing docs (`getting-started/`, `guides/`, `channels/`, `README.md`) follow these rules:
 
-- **Lead with what the user can do**, not how it's built. "Schedule Stella to remind you every morning" not "The scheduler uses River with a PostgreSQL-backed job queue."
+- **Lead with what the user can do**, not how it's built. "Schedule TeamForge to remind you every morning" not "The scheduler uses River with a PostgreSQL-backed job queue."
 - **No internal names in user docs.** No database table names (`ctx_messages`, `settings_agents`), no Go types (`PoolManager`, `RunnerFactory`), no library names (`gocron`, `bubblewrap`). Move these to `development/`.
 - **No unexplained acronyms.** Spell out on first use or avoid entirely. "LCM (Lossless Context Management)" on first mention, then "LCM" after.
 - **Use "you" language.** "You can store API keys in the vault" not "The vault subsystem provides encrypted credential storage."

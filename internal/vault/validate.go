@@ -51,7 +51,7 @@ func ValidateName(name string) error {
 		return fmt.Errorf("vault: name %q is invalid: must match ^[A-Z][A-Z0-9_]{0,127}$", name)
 	}
 
-	// Check reserved prefixes (STELLA_, LC_, XDG_, LD_, DYLD_). Stella-managed
+	// Check reserved prefixes (STELLA_, LC_, XDG_, LD_, DYLD_). TeamForge-managed
 	// environment variables and dynamic-loader hooks are not user-facing secrets;
 	// allowing them through would let a vault entry shadow runtime configuration.
 	for _, prefix := range reservedPrefixes {

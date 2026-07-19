@@ -14,7 +14,7 @@ func TestExtractSkills(t *testing.T) {
 		t.Fatalf("ExtractSkills: %v", err)
 	}
 	if _, err := os.Stat(filepath.Join(dir, "system", "stella", "SKILL.md")); err != nil {
-		t.Fatalf("system/stella/SKILL.md missing: %v", err)
+		t.Fatalf("system/teamforge/SKILL.md missing: %v", err)
 	}
 }
 
@@ -95,12 +95,12 @@ func TestExtractSkillsReplacesStaleEntries(t *testing.T) {
 	}
 }
 
-func TestSubFSContainsStella(t *testing.T) {
+func TestSubFSContainsTeamForge(t *testing.T) {
 	sub, ok := SubFS(KindSkill)
 	if !ok {
 		t.Fatal("skill SubFS not available")
 	}
-	if _, err := fs.Stat(sub, "system/stella"); err != nil {
-		t.Fatalf("system/stella dir not found: %v", err)
+	if _, err := fs.Stat(sub, "system/teamforge"); err != nil {
+		t.Fatalf("system/teamforge dir not found: %v", err)
 	}
 }

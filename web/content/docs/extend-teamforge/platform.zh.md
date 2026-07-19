@@ -12,7 +12,7 @@ description: 插件代码可用的作用域主机服务参考。
 - 插件代码应该只能看到被允许使用的服务
 - 主机内部应该保持内部状态
 
-Stella 不会把全局服务容器交给插件，而是通过 `ToolContext`、`RuntimeContext` 和 `AdminContext` 这样的类型化上下文来传递 `Platform`。
+TeamForge 不会把全局服务容器交给插件，而是通过 `ToolContext`、`RuntimeContext` 和 `AdminContext` 这样的类型化上下文来传递 `Platform`。
 
 ## 声明能力
 
@@ -136,7 +136,7 @@ Build: func(ctx pkgplugins.ToolContext) (tools.Tool, error) {
 
 `Auth()` 提供用户和关联身份的查找。
 
-当插件需要理解当前用户或通过 Stella 的身份模型路由特定平台的行为时使用它。
+当插件需要理解当前用户或通过 TeamForge 的身份模型路由特定平台的行为时使用它。
 
 ## RuntimeLookup
 
@@ -203,7 +203,7 @@ notifications := channelRuntime.Notifications()
 - `Paths`
   - `UserRoot`
   - `ToolsBinDir`
-  - `StellaHome`
+  - `TeamForgeHome`
   - `AgentRoot`
   - `ProjectRoot`
 - `Runtime`
@@ -222,7 +222,7 @@ notifications := channelRuntime.Notifications()
 - `Platform`
 - `State`
 - `DB`
-- `StellaHome`
+- `TeamForgeHome`
 - `SummarizerFn`
 
 该设计保持 `Platform` 专注，同时仍给每个能力它实际需要的额外输入。

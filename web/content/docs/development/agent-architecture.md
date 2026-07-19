@@ -2,9 +2,9 @@
 title: Agent architecture
 ---
 
-> This page is for developers changing Stella's agent runtime, sessions, memory, channels, scheduler, delegate tool, or task system.
+> This page is for developers changing TeamForge's agent runtime, sessions, memory, channels, scheduler, delegate tool, or task system.
 
-Stella's agent architecture is split around one rule:
+TeamForge's agent architecture is split around one rule:
 
 **Callers express business intent; `agent.Service` chooses session policy; `session.Registry` validates the session; `runtime.Runtime` runs the turn; `memory.Provider` stores and assembles content.**
 
@@ -31,7 +31,7 @@ The old `Pool` shape mixed these responsibilities. New code should not add behav
 `agent.Service` is the production seam for agent work. Callers should ask it to do one concrete thing:
 
 - send a message to an existing web session
-- run a non-private channel/group chat using a Stella-derived key
+- run a non-private channel/group chat using a TeamForge-derived key
 - run a scheduler job using a scheduler-derived session ID
 - run or resume a delegate child session
 - mint a task session under the resolved executor agent
@@ -174,7 +174,7 @@ For these paths, a non-empty ID means: **load an existing session and validate k
 
 ### Trusted IDs: exact-create allowed behind Service methods
 
-These IDs are derived by Stella systems, not by users or models.
+These IDs are derived by TeamForge systems, not by users or models.
 
 - channel/group session keys
 - scheduler run session IDs
@@ -258,7 +258,7 @@ Private user channels converge on the main session.
 ```text
 channel derives SessionKey and resolves the canonical GroupID
     -> Service.ResolveGroupChannelSession(SessionKey, GroupID, AgentID, Channel)
-    -> Registry exact-creates only because the key is Stella-derived
+    -> Registry exact-creates only because the key is TeamForge-derived
     -> Service.Chat(validated group session)
     -> Runtime.Chat
 ```

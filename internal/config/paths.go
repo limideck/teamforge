@@ -11,17 +11,17 @@ var (
 	stellaHomeVal  string
 )
 
-// StellaHome returns the stella home directory.
+// TeamForgeHome returns the stella home directory.
 // Priority: STELLA_HOME env -> ~/.stella
 // The result is cached after the first call.
-func StellaHome() string {
+func TeamForgeHome() string {
 	stellaHomeOnce.Do(func() {
-		stellaHomeVal = resolveStellaHome()
+		stellaHomeVal = resolveTeamForgeHome()
 	})
 	return stellaHomeVal
 }
 
-func resolveStellaHome() string {
+func resolveTeamForgeHome() string {
 	if v := os.Getenv("STELLA_HOME"); v != "" {
 		if filepath.IsAbs(v) {
 			return v
@@ -38,13 +38,13 @@ func resolveStellaHome() string {
 	return filepath.Join(home, ".stella")
 }
 
-// ResetStellaHome clears the cached StellaHome value (for testing).
-func ResetStellaHome() {
+// ResetTeamForgeHome clears the cached TeamForgeHome value (for testing).
+func ResetTeamForgeHome() {
 	stellaHomeOnce = sync.Once{}
 	stellaHomeVal = ""
 }
 
 // CachePath returns the cache directory inside the stella home.
 func CachePath() string {
-	return filepath.Join(StellaHome(), "cache")
+	return filepath.Join(TeamForgeHome(), "cache")
 }

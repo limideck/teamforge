@@ -4,9 +4,9 @@ title: MCP Servers
 
 ## What MCP Servers Do
 
-Stella can connect to external [Model Context Protocol](https://modelcontextprotocol.io) servers and expose their tools to your agents. Register a server once and its tools appear in the agent's toolbox, namespaced as `mcp__<server>__<tool>` so they never collide with skills or built-in tools.
+TeamForge can connect to external [Model Context Protocol](https://modelcontextprotocol.io) servers and expose their tools to your agents. Register a server once and its tools appear in the agent's toolbox, namespaced as `mcp__<server>__<tool>` so they never collide with skills or built-in tools.
 
-Stella is an MCP **client** over HTTP-based transports only:
+TeamForge is an MCP **client** over HTTP-based transports only:
 
 - `streamable_http` — the streamable HTTP transport (default).
 - `sse` — HTTP + Server-Sent Events.

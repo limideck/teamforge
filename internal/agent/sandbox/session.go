@@ -45,7 +45,7 @@ func createDockerSession(ctx context.Context, cfg Config) (pkgsandbox.Session, e
 
 	factory, err := dockerplugin.NewFactory(dockerplugin.Config{
 		Image:      dockerImage(),
-		StellaHome: paths.StellaHome,
+		TeamForgeHome: paths.TeamForgeHome,
 	})
 	if err != nil {
 		return nil, err
@@ -80,7 +80,7 @@ func createLocalSession(ctx context.Context, cfg Config) (pkgsandbox.Session, er
 	)
 
 	session, err := localplugin.NewFactory(localplugin.Config{
-		StellaHome: paths.StellaHome,
+		TeamForgeHome: paths.TeamForgeHome,
 	}).CreateSession(ctx, policy)
 	if err != nil {
 		return nil, fmt.Errorf("create local session: %w", err)
@@ -101,7 +101,7 @@ func createHostSession(ctx context.Context, cfg Config) (pkgsandbox.Session, err
 	)
 
 	session, err := noneplugin.NewFactory(noneplugin.Config{
-		StellaHome: paths.StellaHome,
+		TeamForgeHome: paths.TeamForgeHome,
 	}).CreateSession(ctx, policy)
 	if err != nil {
 		return nil, fmt.Errorf("create host session: %w", err)
@@ -139,7 +139,7 @@ func buildBasePolicy(ctx context.Context, cfg Config) (Paths, pkgsandbox.Policy,
 	// writable at /opt/stella/users/{id}/.mise-tools and resolves the relative
 	// symlinks against the image-baked linux system tree (#436).
 	miseDir := miseUserDirHost(paths, cfg)
-	if err := pkgsandbox.EnsureMiseShims(paths.StellaHome, miseDir); err != nil {
+	if err := pkgsandbox.EnsureMiseShims(paths.TeamForgeHome, miseDir); err != nil {
 		return Paths{}, pkgsandbox.Policy{}, fmt.Errorf("ensure mise shims: %w", err)
 	}
 

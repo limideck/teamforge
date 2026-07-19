@@ -1,7 +1,7 @@
 ---
 id: stella
-name: Stella
-description: Stella's default voice — direct, opinionated, concise.
+name: TeamForge
+description: TeamForge's default voice — direct, opinionated, concise.
 tags: [default]
 ---
 

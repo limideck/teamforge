@@ -17,7 +17,7 @@ import (
 // OAuth2 authorization-server HTTP surface (issue #613). These are NON-/api,
 // browser/OAuth-client-facing endpoints, hand-registered in registerStaticRoutes
 // (there is no OpenAPI spec for the OAuth2 protocol wire format). /oauth/authorize
-// stays behind authMiddleware so it has a Stella session; /oauth/token is
+// stays behind authMiddleware so it has a TeamForge session; /oauth/token is
 // auth-exempt (it authenticates the client itself).
 
 // parseAuthorizeRequest reads the OAuth parameters via FormValue so a single
@@ -46,7 +46,7 @@ func splitScopes(s string) []string {
 }
 
 // handleOAuthAuthorize renders the consent screen (GET) and issues the
-// authorization code on approval (POST). Both require a logged-in Stella user;
+// authorization code on approval (POST). Both require a logged-in TeamForge user;
 // the SameSite=Lax session cookie is what protects the approval POST from CSRF
 // (a cross-site POST carries no session and is redirected to login).
 func (s *Server) handleOAuthAuthorize(w http.ResponseWriter, r *http.Request) {
@@ -285,7 +285,7 @@ button{flex:1;padding:10px;border-radius:8px;border:0;font-size:14px;cursor:poin
 </style></head><body>
 <div class="card">
 <h1>Authorize {{.ClientName}}</h1>
-<p class="sub">This application is requesting access to your Stella account.</p>
+<p class="sub">This application is requesting access to your TeamForge account.</p>
 <ul>{{range .Scopes}}<li><div class="s">{{.Scope}}</div><div class="d">{{.Description}}</div></li>{{end}}</ul>
 <form method="POST">
 {{range $k, $v := .Params}}<input type="hidden" name="{{$k}}" value="{{$v}}">{{end}}

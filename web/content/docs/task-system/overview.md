@@ -49,7 +49,7 @@ A goal moves through:
 
 A composite goal can't run directly — it must be planned into children first. A decomposition (a plan: the child goals and the dependencies between them) is authored, then — depending on the review policy — auto-accepted or held for your approval. Once accepted, the children are materialized and each runs its own convergence loop.
 
-> **Status.** Plan authoring is now automatic for newly created goals: Stella decomposes a root goal into verifiable children and runs them through the dispatcher. When a goal uses a human review policy, Stella parks it for approval in the Tasks UI before materializing the children.
+> **Status.** Plan authoring is now automatic for newly created goals: TeamForge decomposes a root goal into verifiable children and runs them through the dispatcher. When a goal uses a human review policy, TeamForge parks it for approval in the Tasks UI before materializing the children.
 
 When all required children are accepted, the parent runs **its own** acceptance evaluation — the same gate every goal has, applied at the root. There is no separate "final synthesis" step; it falls out of the recursion.
 

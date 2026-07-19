@@ -1,6 +1,6 @@
 ---
 title: Web theme — Teal
-description: Current teal visual direction and theme intent for Stella's Web UI.
+description: Current teal visual direction and theme intent for TeamForge's Web UI.
 ---
 
 **This file is the swappable half of the design system.** It describes the current visual direction only; replace it together with `web/src/tokens.css` when adopting a new style (procedure: [`web-theming.md`](./web-theming.md)). Engineering rules that survive any theme — CossUI contract, layout patterns, token discipline — live in [`web-ui.md`](./web-ui.md) and never change with the theme.
@@ -9,7 +9,7 @@ Source: designer "human / approachable" direction (Airbnb / Mercury / Notion), a
 
 ## Visual direction
 
-Stella reads as a **friendly, calm, software-native assistant**: clean neutral canvas, one confident teal accent, comfortable radii, and gentle elevation that makes surfaces feel touchable without shouting.
+TeamForge reads as a **friendly, calm, software-native assistant**: clean neutral canvas, one confident teal accent, comfortable radii, and gentle elevation that makes surfaces feel touchable without shouting.
 
 - **Tinted neutrals, not pure gray.** Every neutral — background, surface, border, muted text — carries a faint teal undertone (hue ~200, low chroma). This is what makes the theme read as one piece: the grays look related to the teal accent, not pasted next to it. Never use pure hueless gray (`oklch(L 0 0)`) for surfaces or borders.
 - **Light canvas is the native medium.** A calm tinted near-white canvas with **pure white** raised surfaces; the white card lifts off the tinted canvas. Dark mode is a soft teal-tinted near-black, never pure `#000`. No gradient hero, no animated blob, no decorative illustration in the app chrome.
@@ -169,7 +169,7 @@ Calm, quick, ease-out. Motion softens state changes; it never performs.
 | Success     | No toast — the result is the confirmation               |
 | CTA         | Verb-only: `Search`, `Ask`, `Send` — no "Click to …"    |
 
-What Stella is not: not playful to a fault (no winking emoji, no slang), not enterprise-formal (no "leverage", no "synergy"), not decorative (no hero illustrations, no abstract art in the UI chrome).
+What TeamForge is not: not playful to a fault (no winking emoji, no slang), not enterprise-formal (no "leverage", no "synergy"), not decorative (no hero illustrations, no abstract art in the UI chrome).
 
 ## Anti-patterns (theme)
 

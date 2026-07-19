@@ -2,7 +2,7 @@
 title: Agent Templates
 ---
 
-Stella ships with pre-built agent templates so you can create specialized agents in seconds. Each template comes with a recommended model and personality tuned for a specific workflow.
+TeamForge ships with pre-built agent templates so you can create specialized agents in seconds. Each template comes with a recommended model and personality tuned for a specific workflow.
 
 ## What are templates?
 
@@ -12,7 +12,7 @@ After you create an agent from a template, the agent is fully independent. You c
 
 ## Available templates
 
-Stella includes these built-in templates:
+TeamForge includes these built-in templates:
 
 | Template       | Best for                                                                   |
 | -------------- | -------------------------------------------------------------------------- |
@@ -48,7 +48,7 @@ Changes take effect on the next conversation. Existing chat history is preserved
 
 ## Delegates
 
-Stella also includes specialized delegates that handle focused subtasks. When your main agent needs help with a bounded task, it can delegate work to an isolated child loop:
+TeamForge also includes specialized delegates that handle focused subtasks. When your main agent needs help with a bounded task, it can delegate work to an isolated child loop:
 
 | Delegate       | Role                                     |
 | -------------- | ---------------------------------------- |

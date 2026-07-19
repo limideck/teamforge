@@ -8,15 +8,15 @@ import (
 func withDockerModeEnv(t *testing.T, mode, stellaHomeHost, stellaHomeVolume string) {
 	t.Helper()
 	prevMode := lookupDockerSandboxMode
-	prevHost := lookupStellaHomeHost
-	prevVolume := lookupStellaHomeVolume
+	prevHost := lookupTeamForgeHomeHost
+	prevVolume := lookupTeamForgeHomeVolume
 	lookupDockerSandboxMode = func() string { return mode }
-	lookupStellaHomeHost = func() string { return stellaHomeHost }
-	lookupStellaHomeVolume = func() string { return stellaHomeVolume }
+	lookupTeamForgeHomeHost = func() string { return stellaHomeHost }
+	lookupTeamForgeHomeVolume = func() string { return stellaHomeVolume }
 	t.Cleanup(func() {
 		lookupDockerSandboxMode = prevMode
-		lookupStellaHomeHost = prevHost
-		lookupStellaHomeVolume = prevVolume
+		lookupTeamForgeHomeHost = prevHost
+		lookupTeamForgeHomeVolume = prevVolume
 	})
 }
 
@@ -29,7 +29,7 @@ func TestApplyDockerMode_Host(t *testing.T) {
 	if out.RuntimeMode != DockerSandboxModeHost {
 		t.Errorf("RuntimeMode: got %q, want host", out.RuntimeMode)
 	}
-	if out.ContainerPathPrefix != "" || out.HostPathPrefix != "" || out.StellaHomeVolume != "" {
+	if out.ContainerPathPrefix != "" || out.HostPathPrefix != "" || out.TeamForgeHomeVolume != "" {
 		t.Errorf("host mode should not set path translation fields, got %+v", out)
 	}
 }
@@ -56,7 +56,7 @@ func TestApplyDockerMode_ExplicitModeWins(t *testing.T) {
 	}
 }
 
-func TestApplyDockerMode_BindUsesStellaHomeHost(t *testing.T) {
+func TestApplyDockerMode_BindUsesTeamForgeHomeHost(t *testing.T) {
 	withDockerModeEnv(t, "bind", "/Users/v/.stella-dev", "")
 	out, err := applyDockerMode(Config{}, "/home/nonroot/.stella")
 	if err != nil {
@@ -110,7 +110,7 @@ func TestApplyDockerMode_BindRejectsVolume(t *testing.T) {
 	}
 }
 
-func TestApplyDockerMode_VolumeUsesStellaHomeVolume(t *testing.T) {
+func TestApplyDockerMode_VolumeUsesTeamForgeHomeVolume(t *testing.T) {
 	withDockerModeEnv(t, "volume", "", "stella-data")
 	out, err := applyDockerMode(Config{}, "/home/nonroot/.stella")
 	if err != nil {
@@ -119,19 +119,19 @@ func TestApplyDockerMode_VolumeUsesStellaHomeVolume(t *testing.T) {
 	if out.RuntimeMode != DockerSandboxModeVolume {
 		t.Errorf("RuntimeMode: got %q, want volume", out.RuntimeMode)
 	}
-	if out.StellaHomeVolume != "stella-data" {
-		t.Errorf("StellaHomeVolume: got %q, want stella-data", out.StellaHomeVolume)
+	if out.TeamForgeHomeVolume != "stella-data" {
+		t.Errorf("TeamForgeHomeVolume: got %q, want stella-data", out.TeamForgeHomeVolume)
 	}
 }
 
 func TestApplyDockerMode_VolumePreservesExplicitVolume(t *testing.T) {
 	withDockerModeEnv(t, "volume", "", "env-volume")
-	out, err := applyDockerMode(Config{StellaHomeVolume: "explicit-volume"}, "/home/nonroot/.stella")
+	out, err := applyDockerMode(Config{TeamForgeHomeVolume: "explicit-volume"}, "/home/nonroot/.stella")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if out.StellaHomeVolume != "explicit-volume" {
-		t.Errorf("StellaHomeVolume: got %q, want explicit-volume", out.StellaHomeVolume)
+	if out.TeamForgeHomeVolume != "explicit-volume" {
+		t.Errorf("TeamForgeHomeVolume: got %q, want explicit-volume", out.TeamForgeHomeVolume)
 	}
 }
 

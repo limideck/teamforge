@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-05-16T00:00:00Z",
-  "title": "Design System: Stella",
+  "title": "Design System: TeamForge",
   "extensions": {
     "colorMeta": {
       "ember-gold": {
@@ -242,7 +242,7 @@
       "Do maintain tonal hierarchy: background < muted < card < popover. Depth through color, not shadow."
     ],
     "donts": [
-      "Don't create messaging-app anxiety. No unread counts, no notification badges, no channel-list overwhelm. This is Stella, not Slack.",
+      "Don't create messaging-app anxiety. No unread counts, no notification badges, no channel-list overwhelm. This is TeamForge, not Slack.",
       "Don't use the centered-empty-chat pattern with floating suggestion chips. That's ChatGPT's generic energy.",
       "Don't use border-left or border-right greater than 1px as colored accent stripes.",
       "Don't apply gradient text (background-clip: text + gradient background) anywhere.",

@@ -15,7 +15,7 @@ import (
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
-// clientImpl identifies Stella to MCP servers during the initialize handshake.
+// clientImpl identifies TeamForge to MCP servers during the initialize handshake.
 var clientImpl = &mcpsdk.Implementation{Name: "stella", Version: "0.1.0"}
 
 // Client is a live connection to one external MCP server. It is safe to Close
@@ -237,7 +237,7 @@ func isLocalHostname(host string) bool {
 }
 
 // toolInputSchema converts an MCP tool's input schema (any, typically
-// map[string]any from the wire) into the map[string]any shape Stella's tool
+// map[string]any from the wire) into the map[string]any shape TeamForge's tool
 // definitions use. A nil or unconvertible schema yields an empty object schema.
 func toolInputSchema(schema any) map[string]any {
 	if m, ok := schema.(map[string]any); ok {

@@ -34,7 +34,7 @@ interface Props {
 export function SessionConversation({
   agentId,
   sessionId,
-  placeholder = "Ask Stella about this…",
+  placeholder = "Ask TeamForge about this…",
   className = "",
   bodyClassName = "h-[28rem]",
   after,

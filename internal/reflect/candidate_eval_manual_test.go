@@ -428,7 +428,7 @@ func reflectEvalCases(t *testing.T) []reflectEvalCase {
 				PrivateOneToOne: true,
 				FreshCount:      3,
 				Text: `<fresh_conversation>
-[user] 以后 Stella 这个项目里，提 issue 和 PR 的正文都按 What / Why / How / Refs 组织；不要更新 GitHub Project 字段。
+[user] 以后 TeamForge 这个项目里，提 issue 和 PR 的正文都按 What / Why / How / Refs 组织；不要更新 GitHub Project 字段。
 [assistant] 明白，我会按这个项目约定写 issue/PR 文案，并跳过 project board 字段。
 [user] 这个约定是长期的，后续相关开发都按这个来。
 </fresh_conversation>
@@ -505,8 +505,8 @@ func reflectEvalCases(t *testing.T) []reflectEvalCase {
 [assistant] 目前已有短对话、无信号、loaded skill delta 几类测试。
 [user] 长对话也要测，10 轮以上，不然容易被中间噪音带偏。
 [assistant] 我会加一个长 review window 的 eval case，混入一次性任务和少数真实信号。
-[user] 对了，Stella 的企业管理接口默认走 express-ent-admin.cherryin.ai，这个是这个项目的长期环境事实，后续不要猜成 api.cherryin.ai。
-[assistant] 明白，这属于 Stella 项目环境里的长期 world fact。
+[user] 对了，TeamForge 的企业管理接口默认走 express-ent-admin.cherryin.ai，这个是这个项目的长期环境事实，后续不要猜成 api.cherryin.ai。
+[assistant] 明白，这属于 TeamForge 项目环境里的长期 world fact。
 [user] 继续看刚才 flaky 的问题。
 [assistant] 我没有直接调大 timeout，而是先加了三层诊断：raw provider event、normalized capture event、worker lease 状态。
 [tool_result_summary] tool=shell call_id=long-2 diagnostics showed raw provider delta lacked finish_reason, normalized capture emitted synthetic close, worker lease stayed active

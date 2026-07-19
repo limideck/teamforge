@@ -1,7 +1,7 @@
 /*
  * Theme tokens — the ONLY swappable CSS file in the design system.
  *
- * Everything that changes when Stella adopts a new visual style lives here:
+ * Everything that changes when TeamForge adopts a new visual style lives here:
  * the font @import and the :root (light) / .dark token values in the shadcn
  * schema. globals.css holds the invariant @theme bridge and never changes.
  *

@@ -51,7 +51,7 @@ type CurrentSpeaker struct {
 	Platform       string // source platform (telegram, feishu, web, ...)
 	PlatformUserID string // platform sender id / Web auth user id; lookup/audit only
 	DisplayName    string // sender display name when available
-	UserID         string // resolved Stella auth user id when linked; empty when unlinked
+	UserID         string // resolved TeamForge auth user id when linked; empty when unlinked
 }
 
 // WithCurrentSpeaker attaches the current-turn speaker to the context.

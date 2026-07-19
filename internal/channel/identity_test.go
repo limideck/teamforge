@@ -39,11 +39,11 @@ func (ts testStores) stellaAgentID(t *testing.T) string {
 		t.Fatalf("stellaAgentID: %v", err)
 	}
 	for _, a := range agents {
-		if a.Name == "Stella" {
+		if a.Name == "TeamForge" {
 			return a.ID
 		}
 	}
-	t.Fatal("stellaAgentID: no Stella agent found")
+	t.Fatal("stellaAgentID: no TeamForge agent found")
 	return ""
 }
 

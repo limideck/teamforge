@@ -1,5 +1,5 @@
 // Package embedding turns text into vectors for semantic search. It exposes a
-// single capability — Embed — behind a provider chain so the rest of Stella never
+// single capability — Embed — behind a provider chain so the rest of TeamForge never
 // knows or cares whether a given vector came from a remote API or a local model.
 //
 // The chain is API-first: a remote provider serves the request when healthy and

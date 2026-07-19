@@ -2,7 +2,7 @@
 title: 沙箱后端抽象
 ---
 
-> 本节面向为 Stella 贡献代码的开发者。选择和配置沙箱后端请参阅[沙箱指南](/docs/guides/sandbox)。
+> 本节面向为 TeamForge 贡献代码的开发者。选择和配置沙箱后端请参阅[沙箱指南](/docs/guides/sandbox)。
 
 ## 核心模型
 
@@ -71,7 +71,7 @@ runner 会根据插件状态解析当前活动后端，并分派到对应的后�
 
 ## 拒绝失败行为
 
-Stella 优先选择显式拒绝而非静默降级：
+TeamForge 优先选择显式拒绝而非静默降级：
 
 - 会话创建时 Docker 不可用 → runner 启动失败
 - 不支持的策略 → `PolicyCompatibilityError`，runner 启动失败

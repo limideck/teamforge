@@ -61,7 +61,7 @@ func TestDaemonPath(t *testing.T) {
 }
 
 func TestCleanupScope(t *testing.T) {
-	if got := (Config{StellaHomeVolume: "stella-data"}).cleanupScope("/home/nonroot/.stella"); got != "volume:stella-data" {
+	if got := (Config{TeamForgeHomeVolume: "stella-data"}).cleanupScope("/home/nonroot/.stella"); got != "volume:stella-data" {
 		t.Fatalf("cleanupScope volume = %q", got)
 	}
 	cfg := Config{ContainerPathPrefix: "/container/stella", HostPathPrefix: "/host/stella"}

@@ -1,9 +1,9 @@
 ---
 title: goose migrations
-description: PostgreSQL migration rules for Stella's hand-written goose migrations.
+description: PostgreSQL migration rules for TeamForge's hand-written goose migrations.
 ---
 
-Stella manages its PostgreSQL schema with [goose](https://github.com/pressly/goose).
+TeamForge manages its PostgreSQL schema with [goose](https://github.com/pressly/goose).
 Migrations are **hand-written** and are the **single source of truth** for the
 schema — there is no declarative schema layer. (Atlas was removed: it cannot
 manage pgvector's `vector` type, HNSW operator classes, or pg_search's `USING

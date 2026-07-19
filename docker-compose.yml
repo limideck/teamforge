@@ -1,4 +1,4 @@
-# Stella — Docker Compose example
+# TeamForge — Docker Compose example
 #
 # Named volume mode with Docker sandbox backend (DooD):
 #   stellad runs inside the container; sandbox containers are created via the

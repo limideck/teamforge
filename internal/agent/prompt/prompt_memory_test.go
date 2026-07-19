@@ -51,7 +51,7 @@ func TestBuildSystemPromptUsesFrozenVersionZero(t *testing.T) {
 	mem := &snapshotPromptMemory{Fake: memorytest.New()}
 
 	p := prompt.BuildSystemPromptFromDB(context.Background(), prompt.DBPromptParams{
-		SystemPrompt:    "You are Stella.",
+		SystemPrompt:    "You are TeamForge.",
 		AgentSoul:       "agent default soul",
 		Memory:          mem,
 		UserID:          "u1",
@@ -90,7 +90,7 @@ func TestConstraintsDatesRendered(t *testing.T) {
 	}
 
 	p := prompt.BuildSystemPromptFromDB(ctx, prompt.DBPromptParams{
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 		Memory:       fake,
 		UserID:       "u1",
 		AgentID:      "a1",
@@ -124,7 +124,7 @@ func TestProfileEntriesRendered(t *testing.T) {
 	})
 
 	p := prompt.BuildSystemPromptFromDB(ctx, prompt.DBPromptParams{
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 		Memory:       fake,
 		UserID:       "u1",
 		AgentID:      "a1",
@@ -148,7 +148,7 @@ func TestOldProfileWithoutEntriesStillRenders(t *testing.T) {
 	_ = fake.SetProfile(ctx, "u1", "a1", "Old undated profile blob")
 
 	p := prompt.BuildSystemPromptFromDB(ctx, prompt.DBPromptParams{
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 		Memory:       fake,
 		UserID:       "u1",
 		AgentID:      "a1",
@@ -170,7 +170,7 @@ func TestGroupMemoryInjectedInsteadOfProfile(t *testing.T) {
 	_ = fake.SetProfile(ctx, "u1", "a1", "Should not appear in group sessions")
 
 	p := prompt.BuildSystemPromptFromDB(ctx, prompt.DBPromptParams{
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 		Memory:       fake,
 		UserID:       "",
 		AgentID:      "a1",
@@ -196,7 +196,7 @@ func TestGroupSessionWithEmptyGroupMemory(t *testing.T) {
 	ctx := context.Background()
 
 	p := prompt.BuildSystemPromptFromDB(ctx, prompt.DBPromptParams{
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 		Memory:       fake,
 		UserID:       "",
 		AgentID:      "a1",
@@ -221,7 +221,7 @@ func TestDMSessionDoesNotShowGroupMemory(t *testing.T) {
 	_ = fake.SetProfile(ctx, "u1", "a1", "DM profile content")
 
 	p := prompt.BuildSystemPromptFromDB(ctx, prompt.DBPromptParams{
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 		Memory:       fake,
 		UserID:       "u1",
 		AgentID:      "a1",
@@ -254,7 +254,7 @@ func TestKnowledgeFactsNotInjectedIntoPrompt(t *testing.T) {
 	}
 
 	p := prompt.BuildSystemPromptFromDB(ctx, prompt.DBPromptParams{
-		SystemPrompt: "You are Stella.",
+		SystemPrompt: "You are TeamForge.",
 		Memory:       fake,
 		UserID:       "u1",
 		AgentID:      "a1",

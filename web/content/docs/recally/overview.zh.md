@@ -2,13 +2,13 @@
 title: Recally 概览
 ---
 
-Recally 是 Stella 的阅读系统。它帮助你跟进网页、PDF、RSS feeds 和你关心的主题。
+Recally 是 TeamForge 的阅读系统。它帮助你跟进网页、PDF、RSS feeds 和你关心的主题。
 
 当阅读不是一次性任务，而是持续关注时，就应该使用 Recally：行业新闻、政策、研究论文、竞品动态、工程博客、产品发布，或任何你不想错过的内容。
 
 ## 保存网页和 PDF
 
-把网页或 PDF 保存到 Recally，它就会成为你的阅读列表的一部分。Stella 可以提取内容、保留来源，并让它之后可读、可搜索。
+把网页或 PDF 保存到 Recally，它就会成为你的阅读列表的一部分。TeamForge 可以提取内容、保留来源，并让它之后可读、可搜索。
 
 ## 获取 AI 总结
 
@@ -34,7 +34,7 @@ Recally 可以总结已保存内容，让你快速判断什么值得深入阅读
 
 ## 自动轮询和摘要需要手动订阅
 
-> **从旧版升级？** 自动 RSS 轮询和每日摘要广播已移除。升级后，Stella 不再自动轮询 feeds 或生成摘要，需要你手动订阅：
+> **从旧版升级？** 自动 RSS 轮询和每日摘要广播已移除。升级后，TeamForge 不再自动轮询 feeds 或生成摘要，需要你手动订阅：
 >
 > 1. 打开任意 Agent → **Tasks** 页签 → **New Schedule** → **From template**（从模板）。
 > 2. 选择 **recally-rss** 恢复定期 feed 轮询，或选择 **recally-digest** 获取每日摘要。

@@ -8,14 +8,14 @@ Webhook 渠道把一个 Agent 变成一个 HTTP 端点，你可以从任何脚�
 
 开始之前，请确保你有：
 
-- 一个正在运行的 Stella 服务（`stellad server`）
+- 一个正在运行的 TeamForge 服务（`stellad server`）
 - 在 Web UI 中至少配置了一个 AI 服务商（如 Anthropic、OpenAI）
 - 一个你想让 webhook 运行的、已启用的 Agent
 
 ## 工作原理
 
 1. 管理员在 Web UI 中创建一个 webhook 渠道，并把它绑定到**一个 Agent**。它在创建的那一刻就是启用的。
-2. Stella 给你一个接入 URL：`https://your-host/webhooks/<渠道-id>`。
+2. TeamForge 给你一个接入 URL：`https://your-host/webhooks/<渠道-id>`。
 3. 调用方用一个个人访问令牌（PAT）向该 URL 发送 `POST`。令牌所属的用户必须有权运行绑定的 Agent。
 4. 请求正文成为 Agent 的消息。Agent **以调用者的身份**运行——使用该用户的工具、记忆和权限。不同调用者请求同一个 URL，各自以自己的身份运行。
 5. 根据回复模式，调用方会立即收到 `202 Accepted`，或者等待 Agent 的回复。
@@ -83,7 +83,7 @@ curl -X POST 'https://your-host/webhooks/deploy-notify?wait=true' \
 
 > **持久会话与并发：** 持久会话同一时间只处理一次触发。如果上一次运行还未结束时又有触发到达，该请求会被拒绝并返回 `429 Too Many Requests`（两种回复模式都如此）——请等在途运行结束后重试。临时模式不受影响：每次触发都有自己的会话。
 
-> **持久会话：** 持久模式为每个调用方使用一个长期运行的 Agent runner。Stella 只支持一个服务副本；Helm chart 会强制该拓扑。
+> **持久会话：** 持久模式为每个调用方使用一个长期运行的 Agent runner。TeamForge 只支持一个服务副本；Helm chart 会强制该拓扑。
 
 ## 响应码
 

@@ -26,13 +26,13 @@ var lookupDockerSandboxMode = func() string {
 	return strings.TrimSpace(os.Getenv(dockerSandboxModeEnv))
 }
 
-// lookupStellaHomeHost reads the STELLA_HOME_HOST env. Overridden in tests.
-var lookupStellaHomeHost = func() string {
+// lookupTeamForgeHomeHost reads the STELLA_HOME_HOST env. Overridden in tests.
+var lookupTeamForgeHomeHost = func() string {
 	return strings.TrimSpace(os.Getenv("STELLA_HOME_HOST"))
 }
 
-// lookupStellaHomeVolume reads the STELLA_HOME_VOLUME env. Overridden in tests.
-var lookupStellaHomeVolume = func() string {
+// lookupTeamForgeHomeVolume reads the STELLA_HOME_VOLUME env. Overridden in tests.
+var lookupTeamForgeHomeVolume = func() string {
 	return strings.TrimSpace(os.Getenv("STELLA_HOME_VOLUME"))
 }
 
@@ -155,7 +155,7 @@ func findNetwork(nets []dockerclient.SelfNetwork, name string) *dockerclient.Sel
 
 // applyDockerMode fills and validates the explicit docker sandbox runtime mode.
 //
-// STELLA_DOCKER_SANDBOX_MODE is required when NewFactory receives StellaHome:
+// STELLA_DOCKER_SANDBOX_MODE is required when NewFactory receives TeamForgeHome:
 //   - host: stellad runs on the host; stella-process paths are daemon-visible.
 //   - bind: stellad runs in a container; STELLA_HOME_HOST is the host-side path.
 //   - volume: stellad runs in a container; STELLA_HOME_VOLUME is the volume name.
@@ -167,8 +167,8 @@ func applyDockerMode(cfg Config, stellaHome string) (Config, error) {
 	if cfg.RuntimeMode == "" {
 		cfg.RuntimeMode = DockerSandboxMode(lookupDockerSandboxMode())
 	}
-	if cfg.StellaHomeVolume == "" {
-		cfg.StellaHomeVolume = lookupStellaHomeVolume()
+	if cfg.TeamForgeHomeVolume == "" {
+		cfg.TeamForgeHomeVolume = lookupTeamForgeHomeVolume()
 	}
 	if cfg.SandboxNetwork == "" {
 		cfg.SandboxNetwork = lookupSandboxNetwork()
@@ -177,7 +177,7 @@ func applyDockerMode(cfg Config, stellaHome string) (Config, error) {
 		cfg.ServerURL = lookupSandboxServerURL()
 	}
 	if cfg.ContainerPathPrefix == "" && cfg.HostPathPrefix == "" {
-		if hostPath := lookupStellaHomeHost(); hostPath != "" {
+		if hostPath := lookupTeamForgeHomeHost(); hostPath != "" {
 			cfg.ContainerPathPrefix = stellaHome
 			cfg.HostPathPrefix = hostPath
 		}
@@ -186,14 +186,14 @@ func applyDockerMode(cfg Config, stellaHome string) (Config, error) {
 	bindConfigured := cfg.ContainerPathPrefix != "" || cfg.HostPathPrefix != ""
 	switch cfg.RuntimeMode {
 	case DockerSandboxModeHost:
-		if bindConfigured || cfg.StellaHomeVolume != "" {
+		if bindConfigured || cfg.TeamForgeHomeVolume != "" {
 			return cfg, fmt.Errorf("docker backend: mode %q must not set STELLA_HOME_HOST or STELLA_HOME_VOLUME", cfg.RuntimeMode)
 		}
 		slog.Info("docker backend: host mode — STELLA_HOME paths are daemon-visible",
 			"component", "runner_sandbox",
 		)
 	case DockerSandboxModeBind:
-		if cfg.StellaHomeVolume != "" {
+		if cfg.TeamForgeHomeVolume != "" {
 			return cfg, fmt.Errorf("docker backend: mode %q must not set STELLA_HOME_VOLUME", cfg.RuntimeMode)
 		}
 		if !bindConfigured || cfg.ContainerPathPrefix == "" || cfg.HostPathPrefix == "" {
@@ -208,12 +208,12 @@ func applyDockerMode(cfg Config, stellaHome string) (Config, error) {
 		if bindConfigured {
 			return cfg, fmt.Errorf("docker backend: mode %q must not set STELLA_HOME_HOST", cfg.RuntimeMode)
 		}
-		if cfg.StellaHomeVolume == "" {
+		if cfg.TeamForgeHomeVolume == "" {
 			return cfg, fmt.Errorf("docker backend: mode %q requires STELLA_HOME_VOLUME to name the Docker volume backing STELLA_HOME (%q)", cfg.RuntimeMode, stellaHome)
 		}
 		slog.Info("docker backend: volume mode — STELLA_HOME is backed by a named Docker volume",
 			"component", "runner_sandbox",
-			"volume", cfg.StellaHomeVolume,
+			"volume", cfg.TeamForgeHomeVolume,
 		)
 	case "":
 		return cfg, fmt.Errorf("docker backend: %s is required and must be one of %q, %q, or %q", dockerSandboxModeEnv, DockerSandboxModeHost, DockerSandboxModeBind, DockerSandboxModeVolume)

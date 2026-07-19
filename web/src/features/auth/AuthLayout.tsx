@@ -18,7 +18,7 @@ export function AuthLayout({ subtitle, error, children }: AuthLayoutProps) {
           <div className="inline-flex items-center justify-center p-3 rounded-2xl bg-primary/5 border border-primary/10 mb-4 shadow-inner">
             <img
               src="/stella-monogram.svg"
-              alt="Stella"
+              alt="TeamForge"
               width={40}
               height={40}
               className="rounded-lg animate-pulse"

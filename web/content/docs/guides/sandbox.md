@@ -2,7 +2,7 @@
 title: Sandbox
 ---
 
-Stella runs agent code inside a sandbox. You choose the sandbox backend per agent — each backend offers different isolation levels, platform support, and tradeoffs.
+TeamForge runs agent code inside a sandbox. You choose the sandbox backend per agent — each backend offers different isolation levels, platform support, and tradeoffs.
 
 ## Choosing a Backend
 
@@ -36,7 +36,7 @@ Docker provides full container-level process, filesystem, and network isolation.
 
 ### Runtime Modes
 
-When stellad itself runs inside a Docker container and agents use the `docker` sandbox backend, you must tell Stella how the Docker daemon can see `STELLA_HOME`. Set `STELLA_DOCKER_SANDBOX_MODE` to one of:
+When stellad itself runs inside a Docker container and agents use the `docker` sandbox backend, you must tell TeamForge how the Docker daemon can see `STELLA_HOME`. Set `STELLA_DOCKER_SANDBOX_MODE` to one of:
 
 | Mode     | When to use                                             | Required env                                        |
 | -------- | ------------------------------------------------------- | --------------------------------------------------- |

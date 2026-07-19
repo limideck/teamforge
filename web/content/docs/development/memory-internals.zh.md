@@ -2,7 +2,7 @@
 title: 记忆系统内部实现
 ---
 
-> 本节面向为 Stella 贡献代码的开发者。
+> 本节面向为 TeamForge 贡献代码的开发者。
 
 ## Provider 接口
 
@@ -105,7 +105,7 @@ changelog 记录：
 
 约束以 JSON 数组形式存储在 `ctx_agent_memory.constraints`。每条包含 ID、文本和创建时间。
 
-约束适合保存用户明确希望 Stella 长期遵守的规则，例如：
+约束适合保存用户明确希望 TeamForge 长期遵守的规则，例如：
 
 - "删除文件前先询问。"
 - "未经我批准，不要运行生产数据库迁移。"
@@ -117,7 +117,7 @@ Reflect 被明确禁止添加、删除或编辑约束。普通会话工具也不
 
 会话快照用于防止后台记忆更新在活跃对话中途改变行为。
 
-第一次聊天时，Stella 会为 `(session_id, user_id, agent_id)` 在 `memory_snapshots` 中保存冻结的 `ctx_agent_memory.version`。每一轮对话前，`runtime.Runtime` 使用该快照版本重建系统提示，并通过 per-run system override 注入。
+第一次聊天时，TeamForge 会为 `(session_id, user_id, agent_id)` 在 `memory_snapshots` 中保存冻结的 `ctx_agent_memory.version`。每一轮对话前，`runtime.Runtime` 使用该快照版本重建系统提示，并通过 per-run system override 注入。
 
 可见性规则：
 

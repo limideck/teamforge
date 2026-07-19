@@ -19,9 +19,9 @@ import (
 
 // Config configures the none factory.
 type Config struct {
-	// StellaHome is the host path to the stella home directory, used for
+	// TeamForgeHome is the host path to the stella home directory, used for
 	// building a PATH that includes $STELLA_HOME/bin.
-	StellaHome string
+	TeamForgeHome string
 }
 
 // Factory creates sessions that execute directly on the host with no sandboxing.
@@ -48,7 +48,7 @@ func (f *Factory) Available() bool { return platformAvailable() }
 func (f *Factory) Supported(_ sandboxpkg.Policy) error { return nil }
 
 // CreateSession creates a new noneSession.
-// If a StellaHome was provided via Config, the factory adjusts the policy env
+// If a TeamForgeHome was provided via Config, the factory adjusts the policy env
 // with a sandboxed PATH. Network mode is always overridden to AllowAll since
 // the none backend cannot enforce network restrictions.
 func (f *Factory) CreateSession(_ context.Context, policy sandboxpkg.Policy) (sandboxpkg.Session, error) {
@@ -66,7 +66,7 @@ func (f *Factory) CreateSession(_ context.Context, policy sandboxpkg.Policy) (sa
 // adjustPolicy applies none-backend-specific policy adjustments.
 func (f *Factory) adjustPolicy(policy sandboxpkg.Policy) sandboxpkg.Policy {
 	policy.Network.Mode = sandboxpkg.NetworkAllowAll
-	if f.cfg.StellaHome == "" {
+	if f.cfg.TeamForgeHome == "" {
 		return policy
 	}
 	env := maps.Clone(policy.Env)
@@ -76,10 +76,10 @@ func (f *Factory) adjustPolicy(policy sandboxpkg.Policy) sandboxpkg.Policy {
 	// Recover the per-user mise home from the runtime env (MISE_DATA_DIR) to put
 	// its shims on PATH; no remap here since none shares the host filesystem.
 	userShims := ""
-	if dir := sandboxpkg.PerUserMiseDataDir(env, f.cfg.StellaHome); dir != "" {
+	if dir := sandboxpkg.PerUserMiseDataDir(env, f.cfg.TeamForgeHome); dir != "" {
 		userShims = sandboxpkg.MiseUserShimsDir(dir)
 	}
-	env["PATH"] = sandboxpkg.HostEnvBuildPath(f.cfg.StellaHome, userShims)
+	env["PATH"] = sandboxpkg.HostEnvBuildPath(f.cfg.TeamForgeHome, userShims)
 	// Host execution shares the real filesystem, so the shared user-data root is
 	// exposed at its real path (no /user remap). Keeps STELLA_USER_DIR meaningful
 	// for skills/prompt that address it regardless of backend.

@@ -5,13 +5,13 @@ description: File-driven CLI tool integrations loaded from $STELLA_HOME/plugins.
 
 ## Overview
 
-Manifest tool plugins are a lightweight alternative to full Go-compiled plugins for simple CLI tool integrations. Instead of writing a Go package, you declare the tool in a YAML file or add it from the Plugins admin UI, and Stella reconciles the binary download automatically.
+Manifest tool plugins are a lightweight alternative to full Go-compiled plugins for simple CLI tool integrations. Instead of writing a Go package, you declare the tool in a YAML file or add it from the Plugins admin UI, and TeamForge reconciles the binary download automatically.
 
-Stella ships with a built-in manifest that declares the default manifest-managed CLI integrations (`tap-web`, `gh`, `lark-cli`, `rtk`). They appear in their semantic tabs, such as **Tools** or **Hooks**, with a `manifest` badge. You can override or extend them in `$STELLA_HOME/plugins.yaml` or from the admin UI.
+TeamForge ships with a built-in manifest that declares the default manifest-managed CLI integrations (`tap-web`, `gh`, `lark-cli`, `rtk`). They appear in their semantic tabs, such as **Tools** or **Hooks**, with a `manifest` badge. You can override or extend them in `$STELLA_HOME/plugins.yaml` or from the admin UI.
 
 ## How It Works
 
-At startup, Stella:
+At startup, TeamForge:
 
 1. Loads the embedded built-in manifests (`resources/oauth.yaml` and `resources/tools.yaml`)
 2. Loads your user manifest (`$STELLA_HOME/plugins.yaml`) if it exists
@@ -27,7 +27,7 @@ Do not treat host `$STELLA_HOME/bin` as the source of Docker sandbox executables
 
 For Docker:
 
-- Built-in CLI plugins that must work out of the box are pre-installed in the versioned sandbox image. The sandbox image tag is tied to the Stella release, so one release image can contain the built-in tool set for that Stella version. The image build runs `stellad mise reconcile-builtins` — the same reconcile path the daemon uses — so it installs the exact identifiers and versions declared in `resources/tools.yaml`. There is no separate Docker tool list to keep in sync.
+- Built-in CLI plugins that must work out of the box are pre-installed in the versioned sandbox image. The sandbox image tag is tied to the TeamForge release, so one release image can contain the built-in tool set for that TeamForge version. The image build runs `stellad mise reconcile-builtins` — the same reconcile path the daemon uses — so it installs the exact identifiers and versions declared in `resources/tools.yaml`. There is no separate Docker tool list to keep in sync.
 - `$STELLA_HOME/plugins.yaml` remains the source of plugin metadata, enablement, session environment, OAuth injection, and local-sandbox binary installation.
 - User-configured CLI binaries need a container-native provisioning path. They should be installed for Linux inside the Docker environment, not copied from the host's `$STELLA_HOME/bin`.
 
@@ -183,11 +183,11 @@ Platform-specific asset patterns (`platforms:` map) are not supported in the man
 | `oauth.client_id`    | Injects the connected provider bundle's client/app ID       |
 | `oauth.brand`        | Injects the connected provider bundle's brand, when present |
 
-`oauth.*` sources resolve through the plugin's `oauth_provider`. GitHub uses Stella's built-in GitHub CLI device-flow app and needs no admin-side plugin configuration. Feishu/Lark sources require the Lark CLI plugin credentials to be configured in the Web UI.
+`oauth.*` sources resolve through the plugin's `oauth_provider`. GitHub uses TeamForge's built-in GitHub CLI device-flow app and needs no admin-side plugin configuration. Feishu/Lark sources require the Lark CLI plugin credentials to be configured in the Web UI.
 
 ## State and caching
 
-Stella tracks installed binary versions in `$STELLA_HOME/plugin-manifest-state.json`. On subsequent startups, binaries at the correct version are skipped. Change the `version` field in `plugins.yaml` to trigger a re-download. Startup reconciliation runs in the background and is cancelled on shutdown; Stella also terminates any child processes spawned by the installer.
+TeamForge tracks installed binary versions in `$STELLA_HOME/plugin-manifest-state.json`. On subsequent startups, binaries at the correct version are skipped. Change the `version` field in `plugins.yaml` to trigger a re-download. Startup reconciliation runs in the background and is cancelled on shutdown; TeamForge also terminates any child processes spawned by the installer.
 
 ## Overriding built-in plugins
 

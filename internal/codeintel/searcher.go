@@ -20,7 +20,7 @@ type Searcher interface {
 
 // Embedder produces vector embeddings for text.
 // Implementations are decoupled from any specific provider so TeamForge can
-// plug in Ollama, OpenAI, or Stella's embedding pipeline.
+// plug in Ollama, OpenAI, or TeamForge's embedding pipeline.
 type Embedder interface {
 	Embed(ctx context.Context, text string) ([]float32, error)
 	Dimensions() int

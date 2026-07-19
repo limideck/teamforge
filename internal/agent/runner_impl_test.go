@@ -55,7 +55,7 @@ func testRunnerPaths(t *testing.T) (stellaHome, workspace, userRoot string) {
 func withTestRunnerPaths(t *testing.T, cfg runnerConfig) runnerConfig {
 	t.Helper()
 	stellaHome, workspace, userRoot := testRunnerPaths(t)
-	cfg.Sandbox.Paths.StellaHome = stellaHome
+	cfg.Sandbox.Paths.TeamForgeHome = stellaHome
 	cfg.Sandbox.Paths.AgentRoot = workspace
 	cfg.Sandbox.Paths.UserRoot = userRoot
 	return cfg

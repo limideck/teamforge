@@ -1,10 +1,10 @@
 ---
 title: Kubernetes
-description: Deploy Stella on Kubernetes with the production Helm chart.
+description: Deploy TeamForge on Kubernetes with the production Helm chart.
 ---
 
-Stella ships a Helm chart at `deploy/helm/stella` for running a single, production
-Stella instance on Kubernetes. It is deliberately opinionated: one replica, an
+TeamForge ships a Helm chart at `deploy/helm/stella` for running a single, production
+TeamForge instance on Kubernetes. It is deliberately opinionated: one replica, an
 external PostgreSQL, a persistent volume for `STELLA_HOME`, health probes, and a
 two-phase graceful drain. Multiple replicas are not supported — see
 [Why only one replica?](#why-only-one-replica).
@@ -12,7 +12,7 @@ two-phase graceful drain. Multiple replicas are not supported — see
 ## Prerequisites
 
 - A Kubernetes cluster (1.23+) and `helm` 3.
-- **External PostgreSQL.** Stella refuses the embedded database in a container.
+- **External PostgreSQL.** TeamForge refuses the embedded database in a container.
   You need a reachable PostgreSQL server with the `pgvector` and `pg_search`
   extensions, and a connection URL (DSN).
 - **A vault key.** Generate one with `stellad vault keygen` (or `age-keygen`). It
@@ -37,7 +37,7 @@ kubectl -n stella create secret generic stella-secrets \
 ```
 
 The default key names inside the Secret (`STELLA_VAULT_KEY`, `STELLA_DATABASE_URL`)
-match the environment variables Stella reads, so no further mapping is needed. If
+match the environment variables TeamForge reads, so no further mapping is needed. If
 you must use different key names, set `secrets.keys.vaultKey` and
 `secrets.keys.databaseURL`.
 
@@ -150,12 +150,12 @@ defaults, so its contract holds for any `image.repository` you substitute.
 ## Sandbox backend
 
 `sandbox.backend` is required and has no default. It decides how the tools an agent
-runs (`bash`, file edits) are isolated from the Stella process. This chart supports
+runs (`bash`, file edits) are isolated from the TeamForge process. This chart supports
 two backends; the `docker` backend is intentionally unsupported (it would need a
 mounted Docker socket).
 
 - **`local`** (recommended) — bubblewrap isolation. Tool processes run in their own
-  user, PID, and mount namespaces with the Stella process's environment scrubbed, so
+  user, PID, and mount namespaces with the TeamForge process's environment scrubbed, so
   they cannot read its secrets. **Experimental on Kubernetes:** it depends on the
   cluster allowing _unprivileged user namespaces_ (bubblewrap calls `unshare(2)`).
   The chart adds no privileged securityContext and mounts no Docker socket, and
@@ -166,10 +166,10 @@ mounted Docker socket).
   cluster/node to permit unprivileged user namespaces — do not reach for `none` to
   work around it on a multi-user deployment.
 - **`none`** — no isolation. `none` does not disable agent tools; it runs them
-  directly inside the Stella pod as the same user and in the same process namespace.
+  directly inside the TeamForge pod as the same user and in the same process namespace.
 
   > **`none` exposes deployment secrets to agent code.** With no process isolation,
-  > a tool can read the Stella process's environment (e.g. `/proc/1/environ`) and
+  > a tool can read the TeamForge process's environment (e.g. `/proc/1/environ`) and
   > recover `STELLA_VAULT_KEY` — the master key that decrypts **every user's**
   > secrets and tokens — and `STELLA_DATABASE_URL`. `secretKeyRef` and the `extraEnv`
   > guard do not protect against this. Only choose `none` when every user who can
@@ -184,7 +184,7 @@ mounted Docker socket).
 
 ## Why only one replica?
 
-The chart hard-codes `replicaCount: 1` and `strategy: Recreate`. Stella is not
+The chart hard-codes `replicaCount: 1` and `strategy: Recreate`. TeamForge is not
 stateless: a multi-replica readiness audit found three classes of state that break
 the moment a second pod runs.
 
@@ -220,7 +220,7 @@ be reached through values — but a raw manifest edit could. Do not add either; 
 
 ## Graceful shutdown
 
-On `SIGTERM` Stella runs a two-phase drain: `/readyz` flips to `503`, in-flight HTTP
+On `SIGTERM` TeamForge runs a two-phase drain: `/readyz` flips to `503`, in-flight HTTP
 requests drain within `STELLA_HTTP_SHUTDOWN_TIMEOUT`, then background jobs drain
 within `STELLA_RIVER_SOFT_STOP_TIMEOUT`. The chart wires these from the `shutdown.*`
 values and validates the grace period covers the whole drain:
@@ -247,7 +247,7 @@ Because of `strategy: Recreate`, every upgrade has a brief **downtime** window w
 the old pod stops and the new one starts and passes its startup probe.
 
 - **Back up first.** Snapshot your PostgreSQL database (`pg_dump`) and the
-  `STELLA_HOME` PVC before upgrading. Stella applies pending database migrations
+  `STELLA_HOME` PVC before upgrading. TeamForge applies pending database migrations
   automatically on startup.
 - **`helm rollback` only reverts the workload, not the database.** Rolling the chart
   back to an older image does not undo migrations that the newer version already
@@ -280,7 +280,7 @@ during an involuntary disruption.
 
 ## Network egress
 
-Stella needs outbound access to:
+TeamForge needs outbound access to:
 
 - **PostgreSQL** — your external database (usually `5432`).
 - **LLM provider APIs** — Anthropic, OpenAI, or whichever providers you configure.
