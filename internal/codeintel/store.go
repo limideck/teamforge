@@ -13,6 +13,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/pgvector/pgvector-go"
 
+	"github.com/limideck/teamforge/internal/codeintel/symbol"
 	"github.com/limideck/teamforge/internal/embedding"
 	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
@@ -30,6 +31,12 @@ type VectorStore interface {
 	// LoadChunks returns stored chunks with their embeddings for repoID, used to
 	// rebuild the in-memory index after a restart without re-embedding.
 	LoadChunks(ctx context.Context, repoID string) ([]StoredChunk, error)
+	// WriteSymbols replaces the symbol graph for repoID with the supplied files'
+	// extraction results (symbols + edges).
+	WriteSymbols(ctx context.Context, repoID string, files []symbol.FileGraph) error
+	// LoadSymbolGraph rebuilds an in-memory symbol graph for repoID from the
+	// durable store, so impact analysis works after a restart without re-parsing.
+	LoadSymbolGraph(ctx context.Context, repoID string) (*symbol.Graph, error)
 	// RepoIDByPath returns the repo id for rootPath, or "" if not indexed yet.
 	RepoIDByPath(ctx context.Context, rootPath string) (string, error)
 	// Close releases store resources.
@@ -155,6 +162,114 @@ func (s *pgStore) LoadChunks(ctx context.Context, repoID string) ([]StoredChunk,
 }
 
 func (s *pgStore) Close() error { return nil }
+
+// WriteSymbols replaces the symbol graph for repoID with files' extraction
+// results. Symbols and edges are keyed by (repo_id, path, name)/(caller_key),
+// so the ON CONFLICT clauses make re-index idempotent.
+func (s *pgStore) WriteSymbols(ctx context.Context, repoID string, files []symbol.FileGraph) error {
+	if _, err := uuid.Parse(repoID); err != nil {
+		return fmt.Errorf("codeintel: invalid repo id %q: %w", repoID, err)
+	}
+	if err := s.q.DeleteCodeSymbolsAndEdgesByRepo(ctx, repoID); err != nil {
+		return fmt.Errorf("codeintel: delete old symbols: %w", err)
+	}
+	for _, fg := range files {
+		for _, sym := range fg.Signs {
+			if err := s.q.UpsertCodeSymbol(ctx, sqlc.UpsertCodeSymbolParams{
+				RepoID:      repoID,
+				Path:        sym.Path,
+				Name:        sym.Name,
+				Kind:        string(sym.Kind),
+				Receiver:    sym.Receiver,
+				Signature:   sym.Signature,
+				DefLine:     int32(sym.DefLine),
+				EndLine:     int32(sym.EndLine),
+				ContentHash: fg.Hash,
+			}); err != nil {
+				return fmt.Errorf("codeintel: upsert symbol: %w", err)
+			}
+		}
+		for _, e := range fg.Edges {
+			if e.Caller == "" {
+				continue
+			}
+			if err := s.q.InsertCodeEdge(ctx, sqlc.InsertCodeEdgeParams{
+				RepoID:     repoID,
+				CallerKey:  e.Caller,
+				CalleeKey:  e.Callee,
+				CalleeName: e.CalleeName,
+				Line:       int32(e.Line),
+			}); err != nil {
+				return fmt.Errorf("codeintel: insert edge: %w", err)
+			}
+		}
+	}
+	return nil
+}
+
+// LoadSymbolGraph rebuilds an in-memory symbol graph for repoID from storage.
+func (s *pgStore) LoadSymbolGraph(ctx context.Context, repoID string) (*symbol.Graph, error) {
+	syms, err := s.q.ListCodeSymbolsByRepo(ctx, repoID)
+	if err != nil {
+		return nil, fmt.Errorf("codeintel: load symbols: %w", err)
+	}
+	edges, err := s.loadEdges(ctx, repoID)
+	if err != nil {
+		return nil, err
+	}
+	g := symbol.NewGraph()
+	for _, row := range syms {
+		g.AddSymbol(symbol.Symbol{
+			ID:        symbolKey(row.Path, row.Receiver, row.Name),
+			Name:      row.Name,
+			Kind:      symbol.Kind(row.Kind),
+			Receiver:  row.Receiver,
+			Signature: row.Signature,
+			Path:      row.Path,
+			DefLine:   int(row.DefLine),
+			EndLine:   int(row.EndLine),
+		})
+	}
+	for _, e := range edges {
+		g.AddEdge(symbol.Edge{
+			Caller:     e.CallerKey,
+			Callee:     e.CalleeKey,
+			CalleeName: e.CalleeName,
+			Line:       int(e.Line),
+		})
+	}
+	return g, nil
+}
+
+func (s *pgStore) loadEdges(ctx context.Context, repoID string) ([]sqlc.CodeEdge, error) {
+	// sqlc does not generate a list-all-edges query; reuse the upstream/downstream
+	// queries over every symbol key is expensive, so read directly via the pool.
+	rows, err := s.pool.Query(ctx,
+		`SELECT caller_key, callee_key, callee_name, line FROM code_edge WHERE repo_id = $1`,
+		repoID)
+	if err != nil {
+		return nil, fmt.Errorf("codeintel: load edges: %w", err)
+	}
+	defer rows.Close()
+	var out []sqlc.CodeEdge
+	for rows.Next() {
+		var e sqlc.CodeEdge
+		if err := rows.Scan(&e.CallerKey, &e.CalleeKey, &e.CalleeName, &e.Line); err != nil {
+			return nil, fmt.Errorf("codeintel: scan edge: %w", err)
+		}
+		out = append(out, e)
+	}
+	return out, rows.Err()
+}
+
+// symbolKey reconstructs a symbol.ID ("path:name" or "path:Receiver.name") from
+// stored columns, matching symbol.ExtractFile output.
+func symbolKey(path, receiver, name string) string {
+	if receiver != "" {
+		return path + ":" + receiver + "." + name
+	}
+	return path + ":" + name
+}
 
 // hashChunk returns a stable content hash used to detect changed chunks.
 func hashChunk(content string) string {

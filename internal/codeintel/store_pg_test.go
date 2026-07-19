@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/limideck/teamforge/internal/codeintel"
+	"github.com/limideck/teamforge/internal/codeintel/symbol"
 	"github.com/limideck/teamforge/internal/db/dbtest"
 )
 
@@ -80,4 +81,80 @@ func TestPGStorePersistAndReload(t *testing.T) {
 	if hits[0].Path == "" {
 		t.Fatal("reloaded chunk missing path")
 	}
+}
+
+func TestPGStoreSymbolGraphPersistAndReload(t *testing.T) {
+	db := dbtest.New(t)
+	ctx := context.Background()
+
+	store := codeintel.NewPGStore(db)
+	idx := codeintel.NewIndexerWithStore(&fakeEmbedder{dim: 1536}, store, "fake@1536")
+
+	dir := t.TempDir()
+	src := `package demo
+
+func Caller() {
+	Helper()
+}
+
+func Helper() {
+}
+`
+	if err := os.WriteFile(filepath.Join(dir, "demo.go"), []byte(src), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := idx.IndexDir(ctx, dir); err != nil {
+		t.Fatalf("index: %v", err)
+	}
+
+	repoID, err := store.RepoIDByPath(ctx, dir)
+	if err != nil || repoID == "" {
+		t.Fatalf("repo not persisted: id=%q err=%v", repoID, err)
+	}
+
+	// The symbol graph should be durable and reloadable from PostgreSQL.
+	g, err := store.LoadSymbolGraph(ctx, repoID)
+	if err != nil {
+		t.Fatalf("load symbol graph: %v", err)
+	}
+	imp, ok := g.ImpactSymbol(filepath.Join(dir, "demo.go") + ":Helper")
+	if !ok {
+		t.Fatal("Helper symbol not found in reloaded graph")
+	}
+	if !hasSymbol(imp.Upstream, "Caller") {
+		t.Fatalf("expected Caller as upstream of Helper, got %+v", imp.Upstream)
+	}
+
+	// A fresh indexer rebuilding from the store should expose impact analysis
+	// without re-parsing source.
+	idx2 := codeintel.NewIndexerWithStore(&fakeEmbedder{dim: 1536}, store, "fake@1536")
+	if err := idx2.LoadRoot(ctx, dir); err != nil {
+		t.Fatalf("load root: %v", err)
+	}
+	impacts, err := idx2.ImpactPath("", filepath.Join(dir, "demo.go"))
+	if err != nil {
+		t.Fatalf("impact after reload: %v", err)
+	}
+	found := false
+	for _, im := range impacts {
+		if im.Changed.Name == "Helper" {
+			for _, u := range im.Upstream {
+				if u.Name == "Caller" {
+					found = true
+				}
+			}
+		}
+	}
+	if !found {
+		t.Fatal("expected Caller->Helper upstream edge after store reload")
+	}
+}
+
+func hasSymbol(ss []symbol.Symbol, name string) bool {
+	for _, s := range ss {
+		if s.Name == name {
+			return true
+		}
+	}
+	return false
 }

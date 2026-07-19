@@ -64,7 +64,7 @@ internal/server/
 
 ```bash
 mise run build      # Build binary (runs generate first)
-stella                # Start daemon; web UI at http://localhost:25678
+teamforged                # Start daemon; web UI at http://localhost:25678
 ```
 
 ### Adding a new page

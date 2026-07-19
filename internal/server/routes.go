@@ -21,6 +21,7 @@ func (s *Server) registerAPIRoutes() {
 	// into the spec-first API (api/CLAUDE.md) and removes this hand-rolled block.
 	s.mux.HandleFunc("POST /api/codeintel/index", s.CodeIntelIndex)
 	s.mux.HandleFunc("GET /api/codeintel/search", s.CodeIntelSearch)
+	s.mux.HandleFunc("GET /api/codeintel/impact", s.CodeIntelImpact)
 
 	apiserver.HandlerFromMux(s, s.mux)
 	s.mux.HandleFunc("GET /api/{path...}", func(w http.ResponseWriter, r *http.Request) {

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"path/filepath"
 
+	"github.com/limideck/teamforge/internal/codeintel/symbol"
 	"github.com/limideck/teamforge/pkg/tools"
 )
 
@@ -30,6 +31,7 @@ func (t *Tools) Tools() []tools.Tool {
 	return []tools.Tool{
 		&indexTool{indexer: t.indexer},
 		&searchTool{indexer: t.indexer},
+		&impactTool{indexer: t.indexer},
 	}
 }
 
@@ -140,4 +142,94 @@ func (tool *searchTool) Execute(ctx context.Context, args map[string]any) (strin
 var (
 	_ tools.Tool = (*indexTool)(nil)
 	_ tools.Tool = (*searchTool)(nil)
+	_ tools.Tool = (*impactTool)(nil)
 )
+
+// impactTool reports the blast radius of changing a file or symbol.
+type impactTool struct {
+	indexer *Indexer
+}
+
+func (tool *impactTool) Definition() tools.Definition {
+	return tools.Definition{
+		Name: "code_impact",
+		Description: "Show the impact of changing a file or symbol before editing it. " +
+			"Returns the upstream callers (dependents) and downstream callees for the " +
+			"target, so an agent can see what might break. Index the target path first " +
+			"with code_index. Pass path to analyze a whole file, or symbol " +
+			"(\"path:Name\" or \"path:Receiver.Name\") to scope to one declaration.",
+		InputSchema: map[string]any{
+			"type": "object",
+			"properties": map[string]any{
+				"path": map[string]any{
+					"type":        "string",
+					"description": "Absolute path to the file (or directory) to analyze.",
+				},
+				"symbol": map[string]any{
+					"type":        "string",
+					"description": "Optional symbol ID to scope the analysis, e.g. \"internal/foo/foo.go:ParseConfig\" or \"internal/foo/foo.go:Service.Run\".",
+				},
+			},
+			"required": []string{"path"},
+		},
+	}
+}
+
+func (tool *impactTool) Execute(ctx context.Context, args map[string]any) (string, error) {
+	raw, ok := args["path"].(string)
+	if !ok || raw == "" {
+		return "", fmt.Errorf("code_impact: path is required")
+	}
+	path, err := filepath.Abs(raw)
+	if err != nil {
+		return "", fmt.Errorf("code_impact: invalid path: %w", err)
+	}
+	var symbolID string
+	if s, ok := args["symbol"].(string); ok {
+		symbolID = s
+	}
+
+	impacts, err := tool.indexer.ImpactPath(symbolID, path)
+	if err != nil {
+		return "", fmt.Errorf("code_impact: %w", err)
+	}
+	if len(impacts) == 0 {
+		return "code_impact: no symbols found. Index the path first with code_index.", nil
+	}
+
+	type impactOut struct {
+		Symbol     symRef   `json:"symbol"`
+		Upstream   []symRef `json:"upstream"`
+		Downstream []symRef `json:"downstream"`
+	}
+	out := make([]impactOut, 0, len(impacts))
+	for _, imp := range impacts {
+		out = append(out, impactOut{
+			Symbol:     toSymRef(imp.Changed),
+			Upstream:   toSymRefs(imp.Upstream),
+			Downstream: toSymRefs(imp.Downstream),
+		})
+	}
+	b, _ := json.Marshal(out)
+	return string(b), nil
+}
+
+// symRef is the JSON shape returned by the code_impact tool.
+type symRef struct {
+	Path      string `json:"path"`
+	Name      string `json:"name"`
+	Kind      string `json:"kind"`
+	Signature string `json:"signature,omitempty"`
+}
+
+func toSymRef(s symbol.Symbol) symRef {
+	return symRef{Path: s.Path, Name: s.Name, Kind: string(s.Kind), Signature: s.Signature}
+}
+
+func toSymRefs(ss []symbol.Symbol) []symRef {
+	refs := make([]symRef, 0, len(ss))
+	for _, s := range ss {
+		refs = append(refs, toSymRef(s))
+	}
+	return refs
+}

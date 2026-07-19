@@ -323,6 +323,15 @@ type CodeChunkEmbedding struct {
 	UpdatedAt   time.Time          `json:"updated_at"`
 }
 
+type CodeEdge struct {
+	RepoID     string    `json:"repo_id"`
+	CallerKey  string    `json:"caller_key"`
+	CalleeKey  string    `json:"callee_key"`
+	CalleeName string    `json:"callee_name"`
+	Line       int32     `json:"line"`
+	CreatedAt  time.Time `json:"created_at"`
+}
+
 type CodeRepo struct {
 	ID         string             `json:"id"`
 	RootPath   string             `json:"root_path"`
@@ -330,6 +339,19 @@ type CodeRepo struct {
 	IndexedAt  pgtype.Timestamptz `json:"indexed_at"`
 	CreatedAt  time.Time          `json:"created_at"`
 	UpdatedAt  time.Time          `json:"updated_at"`
+}
+
+type CodeSymbol struct {
+	RepoID      string    `json:"repo_id"`
+	Path        string    `json:"path"`
+	Name        string    `json:"name"`
+	Kind        string    `json:"kind"`
+	Receiver    string    `json:"receiver"`
+	Signature   string    `json:"signature"`
+	DefLine     int32     `json:"def_line"`
+	EndLine     int32     `json:"end_line"`
+	ContentHash string    `json:"content_hash"`
+	CreatedAt   time.Time `json:"created_at"`
 }
 
 type CtxAgentMemory struct {

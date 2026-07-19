@@ -7,9 +7,11 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 	"sync"
 
 	"github.com/limideck/teamforge/internal/codeintel/hnsw"
+	"github.com/limideck/teamforge/internal/codeintel/symbol"
 )
 
 // Indexer builds and serves a hybrid (BM25 + HNSW) code index for a set of
@@ -19,9 +21,10 @@ import (
 type Indexer struct {
 	mu       sync.RWMutex
 	searcher *HybridSearcher
-	indexed  map[string]bool // root path -> indexed
-	store    VectorStore     // optional durable backend (pgvector)
-	model    string          // vector-space key written to the store
+	indexed  map[string]bool          // root path -> indexed
+	graphs   map[string]*symbol.Graph // root path -> symbol graph (in-memory)
+	store    VectorStore              // optional durable backend (pgvector)
+	model    string                   // vector-space key written to the store
 }
 
 // NewIndexer creates an empty indexer. embedder may be nil to run BM25-only.
@@ -42,6 +45,7 @@ func NewIndexerWithStore(embedder Embedder, store VectorStore, model string) *In
 	return &Indexer{
 		searcher: NewHybridSearcher(bm25, hnswIdx, embedder),
 		indexed:  make(map[string]bool),
+		graphs:   make(map[string]*symbol.Graph),
 		store:    store,
 		model:    model,
 	}
@@ -73,8 +77,16 @@ func (x *Indexer) IndexDir(ctx context.Context, root string) error {
 	x.indexed[root] = true
 	slog.Info("codeintel: indexed directory", "root", root, "chunks", len(chunks))
 
+	// Build the in-memory symbol graph for impact analysis.
+	graph, files, err := x.buildSymbolGraph(root)
+	if err != nil {
+		slog.Warn("codeintel: build symbol graph failed", "root", root, "err", err)
+	} else {
+		x.graphs[root] = graph
+	}
+
 	if x.store != nil {
-		if err := x.persist(ctx, root, chunks); err != nil {
+		if err := x.persist(ctx, root, chunks, graph, files); err != nil {
 			// Persistence is best-effort: the in-memory index is already live, so
 			// log and continue rather than failing the whole index.
 			slog.Warn("codeintel: persist index failed", "root", root, "err", err)
@@ -83,11 +95,54 @@ func (x *Indexer) IndexDir(ctx context.Context, root string) error {
 	return nil
 }
 
-// persist writes the chunks and their embeddings to the durable store.
-func (x *Indexer) persist(ctx context.Context, root string, chunks []Chunk) error {
+// buildSymbolGraph walks root and extracts a symbol graph using go/ast.
+func (x *Indexer) buildSymbolGraph(root string) (*symbol.Graph, []symbol.FileGraph, error) {
+	graph := symbol.NewGraph()
+	var files []symbol.FileGraph
+	err := filepath.WalkDir(root, func(path string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() {
+			name := d.Name()
+			if name == ".git" || name == "node_modules" || name == "vendor" || name == ".hg" {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if !strings.HasSuffix(path, ".go") {
+			return nil
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return nil
+		}
+		fg, err := symbol.ExtractFile(path, hashChunk(string(data)), data)
+		if err != nil {
+			// Best-effort: skip files that do not parse.
+			return nil
+		}
+		files = append(files, fg)
+		graph.AddFile(fg)
+		return nil
+	})
+	if err != nil {
+		return nil, nil, err
+	}
+	return graph, files, nil
+}
+
+// persist writes the chunks, their embeddings, and the symbol graph to the
+// durable store.
+func (x *Indexer) persist(ctx context.Context, root string, chunks []Chunk, graph *symbol.Graph, files []symbol.FileGraph) error {
 	repoID, err := x.store.UpsertRepo(ctx, root)
 	if err != nil {
 		return err
+	}
+	if len(files) > 0 {
+		if err := x.store.WriteSymbols(ctx, repoID, files); err != nil {
+			slog.Warn("codeintel: persist symbols failed", "root", root, "err", err)
+		}
 	}
 	emb := x.searcher.embedder
 	if emb == nil {
@@ -150,6 +205,15 @@ func (x *Indexer) LoadRoot(ctx context.Context, root string) error {
 	}
 	x.indexed[root] = true
 	x.mu.Unlock()
+
+	// Rebuild the symbol graph from the durable store so impact analysis works
+	// after a restart without re-parsing source files.
+	if g, err := x.store.LoadSymbolGraph(ctx, repoID); err != nil {
+		slog.Warn("codeintel: reload symbol graph failed", "root", root, "err", err)
+	} else if g != nil {
+		x.graphs[root] = g
+	}
+
 	slog.Info("codeintel: reloaded index from store", "root", root, "chunks", len(chunks))
 	return nil
 }
@@ -159,6 +223,67 @@ func (x *Indexer) Search(ctx context.Context, query string, n int) ([]Chunk, err
 	x.mu.RLock()
 	defer x.mu.RUnlock()
 	return x.searcher.Search(ctx, query, n)
+}
+
+// Impact returns the blast radius for a single symbol ID within root, or the
+// union impact for every symbol in a file when path is given without a symbol.
+// It consults the in-memory symbol graph built during indexing.
+//
+//   - symbol: "path:Name" or "path:Receiver.Name"
+//   - path:   a source file path (file-scoped impact)
+func (x *Indexer) Impact(root, symbolID, path string) ([]symbol.Impact, error) {
+	x.mu.RLock()
+	g, ok := x.graphs[root]
+	x.mu.RUnlock()
+	if !ok {
+		return nil, fmt.Errorf("codeintel: root %q not indexed", root)
+	}
+	if symbolID != "" {
+		imp, ok := g.ImpactSymbol(symbolID)
+		if !ok {
+			return nil, fmt.Errorf("codeintel: symbol %q not found", symbolID)
+		}
+		return []symbol.Impact{imp}, nil
+	}
+	if path == "" {
+		return nil, fmt.Errorf("codeintel: impact requires a symbol or path")
+	}
+	return g.ImpactFile(path), nil
+}
+
+// SymbolGraph returns the in-memory symbol graph for root (nil if not indexed).
+func (x *Indexer) SymbolGraph(root string) *symbol.Graph {
+	x.mu.RLock()
+	defer x.mu.RUnlock()
+	return x.graphs[root]
+}
+
+// ImpactPath runs impact analysis for a file path or a specific symbol,
+// resolving the owning indexed root automatically. symbolID is optional
+// ("path:Name" or "path:Receiver.Name"); when empty, every symbol in path is
+// analyzed.
+func (x *Indexer) ImpactPath(symbolID, path string) ([]symbol.Impact, error) {
+	root := x.rootForPath(path)
+	if root == "" {
+		return nil, fmt.Errorf("codeintel: path %q is not under any indexed root", path)
+	}
+	return x.Impact(root, symbolID, path)
+}
+
+// rootForPath returns the indexed root whose path is a prefix of target, or "".
+func (x *Indexer) rootForPath(target string) string {
+	x.mu.RLock()
+	defer x.mu.RUnlock()
+	clean := filepath.Clean(target)
+	var best string
+	for r := range x.indexed {
+		if clean == r || strings.HasPrefix(clean, r+string(os.PathSeparator)) || strings.HasPrefix(clean, r) {
+			if best == "" || len(r) > len(best) {
+				best = r
+			}
+		}
+	}
+	return best
 }
 
 // IndexedRoots reports which roots have been indexed.

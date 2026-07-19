@@ -64,17 +64,23 @@
 - 验收：`internal/retriever` 单测覆盖 `CodeRetriever` 真实检索 + `MultiRetriever` 合并/部分失败；`go build ./...` + 关键包测试全绿
 - **注**：R2 仅交付抽象与装配，联邦检索尚未在 agent 工具层消费（消费点留待 R5 delegate 或独立检索工具）
 
-### R3 — 符号图 + 影响分析（还 T3，Huginn 独家亮点）
+### R3 — 符号图 + 影响分析（还 T3，Huginn 独家亮点）✅ **已完成**（2026-07-19）
 
 **目标**：agent 改文件前能看到依赖。
 
-- 移植 Huginn 的符号抽取思想到 `internal/codeintel/symbol/`：
-  - 用 `go/ast` 抽函数/类型/调用边（TeamForge 已用 `go/parser`，无新依赖）
-  - 新增 `code_symbol`（`repo_id, name, kind, path, def_line`）+ `code_edge`（`upstream_id, downstream_id, kind`）表
-  - 索引时一并建符号图
-- 新增 agent 工具 `code_impact`（参数：path 或 symbol）→ 返回依赖它的上下游（移植 Huginn 影响分析）
-- 新增 REST `GET /api/codeintel/impact?path=`
-- 验收：`code_impact` 对改动文件返回正确上下游；图谱落库
+- 新增 `internal/codeintel/symbol/`：纯 `go/ast` 抽取（无新依赖）
+  - `ExtractFile` 抽 `Symbol{Kind/Name/Receiver/Signature/Path/DefLine}` + `Edge{Caller,Callee,CalleeName,Line}`（调用边解析到同文件符号 ID，未解析的外部调用保留 `CalleeName`）
+  - `Graph` 内存符号图 + `ImpactSymbol`/`ImpactFile`（正向/反向 BFS，深度上限 12）
+- 持久化：新增迁移 `20260719000000_add_codeintel_symbol_graph.sql`（`code_symbol` + `code_edge` 表，repo 作用域、replace-on-reindex）+ sqlc `code_symbol.sql`（`UpsertCodeSymbol`/`InsertCodeEdge`/`DeleteCodeSymbolsAndEdgesByRepo`/`List*`/`ListUpstreamEdges`/`ListDownstreamEdges`）
+- `VectorStore` 接口加 `WriteSymbols`/`LoadSymbolGraph`（`pgStore` 实现；`LoadSymbolGraph` 直接读 `code_edge` 重建图）
+- `Indexer` 在 `IndexDir` 同步建内存符号图并落库；`LoadRoot` 重启后从库恢复符号图
+- agent 工具 `code_impact`（参数 path / 可选 symbol）→ 返回上下游（新增至 `codeintel.Tools`）
+- REST `GET /api/codeintel/impact?path=&symbol=`（注册于 `routes.go`，handler 在 `codeintel.go`）
+- 验收：
+  - `internal/codeintel/symbol` 单测（抽取 + 影响分析）
+  - `TestCodeIntelImpact`（REST 端点 Caller→Helper 上下游正确）
+  - `TestPGStoreSymbolGraphPersistAndReload`（迁移 + 落库 + 重启恢复符号图）
+  - `go build ./...` 通过
 
 ### R4 — spec-first API 迁移（还 T5）
 
