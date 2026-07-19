@@ -4,9 +4,9 @@ import (
 	"errors"
 	"net/http"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/authz"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 // authority builds the trusted UserActor Authority for an authenticated HTTP

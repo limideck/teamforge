@@ -14,7 +14,7 @@ If you do not set `STELLA_DATABASE_URL`, run `stellad postgres download-runtime`
 
 ### Linux packages (.deb / .rpm)
 
-Pre-built packages are available on the [Releases](https://github.com/CherryHQ/stella/releases) page. `bubblewrap` is declared as a dependency and will be installed automatically.
+Pre-built packages are available on the [Releases](https://github.com/limideck/teamforge/releases) page. `bubblewrap` is declared as a dependency and will be installed automatically.
 
 ```bash
 # Debian / Ubuntu
@@ -28,11 +28,11 @@ If you do not set `STELLA_DATABASE_URL`, run `stellad postgres download-runtime`
 
 ### Binary
 
-Download a pre-built binary from [GitHub Releases](https://github.com/CherryHQ/stella/releases) for linux, macOS, or Windows (amd64/arm64), then place it on your `$PATH`.
+Download a pre-built binary from [GitHub Releases](https://github.com/limideck/teamforge/releases) for linux, macOS, or Windows (amd64/arm64), then place it on your `$PATH`.
 
 ```bash
 # Example: Linux amd64
-curl -LO https://github.com/CherryHQ/stella/releases/latest/download/stella_linux_amd64.tar.gz
+curl -LO https://github.com/limideck/teamforge/releases/latest/download/stella_linux_amd64.tar.gz
 tar xzf stella_linux_amd64.tar.gz
 chmod +x stellad
 sudo mv stellad /usr/local/bin/
@@ -41,9 +41,9 @@ sudo mv stellad /usr/local/bin/
 ### Go
 
 ```bash
-go install github.com/CherryHQ/stella/cmd/stellad@latest
+go install github.com/limideck/teamforge/cmd/stellad@latest
 # or
-git clone https://github.com/CherryHQ/stella.git
+git clone https://github.com/limideck/teamforge.git
 cd stella && go build -o dist/bin/stellad ./cmd/stellad/
 ```
 

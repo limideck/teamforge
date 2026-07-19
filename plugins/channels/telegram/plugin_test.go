@@ -4,11 +4,11 @@ import (
 	"context"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/config"
-	internalnotify "github.com/CherryHQ/stella/internal/notify"
-	"github.com/CherryHQ/stella/internal/pluginhost"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/config"
+	internalnotify "github.com/limideck/teamforge/internal/notify"
+	"github.com/limideck/teamforge/internal/pluginhost"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 func TestSelfRegisteredTelegramPluginIsComplete(t *testing.T) {

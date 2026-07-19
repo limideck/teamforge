@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/hooks"
-	"github.com/CherryHQ/stella/pkg/providers"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/hooks"
+	"github.com/limideck/teamforge/pkg/providers"
 )
 
 // fakeStream is a minimal StreamFunc for testing that returns an error.

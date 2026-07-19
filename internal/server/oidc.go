@@ -11,12 +11,12 @@ import (
 	"os"
 	"strings"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	apitypes "github.com/CherryHQ/stella/api/types"
+	apiserver "github.com/limideck/teamforge/api/server"
+	apitypes "github.com/limideck/teamforge/api/types"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/auth/oidc/local"
-	"github.com/CherryHQ/stella/internal/vault"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/auth/oidc/local"
+	"github.com/limideck/teamforge/internal/vault"
 )
 
 // ListAuthProviders handles GET /api/auth/providers.

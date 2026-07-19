@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/CherryHQ/stella/internal/auth"
+	"github.com/limideck/teamforge/internal/auth"
 )
 
 // Logout handles POST /api/auth/logout.

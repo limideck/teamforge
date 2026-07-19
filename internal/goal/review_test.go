@@ -11,8 +11,8 @@ import (
 	"github.com/riverqueue/river"
 	"github.com/riverqueue/river/rivertype"
 
-	"github.com/CherryHQ/stella/pkg/db/pgnull"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/pkg/db/pgnull"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // agentJudgmentContract is a single required agent-verdict item — the gate the

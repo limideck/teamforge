@@ -9,9 +9,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/providers"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/providers"
 )
 
 type Intent string

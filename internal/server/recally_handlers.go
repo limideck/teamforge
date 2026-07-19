@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/recally"
+	apiserver "github.com/limideck/teamforge/api/server"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/recally"
 )
 
 // recallyHandlers implements the recally portion of apiserver.ServerInterface and is the

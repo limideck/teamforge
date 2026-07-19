@@ -12,12 +12,12 @@ import (
 	"github.com/riverqueue/river"
 	"github.com/riverqueue/river/rivertype"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
-	"github.com/CherryHQ/stella/pkg/sandbox"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/internal/agent"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
+	"github.com/limideck/teamforge/pkg/sandbox"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 // Service is the boot-level Goal application boundary bound by the server and

@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/eventlog"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/eventlog"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 func TestMain(m *testing.M) { dbtest.Main(m) }

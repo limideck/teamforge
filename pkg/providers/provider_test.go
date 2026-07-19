@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 func TestAdapterStreamFunc(t *testing.T) {

@@ -7,9 +7,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/vault"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/vault"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 type fakeToolInvalidator struct {

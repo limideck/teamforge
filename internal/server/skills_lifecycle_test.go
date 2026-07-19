@@ -9,7 +9,7 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/skills"
+	"github.com/limideck/teamforge/internal/skills"
 )
 
 type agentSkillListResponse struct {

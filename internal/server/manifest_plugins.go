@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/CherryHQ/stella/internal/manifestplugins"
+	"github.com/limideck/teamforge/internal/manifestplugins"
 )
 
 type manifestPluginsResponse struct {

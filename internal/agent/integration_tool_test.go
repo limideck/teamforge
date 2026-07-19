@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/agent"
-	"github.com/CherryHQ/stella/pkg/ai"
-	providerapi "github.com/CherryHQ/stella/pkg/providers"
-	anthropicprovider "github.com/CherryHQ/stella/plugins/providers/anthropic"
-	openaiprovider "github.com/CherryHQ/stella/plugins/providers/openai"
-	openairesponseprovider "github.com/CherryHQ/stella/plugins/providers/openai-response"
+	"github.com/limideck/teamforge/pkg/agent"
+	"github.com/limideck/teamforge/pkg/ai"
+	providerapi "github.com/limideck/teamforge/pkg/providers"
+	anthropicprovider "github.com/limideck/teamforge/plugins/providers/anthropic"
+	openaiprovider "github.com/limideck/teamforge/plugins/providers/openai"
+	openairesponseprovider "github.com/limideck/teamforge/plugins/providers/openai-response"
 )
 
 func skipWithoutAPIKey(t *testing.T) string {

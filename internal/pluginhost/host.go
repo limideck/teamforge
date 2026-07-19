@@ -8,11 +8,11 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/manifestplugins"
-	"github.com/CherryHQ/stella/internal/skills"
-	"github.com/CherryHQ/stella/pkg/ai"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/manifestplugins"
+	"github.com/limideck/teamforge/internal/skills"
+	"github.com/limideck/teamforge/pkg/ai"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 type Option func(*Host)

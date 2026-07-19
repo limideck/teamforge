@@ -4,7 +4,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/CherryHQ/stella/pkg/sandbox"
+	"github.com/limideck/teamforge/pkg/sandbox"
 )
 
 func readPromptFile(host sandbox.Host, path string) (string, bool) {

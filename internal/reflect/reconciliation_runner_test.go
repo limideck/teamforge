@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 func TestReconciliationRunnerDiscoversKnowledgeRelations(t *testing.T) {

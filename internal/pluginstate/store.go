@@ -10,8 +10,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 type Store struct {

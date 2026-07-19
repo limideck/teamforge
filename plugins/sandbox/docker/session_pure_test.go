@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	sandboxpkg "github.com/CherryHQ/stella/pkg/sandbox"
-	"github.com/CherryHQ/stella/plugins/sandbox/docker/dockerclient"
+	sandboxpkg "github.com/limideck/teamforge/pkg/sandbox"
+	"github.com/limideck/teamforge/plugins/sandbox/docker/dockerclient"
 )
 
 func TestMergeEnv(t *testing.T) {

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
-	pkgtools "github.com/CherryHQ/stella/pkg/tools"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
+	pkgtools "github.com/limideck/teamforge/pkg/tools"
 )
 
 func bashDefinition() pkgtools.Definition {

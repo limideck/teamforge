@@ -4,9 +4,9 @@ import (
 	"context"
 	"net/http"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	"github.com/CherryHQ/stella/internal/controlplane"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	apiserver "github.com/limideck/teamforge/api/server"
+	"github.com/limideck/teamforge/internal/controlplane"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // StartWeixinQR initiates the WeChat QR login flow by requesting a QR code

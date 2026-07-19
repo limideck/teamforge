@@ -9,9 +9,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgtype"
 
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
-	"github.com/CherryHQ/stella/pkg/renderrefs"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
+	"github.com/limideck/teamforge/pkg/renderrefs"
 )
 
 func TestToInt(t *testing.T) {

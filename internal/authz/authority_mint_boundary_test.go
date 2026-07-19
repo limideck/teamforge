@@ -32,7 +32,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 // Stale guards: if any constructor is renamed or removed, these references stop
@@ -65,7 +65,7 @@ var authorityMintAllowset = map[string]string{
 	"internal/agent/access": "trusted worker/group authority adapter; durable capability reconstruction",
 }
 
-const authzImportPath = "github.com/CherryHQ/stella/internal/authz"
+const authzImportPath = "github.com/limideck/teamforge/internal/authz"
 
 // authzLocalName returns the identifier a file uses for the internal/authz
 // import (honoring an explicit alias), or "" if it does not import it.
@@ -177,7 +177,7 @@ func TestAuthorityMintersRestrictedToTrustedAdapters(t *testing.T) {
 func TestAuthorityMintTripwireCatchesCounterexample(t *testing.T) {
 	const offendingSrc = `package server
 
-import "github.com/CherryHQ/stella/internal/authz"
+import "github.com/limideck/teamforge/internal/authz"
 
 // Simulated abuse: a transport handler mints an Authority straight from a
 // request-supplied user id. This must be caught.
@@ -200,7 +200,7 @@ func handle(userID string) {
 	// And an aliased import must not evade detection.
 	const aliasedSrc = `package server
 
-import az "github.com/CherryHQ/stella/internal/authz"
+import az "github.com/limideck/teamforge/internal/authz"
 
 func handle2() { _, _ = az.NewSystemAuthority("x") }
 `

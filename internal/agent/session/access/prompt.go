@@ -7,14 +7,14 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/internal/agent/prompt"
-	agentsession "github.com/CherryHQ/stella/internal/agent/session"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/internal/agent/prompt"
+	agentsession "github.com/limideck/teamforge/internal/agent/session"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // SystemPromptInput is the transport-owned identity and route tuple for the

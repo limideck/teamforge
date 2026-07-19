@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 // findStellaID lists agents and returns the seeded Stella agent's UUID.

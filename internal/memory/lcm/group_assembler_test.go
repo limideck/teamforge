@@ -9,12 +9,12 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/eventlog"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/eventlog"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 func openTestDB(t *testing.T) *pgxpool.Pool {

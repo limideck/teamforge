@@ -11,16 +11,16 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/authz"
-	oauth "github.com/CherryHQ/stella/internal/connections/oauth"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/manifestplugins"
-	storepkg "github.com/CherryHQ/stella/internal/store"
-	"github.com/CherryHQ/stella/internal/vault"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/authz"
+	oauth "github.com/limideck/teamforge/internal/connections/oauth"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/manifestplugins"
+	storepkg "github.com/limideck/teamforge/internal/store"
+	"github.com/limideck/teamforge/internal/vault"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 func TestMain(m *testing.M) { dbtest.Main(m) }

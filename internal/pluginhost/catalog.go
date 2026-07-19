@@ -1,6 +1,6 @@
 package pluginhost
 
-import pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+import pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 
 func defaultCatalog() *pkgplugins.Catalog {
 	catalog := pkgplugins.NewCatalog()

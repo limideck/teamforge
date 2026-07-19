@@ -8,8 +8,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 // fakeAgents backs both the read-only PEP ports (GetAgent/ListAgents) and the

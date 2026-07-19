@@ -3,8 +3,8 @@ package main
 import (
 	"context"
 
-	"github.com/CherryHQ/stella/internal/config"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/internal/config"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // collectModelsFromStore builds the list of available provider/model pairs

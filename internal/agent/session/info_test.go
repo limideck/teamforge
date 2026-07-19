@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/memory"
+	"github.com/limideck/teamforge/internal/memory"
 )
 
 // a canonical (parseable) group id used across the group-scope tests.

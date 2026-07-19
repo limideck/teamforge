@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/hooks"
+	"github.com/limideck/teamforge/pkg/hooks"
 )
 
 type mockHook struct {

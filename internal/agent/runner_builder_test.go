@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/providers"
-	"github.com/CherryHQ/stella/resources/binaries"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/providers"
+	"github.com/limideck/teamforge/resources/binaries"
 )
 
 type fakeStreamProvider struct{}

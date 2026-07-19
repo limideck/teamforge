@@ -12,8 +12,8 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // OIDCStore implements auth store interfaces using raw SQL against the OIDC

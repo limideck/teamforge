@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 func (s *Server) ListProviders(w http.ResponseWriter, r *http.Request) {

@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/CherryHQ/stella/internal/memory"
+	"github.com/limideck/teamforge/internal/memory"
 )
 
 func (s *Service) reconcileFactCandidates(ctx context.Context, target reviewTarget, _ ReviewUnit, candidates []factCandidate, runner candidateLineReviewer) (reconciliationWriteStats, error) {

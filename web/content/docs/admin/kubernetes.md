@@ -175,7 +175,7 @@ mounted Docker socket).
   > guard do not protect against this. Only choose `none` when every user who can
   > drive an agent is fully trusted (e.g. a single-operator install), never for a
   > multi-user or public deployment. Hardening the `none` backend itself is
-  > tracked in [#705](https://github.com/CherryHQ/stella/issues/705).
+  > tracked in [#705](https://github.com/limideck/teamforge/issues/705).
 
   Because of that, `none` also requires `sandbox.allowUnsafeHostExecution=true` to
   render. The chart still drops all Linux capabilities and disallows privilege

@@ -3,7 +3,7 @@ package auth
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 // TestSubjectAuthority proves a session subject maps to a UserActor with the

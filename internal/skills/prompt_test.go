@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // skillStorePlatform is a minimal Platform implementation for prompt tests.

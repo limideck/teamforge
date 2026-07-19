@@ -6,7 +6,7 @@ import (
 
 	"github.com/openai/openai-go/responses"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 func TestConvertMessagesEmpty(t *testing.T) {

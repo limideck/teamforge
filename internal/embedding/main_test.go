@@ -3,7 +3,7 @@ package embedding_test
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/db/dbtest"
 )
 
 // TestMain boots one embedded PostgreSQL per binary for the DB-backed indexer

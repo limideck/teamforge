@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/CherryHQ/stella/resources"
+	"github.com/limideck/teamforge/resources"
 )
 
 // builtinResourceSummary is the list-row shape. Content is omitted to keep

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 func newService() *Service {

@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 // Fakes embed the store interfaces and override only the methods each test

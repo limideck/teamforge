@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // writeFSSystemSkill drops a filesystem system skill under stellaHome.

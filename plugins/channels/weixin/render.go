@@ -6,7 +6,7 @@ import (
 	"encoding/hex"
 	"strconv"
 
-	"github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/pkg/channel"
 )
 
 // sendFinalResponse delivers response text (via streaming when possible, otherwise

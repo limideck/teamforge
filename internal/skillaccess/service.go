@@ -21,9 +21,9 @@ import (
 	"context"
 	"errors"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/skills"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/skills"
 )
 
 // Errors returned by the Skill access rules. Denials on user-owned scopes are

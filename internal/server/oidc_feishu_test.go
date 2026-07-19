@@ -6,10 +6,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/auth/account"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/auth/account"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/db/dbtest"
 )
 
 func TestLinkFeishuChannelIdentityFromLogin(t *testing.T) {

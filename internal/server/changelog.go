@@ -4,9 +4,9 @@ import (
 	"context"
 	"sort"
 
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/memory"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/memory"
 )
 
 // readProfileChangelogScope reads one keyset-paginated changelog scope through the

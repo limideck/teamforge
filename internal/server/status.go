@@ -6,8 +6,8 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/version"
+	"github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/version"
 )
 
 func (s *Server) GetStatus(w http.ResponseWriter, r *http.Request) {

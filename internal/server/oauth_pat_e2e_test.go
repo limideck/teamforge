@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/server"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/server"
 )
 
 func TestOAuthPATSmoke_E2E(t *testing.T) {

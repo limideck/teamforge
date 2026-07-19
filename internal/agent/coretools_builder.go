@@ -1,10 +1,10 @@
 package agent
 
 import (
-	agentsandbox "github.com/CherryHQ/stella/internal/agent/sandbox"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
-	pkgtools "github.com/CherryHQ/stella/pkg/tools"
+	agentsandbox "github.com/limideck/teamforge/internal/agent/sandbox"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
+	pkgtools "github.com/limideck/teamforge/pkg/tools"
 )
 
 // buildSandboxCoreTools creates core tools using the active sandbox session.

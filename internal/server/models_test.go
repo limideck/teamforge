@@ -7,10 +7,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/controlplane"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	cfgstore "github.com/CherryHQ/stella/internal/store"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/controlplane"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	cfgstore "github.com/limideck/teamforge/internal/store"
 )
 
 type testEnv struct {

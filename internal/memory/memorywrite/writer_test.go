@@ -7,13 +7,13 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/config"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/memory"
-	cfgstore "github.com/CherryHQ/stella/internal/store"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/config"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/memory"
+	cfgstore "github.com/limideck/teamforge/internal/store"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 func TestMain(m *testing.M) { dbtest.Main(m) }

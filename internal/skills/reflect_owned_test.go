@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/config"
-	cfgstore "github.com/CherryHQ/stella/internal/store"
+	"github.com/limideck/teamforge/internal/config"
+	cfgstore "github.com/limideck/teamforge/internal/store"
 )
 
 func TestMarkReflectOwnedMetadataPreservesExistingFields(t *testing.T) {

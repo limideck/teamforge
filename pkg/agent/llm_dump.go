@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 const dumpLLMContextEnv = "STELLA_DUMP_LLM_CONTEXT"

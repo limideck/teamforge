@@ -9,12 +9,12 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
-	"github.com/CherryHQ/stella/pkg/sandbox"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/internal/agent"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
+	"github.com/limideck/teamforge/pkg/sandbox"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 // executor.go ports the old internal/tasks executor + control-tool + execution

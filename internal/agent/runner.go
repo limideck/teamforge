@@ -1,7 +1,7 @@
 package agent
 
 import (
-	agentruntime "github.com/CherryHQ/stella/internal/agent/runtime"
+	agentruntime "github.com/limideck/teamforge/internal/agent/runtime"
 )
 
 // Type aliases — all agent stream types are now defined in internal/agent/runtime.

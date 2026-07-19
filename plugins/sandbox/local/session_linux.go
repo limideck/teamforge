@@ -13,7 +13,7 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	sandboxpkg "github.com/CherryHQ/stella/pkg/sandbox"
+	sandboxpkg "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // sandboxStellaHome is the virtual STELLA_HOME inside the bwrap sandbox: the

@@ -10,12 +10,12 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/email"
-	"github.com/CherryHQ/stella/internal/vault"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/authz"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/email"
+	"github.com/limideck/teamforge/internal/vault"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 func TestMain(m *testing.M) { dbtest.Main(m) }

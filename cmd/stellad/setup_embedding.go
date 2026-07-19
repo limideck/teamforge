@@ -6,8 +6,8 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/embedding"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/embedding"
 )
 
 // setupEmbedding builds the always-present semantic-search lane. The lane is

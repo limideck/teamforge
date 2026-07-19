@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/searchrank"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/searchrank"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 // Action name constants for the memory tool.

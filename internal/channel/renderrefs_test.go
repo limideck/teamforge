@@ -3,8 +3,8 @@ package channel
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/pkg/renderrefs"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/pkg/renderrefs"
 )
 
 func TestConvertEventPropagatesReferences(t *testing.T) {

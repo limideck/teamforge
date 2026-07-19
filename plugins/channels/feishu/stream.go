@@ -8,8 +8,8 @@ import (
 
 	larkim "github.com/larksuite/oapi-sdk-go/v3/service/im/v1"
 
-	"github.com/CherryHQ/stella/pkg/channel"
-	"github.com/CherryHQ/stella/pkg/renderrefs"
+	"github.com/limideck/teamforge/pkg/channel"
+	"github.com/limideck/teamforge/pkg/renderrefs"
 )
 
 const streamEditInterval = time.Second

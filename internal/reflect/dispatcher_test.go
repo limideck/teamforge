@@ -4,12 +4,12 @@ import (
 	"context"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/scheduler"
-	"github.com/CherryHQ/stella/internal/skills"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	"github.com/CherryHQ/stella/pkg/providers"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/scheduler"
+	"github.com/limideck/teamforge/internal/skills"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	"github.com/limideck/teamforge/pkg/providers"
 )
 
 type fakeReflectStore struct {

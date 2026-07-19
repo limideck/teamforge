@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 type BotRuntimeDeps[T any] struct {

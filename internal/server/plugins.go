@@ -3,8 +3,8 @@ package server
 import (
 	"net/http"
 
-	"github.com/CherryHQ/stella/internal/config"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/config"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 func (s *Server) ListPlugins(w http.ResponseWriter, r *http.Request) {

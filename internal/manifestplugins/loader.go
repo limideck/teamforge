@@ -3,7 +3,7 @@ package manifestplugins
 import (
 	"gopkg.in/yaml.v3"
 
-	"github.com/CherryHQ/stella/resources"
+	"github.com/limideck/teamforge/resources"
 )
 
 // LoadBuiltin returns the manifest baked into the binary at build time. This is

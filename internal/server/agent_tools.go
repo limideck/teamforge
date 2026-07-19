@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"sort"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	"github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/agent"
-	coretools "github.com/CherryHQ/stella/internal/agent/sandbox"
+	apiserver "github.com/limideck/teamforge/api/server"
+	"github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/agent"
+	coretools "github.com/limideck/teamforge/internal/agent/sandbox"
 )
 
 const (

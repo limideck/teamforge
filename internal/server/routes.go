@@ -3,8 +3,8 @@ package server
 import (
 	"net/http"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	"github.com/CherryHQ/stella/web"
+	apiserver "github.com/limideck/teamforge/api/server"
+	"github.com/limideck/teamforge/web"
 )
 
 func (s *Server) registerRoutes() {
@@ -16,6 +16,12 @@ func (s *Server) registerRoutes() {
 // registerAPIRoutes mounts all REST API routes onto the admin mux.
 // Auth is enforced by the global authMiddleware (Bearer + session).
 func (s *Server) registerAPIRoutes() {
+	// Code-intel endpoints (integration phase). Registered before the generated
+	// OpenAPI handler so they take precedence; the refactor phase migrates them
+	// into the spec-first API (api/CLAUDE.md) and removes this hand-rolled block.
+	s.mux.HandleFunc("POST /api/codeintel/index", s.CodeIntelIndex)
+	s.mux.HandleFunc("GET /api/codeintel/search", s.CodeIntelSearch)
+
 	apiserver.HandlerFromMux(s, s.mux)
 	s.mux.HandleFunc("GET /api/{path...}", func(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusNotFound, "api route not found")

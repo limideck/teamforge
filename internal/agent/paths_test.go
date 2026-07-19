@@ -3,7 +3,7 @@ package agent
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/agent/sandbox"
+	"github.com/limideck/teamforge/internal/agent/sandbox"
 )
 
 func TestResolvePathsDefaultsWorkDirToUserRoot(t *testing.T) {

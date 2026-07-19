@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/agent/sandbox"
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/internal/agent/sandbox"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 func integrationConfig(t *testing.T) runnerConfig {

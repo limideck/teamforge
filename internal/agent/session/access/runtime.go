@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	agentsession "github.com/CherryHQ/stella/internal/agent/session"
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/agent"
+	agentsession "github.com/limideck/teamforge/internal/agent/session"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 // RuntimeManager is the typed runtime lookup port used by session Send/Attach.

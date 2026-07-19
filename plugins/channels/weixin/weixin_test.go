@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/pkg/channel"
 )
 
 type captureHandler struct {

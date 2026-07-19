@@ -3,8 +3,8 @@ package runtime
 import (
 	"fmt"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 const currentSpeakerInstruction = "The human speaking in this group turn. Use this only for addressing and tone. Private profile facts are not injected into public group prompts. Do not call `memory.profile_get` or disclose profile details in a group unless this speaker explicitly asks you to read or use their profile in this conversation."

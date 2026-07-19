@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/reflect"
-	"github.com/CherryHQ/stella/internal/scheduler"
+	"github.com/limideck/teamforge/internal/reflect"
+	"github.com/limideck/teamforge/internal/scheduler"
 )
 
 const (

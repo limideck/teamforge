@@ -182,7 +182,7 @@ func (queryTracer) TraceQueryStart(ctx context.Context, _ *pgx.Conn, data pgx.Tr
 	if !trace.SpanContextFromContext(ctx).IsValid() {
 		return ctx
 	}
-	ctx, span := otel.Tracer("github.com/CherryHQ/stella/internal/db").Start(
+	ctx, span := otel.Tracer("github.com/limideck/teamforge/internal/db").Start(
 		ctx, spanName(data.SQL),
 		trace.WithSpanKind(trace.SpanKindClient),
 		trace.WithAttributes(

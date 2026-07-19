@@ -3,9 +3,9 @@ package plugins
 import (
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/channel"
-	"github.com/CherryHQ/stella/pkg/sandbox"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/channel"
+	"github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // ToolPaths is the tool-facing session path surface.

@@ -5,9 +5,9 @@ import (
 	"sort"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/pluginhost"
-	"github.com/CherryHQ/stella/pkg/providers"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/pluginhost"
+	"github.com/limideck/teamforge/pkg/providers"
 )
 
 // ProviderModelItem is one merged model entry for a provider: custom

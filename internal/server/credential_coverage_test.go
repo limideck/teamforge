@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	"github.com/CherryHQ/stella/internal/credential"
+	apiserver "github.com/limideck/teamforge/api/server"
+	"github.com/limideck/teamforge/internal/credential"
 )
 
 // recordingMux captures the route patterns oapi-codegen registers, without

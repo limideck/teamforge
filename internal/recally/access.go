@@ -8,7 +8,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 // Sentinels the HTTP layer maps to specific statuses; the tool surfaces them as

@@ -15,7 +15,7 @@ import (
 
 	"github.com/go-resty/resty/v2"
 
-	"github.com/CherryHQ/stella/pkg/httpclient"
+	"github.com/limideck/teamforge/pkg/httpclient"
 )
 
 const (

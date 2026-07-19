@@ -12,10 +12,10 @@ import (
 	"strings"
 	"testing"
 
-	agentsandbox "github.com/CherryHQ/stella/internal/agent/sandbox"
-	"github.com/CherryHQ/stella/pkg/sandbox"
-	pkgtools "github.com/CherryHQ/stella/pkg/tools"
-	"github.com/CherryHQ/stella/plugins/tools/webfetch"
+	agentsandbox "github.com/limideck/teamforge/internal/agent/sandbox"
+	"github.com/limideck/teamforge/pkg/sandbox"
+	pkgtools "github.com/limideck/teamforge/pkg/tools"
+	"github.com/limideck/teamforge/plugins/tools/webfetch"
 )
 
 func newTestHTTPServer(t *testing.T, handler http.Handler) (srv *httptest.Server) {

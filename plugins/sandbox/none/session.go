@@ -14,7 +14,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	sandboxpkg "github.com/CherryHQ/stella/pkg/sandbox"
+	sandboxpkg "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // Config configures the none factory.

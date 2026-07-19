@@ -19,12 +19,12 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/internal/asset"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/recally"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/internal/asset"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/recally"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 const MaxShareSize = 25 * 1024 * 1024

@@ -9,7 +9,7 @@ import (
 
 	mobyclient "github.com/moby/moby/client"
 
-	"github.com/CherryHQ/stella/plugins/sandbox/docker/dockerclient"
+	"github.com/limideck/teamforge/plugins/sandbox/docker/dockerclient"
 )
 
 type stopCountingAPI struct {

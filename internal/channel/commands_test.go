@@ -6,14 +6,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	agentruntime "github.com/CherryHQ/stella/internal/agent/runtime"
-	"github.com/CherryHQ/stella/internal/agent/session"
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/memory/memorytest"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/internal/agent"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	agentruntime "github.com/limideck/teamforge/internal/agent/runtime"
+	"github.com/limideck/teamforge/internal/agent/session"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/memory/memorytest"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 func TestHandleCommandHelp(t *testing.T) {

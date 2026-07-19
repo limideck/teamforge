@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/credential"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/credential"
 )
 
 const (

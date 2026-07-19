@@ -17,7 +17,7 @@ import (
 	"strings"
 	"sync"
 
-	sandboxpkg "github.com/CherryHQ/stella/pkg/sandbox"
+	sandboxpkg "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // sandboxEnvDenyList is the set of host environment variable names that must

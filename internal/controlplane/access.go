@@ -3,7 +3,7 @@ package controlplane
 import (
 	"context"
 
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 // Access is one authorized control-plane use case. Every control-plane resource

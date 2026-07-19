@@ -10,7 +10,7 @@ goal 的验收契约*派生*出来的，不由 agent 断言；工作通过有界
 > **状态说明。** **leaf** 运行时——单个 goal 的收敛循环(attempt、验收 fold、派生完成、
 > handoff)——已落地,也是当下承载绝大部分 SDLC 价值的部分。**composite / 递归**路径(分解 →
 > 物化 → 子节点执行 → 父节点 rollup)在本页有完整建模,但尚未端到端接通;补齐这一闭环是已跟踪的
-> follow-up([#542](https://github.com/CherryHQ/stella/issues/542))。下文的递归相关章节请按
+> follow-up([#542](https://github.com/limideck/teamforge/issues/542))。下文的递归相关章节请按
 > *目标设计*阅读,而非已落地行为。
 
 ## 为什么是递归 Goal，而非流水线

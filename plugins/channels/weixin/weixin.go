@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/pkg/channel"
 )
 
 // Config holds WeChat iLink bot settings.

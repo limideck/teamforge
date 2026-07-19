@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"time"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	clawhubskills "github.com/CherryHQ/stella/internal/skills"
+	apiserver "github.com/limideck/teamforge/api/server"
+	clawhubskills "github.com/limideck/teamforge/internal/skills"
 )
 
 // clawhubSkillView is the JSON representation of a single ClawHub marketplace skill.

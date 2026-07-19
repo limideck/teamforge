@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // This file tests the PURE acceptance fold DeriveAcceptance(contract,

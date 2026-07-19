@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"net/http"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/resources"
+	apiserver "github.com/limideck/teamforge/api/server"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/resources"
 )
 
 // createAgentRequest wraps config.Agent to accept an optional template_id

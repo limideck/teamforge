@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	oauth "github.com/CherryHQ/stella/internal/connections/oauth"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
+	oauth "github.com/limideck/teamforge/internal/connections/oauth"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // refreshSession is a fake session whose env can be refreshed in place.

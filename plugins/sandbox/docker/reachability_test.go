@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/CherryHQ/stella/plugins/sandbox/docker/dockerclient"
+	"github.com/limideck/teamforge/plugins/sandbox/docker/dockerclient"
 )
 
 func TestApplyReachability(t *testing.T) {

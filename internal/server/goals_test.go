@@ -10,15 +10,15 @@ import (
 
 	"github.com/google/uuid"
 
-	apitypes "github.com/CherryHQ/stella/api/types"
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/config"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/goal"
-	"github.com/CherryHQ/stella/internal/server"
-	storepkg "github.com/CherryHQ/stella/internal/store"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	apitypes "github.com/limideck/teamforge/api/types"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/config"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/goal"
+	"github.com/limideck/teamforge/internal/server"
+	storepkg "github.com/limideck/teamforge/internal/store"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // noopExecutor is a no-op goal.Executor. The goal HTTP handlers

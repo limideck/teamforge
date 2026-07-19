@@ -10,14 +10,14 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/memory"
-	skillstool "github.com/CherryHQ/stella/internal/skills"
-	"github.com/CherryHQ/stella/pkg/ai"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	"github.com/CherryHQ/stella/pkg/providers"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/memory"
+	skillstool "github.com/limideck/teamforge/internal/skills"
+	"github.com/limideck/teamforge/pkg/ai"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	"github.com/limideck/teamforge/pkg/providers"
 )
 
 func (s *Service) reviewConversation(ctx context.Context, snap *config.Snapshot, target reviewTarget) error {

@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/scheduler"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/scheduler"
 )
 
 // BuiltinJobName is the scheduler builtin name reflect registers under.

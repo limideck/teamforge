@@ -5,7 +5,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // NewDBGroupMemberLister returns a GroupMemberLister backed by the group_members

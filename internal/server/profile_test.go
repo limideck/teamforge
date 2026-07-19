@@ -9,10 +9,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/memory/memorywrite"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/memory/memorywrite"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 func TestListProfileIdentitiesEmpty(t *testing.T) {

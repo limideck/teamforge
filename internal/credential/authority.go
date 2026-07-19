@@ -1,6 +1,6 @@
 package credential
 
-import "github.com/CherryHQ/stella/internal/authz"
+import "github.com/limideck/teamforge/internal/authz"
 
 // Migration adapter: credential.Principal -> authz.Authority.
 //

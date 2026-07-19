@@ -9,8 +9,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 func TestBuildReviewContext_BudgetsSummariesBeforeMessages(t *testing.T) {

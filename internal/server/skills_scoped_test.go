@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/skills"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/skills"
 )
 
 // newNonAdmin creates a non-admin user with a bearer token and returns

@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/providers"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/providers"
 )
 
 func noopStream(context.Context, ai.Model, ai.Context, ai.StreamOptions) (providers.AssistantEventStream, error) {

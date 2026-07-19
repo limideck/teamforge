@@ -1,6 +1,6 @@
 package reflect
 
-import "github.com/CherryHQ/stella/pkg/ai"
+import "github.com/limideck/teamforge/pkg/ai"
 
 const (
 	toolSubmitKnowledgeRelatedDiscovery = "submit_knowledge_related_discovery"

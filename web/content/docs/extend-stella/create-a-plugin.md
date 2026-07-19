@@ -38,7 +38,7 @@ The minimal shape looks like this:
 package mytool
 
 import (
-    pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+    pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 const PluginID = "tool/mytool"

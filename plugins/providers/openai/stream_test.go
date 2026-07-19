@@ -5,7 +5,7 @@ import (
 
 	sdk "github.com/openai/openai-go"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 func TestMapChunkTextAndStop(t *testing.T) {

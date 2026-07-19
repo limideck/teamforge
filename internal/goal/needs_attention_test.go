@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // forceBlockState writes a raw lifecycle/block cause, bypassing the service —

@@ -9,11 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/internal/agent/agenterr"
-	"github.com/CherryHQ/stella/internal/agent/session"
-	"github.com/CherryHQ/stella/internal/credential"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/internal/agent/agenterr"
+	"github.com/limideck/teamforge/internal/agent/session"
+	"github.com/limideck/teamforge/internal/credential"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 const (

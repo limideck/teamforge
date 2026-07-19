@@ -10,14 +10,14 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/internal/config"
-	oauth "github.com/CherryHQ/stella/internal/connections/oauth"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/manifestplugins"
-	"github.com/CherryHQ/stella/internal/notify"
-	"github.com/CherryHQ/stella/internal/pluginhost"
-	"github.com/CherryHQ/stella/internal/pluginstate"
-	skills "github.com/CherryHQ/stella/internal/skills"
+	"github.com/limideck/teamforge/internal/config"
+	oauth "github.com/limideck/teamforge/internal/connections/oauth"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/manifestplugins"
+	"github.com/limideck/teamforge/internal/notify"
+	"github.com/limideck/teamforge/internal/pluginhost"
+	"github.com/limideck/teamforge/internal/pluginstate"
+	skills "github.com/limideck/teamforge/internal/skills"
 )
 
 type pluginSetup struct {

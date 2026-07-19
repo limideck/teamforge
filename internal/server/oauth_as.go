@@ -10,8 +10,8 @@ import (
 
 	zitoidc "github.com/zitadel/oidc/v3/pkg/oidc"
 
-	"github.com/CherryHQ/stella/internal/credential"
-	"github.com/CherryHQ/stella/internal/oidc"
+	"github.com/limideck/teamforge/internal/credential"
+	"github.com/limideck/teamforge/internal/oidc"
 )
 
 // OAuth2 authorization-server HTTP surface (issue #613). These are NON-/api,

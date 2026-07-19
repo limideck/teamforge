@@ -14,11 +14,11 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgtype"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/db/pgnull"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
-	"github.com/CherryHQ/stella/pkg/renderrefs"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/db/pgnull"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
+	"github.com/limideck/teamforge/pkg/renderrefs"
 )
 
 // Internal constants matching the DB schema.

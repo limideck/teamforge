@@ -14,11 +14,11 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/goal"
-	"github.com/CherryHQ/stella/pkg/db/pgnull"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/goal"
+	"github.com/limideck/teamforge/pkg/db/pgnull"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 const (

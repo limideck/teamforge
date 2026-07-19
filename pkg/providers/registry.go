@@ -3,7 +3,7 @@ package providers
 import (
 	"context"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 // Complete consumes a full stream from a StreamFunc and assembles an assistant message.

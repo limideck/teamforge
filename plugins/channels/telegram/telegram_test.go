@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/pkg/channel"
 
 	tgmd "github.com/Mad-Pixels/goldmark-tgmd"
 )

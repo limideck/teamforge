@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	oauth "github.com/CherryHQ/stella/internal/connections/oauth"
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
+	oauth "github.com/limideck/teamforge/internal/connections/oauth"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // defaultChatTurnTimeout mirrors the runner's own defaultChatTimeout. It is the

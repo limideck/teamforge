@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/blob"
+	"github.com/limideck/teamforge/internal/blob"
 )
 
 // memAuthority is an in-memory blob.Store standing in for a shared object store.

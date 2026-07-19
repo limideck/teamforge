@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/agent/prompt"
+	"github.com/limideck/teamforge/internal/agent/prompt"
 )
 
 func TestBuildSystemPromptLoadsProjectContextWithoutInjectedHost(t *testing.T) {

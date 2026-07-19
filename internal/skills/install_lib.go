@@ -17,7 +17,7 @@ import (
 	mcpskills "github.com/vaayne/mcphub/pkg/skills"
 	_ "github.com/vaayne/mcphub/pkg/skills/providers"
 
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // InstallToStore fetches a skill and commits it through the internal Store.

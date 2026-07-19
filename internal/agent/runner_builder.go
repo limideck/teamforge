@@ -7,17 +7,17 @@ import (
 	"os"
 	"strings"
 
-	"github.com/CherryHQ/stella/internal/agent/prompt"
-	"github.com/CherryHQ/stella/internal/agent/sandbox"
-	"github.com/CherryHQ/stella/internal/config"
-	oauth "github.com/CherryHQ/stella/internal/connections/oauth"
-	"github.com/CherryHQ/stella/internal/memory"
-	skillstool "github.com/CherryHQ/stella/internal/skills"
-	"github.com/CherryHQ/stella/internal/vault"
-	coreagent "github.com/CherryHQ/stella/pkg/agent"
-	"github.com/CherryHQ/stella/pkg/hooks"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/internal/agent/prompt"
+	"github.com/limideck/teamforge/internal/agent/sandbox"
+	"github.com/limideck/teamforge/internal/config"
+	oauth "github.com/limideck/teamforge/internal/connections/oauth"
+	"github.com/limideck/teamforge/internal/memory"
+	skillstool "github.com/limideck/teamforge/internal/skills"
+	"github.com/limideck/teamforge/internal/vault"
+	coreagent "github.com/limideck/teamforge/pkg/agent"
+	"github.com/limideck/teamforge/pkg/hooks"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 // MCPToolProvider surfaces external MCP-server tools into an agent's tool

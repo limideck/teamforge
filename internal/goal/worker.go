@@ -10,9 +10,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgtype"
 
-	"github.com/CherryHQ/stella/pkg/db/pgnull"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
-	"github.com/CherryHQ/stella/pkg/sandbox"
+	"github.com/limideck/teamforge/pkg/db/pgnull"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
+	"github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // heartbeatInterval is how often the worker extends lease_expires_at on the

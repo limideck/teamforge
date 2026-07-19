@@ -9,10 +9,10 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/memory/lcm"
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/memory/lcm"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 // newSearchTestEnv builds a provider on a raw db handle so tests can both use

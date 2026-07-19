@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // makeStream builds a ChatStream whose Events channel emits the provided events

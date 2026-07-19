@@ -15,12 +15,12 @@ brew install CherryHQ/tap/stella
 **Go install:**
 
 ```bash
-go install github.com/CherryHQ/stella/cmd/stellad@latest
+go install github.com/limideck/teamforge/cmd/stellad@latest
 ```
 
 **Binary download:**
 
-Grab the latest binary from [Releases](https://github.com/CherryHQ/stella/releases), or self-update an existing install with:
+Grab the latest binary from [Releases](https://github.com/limideck/teamforge/releases), or self-update an existing install with:
 
 ```bash
 stellad upgrade

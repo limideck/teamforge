@@ -8,12 +8,12 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgconn"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/config"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	storepkg "github.com/CherryHQ/stella/internal/store"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/config"
+	appdb "github.com/limideck/teamforge/internal/db"
+	storepkg "github.com/limideck/teamforge/internal/store"
 )
 
 func TestSchedulerIdempotencyConflictMatchesOnlyItsIndex(t *testing.T) {

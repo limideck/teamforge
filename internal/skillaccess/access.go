@@ -5,9 +5,9 @@ import (
 	"errors"
 	"fmt"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/skills"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/skills"
 )
 
 // Access captures one validated authority for a Skill use case. Skill owns the

@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"time"
 
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // watermarkStore tracks review progress per session.

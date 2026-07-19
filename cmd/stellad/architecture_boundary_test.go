@@ -24,7 +24,7 @@ import (
 	"testing"
 )
 
-const sqlcImportPath = "github.com/CherryHQ/stella/pkg/db/sqlc"
+const sqlcImportPath = "github.com/limideck/teamforge/pkg/db/sqlc"
 
 // cmdSQLCRefCounts is empty: issue #708 Section B relocated every application
 // query and business fallback closure out of cmd/stellad into named

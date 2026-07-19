@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 func BuildPromptSection(ctx context.Context, build pkgplugins.SystemPromptContext) (pkgplugins.SystemPromptSection, error) {

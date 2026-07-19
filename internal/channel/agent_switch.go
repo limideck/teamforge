@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"strings"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/config"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 // AgentCommander owns /agent selection. It never reads an Agent or persists a

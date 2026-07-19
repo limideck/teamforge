@@ -5,8 +5,8 @@ import (
 	"log/slog"
 	"os"
 
-	"github.com/CherryHQ/stella/internal/cli"
-	"github.com/CherryHQ/stella/internal/observability"
+	"github.com/limideck/teamforge/internal/cli"
+	"github.com/limideck/teamforge/internal/observability"
 )
 
 func main() {

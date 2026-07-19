@@ -5,7 +5,7 @@ description: REST API conventions for Stella, following Google's API Improvement
 
 > This is a **rule file** for contributors. When you add or change any HTTP API,
 > read this page first and follow it. The spec-first codegen workflow lives in
-> [`api/CLAUDE.md`](https://github.com/CherryHQ/stella/blob/main/api/CLAUDE.md);
+> [`api/CLAUDE.md`](https://github.com/limideck/teamforge/blob/main/api/CLAUDE.md);
 > this page is the design contract those specs must satisfy.
 
 Stella follows Google's API Design Guide and its AIP (API Improvement Proposals).

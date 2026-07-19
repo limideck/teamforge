@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/controlplane"
-	"github.com/CherryHQ/stella/internal/embedding"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/controlplane"
+	"github.com/limideck/teamforge/internal/embedding"
 )
 
 // GetEmbeddingSettings returns the deployment-wide embedding configuration. The

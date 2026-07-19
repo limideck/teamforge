@@ -4,7 +4,7 @@ import (
 	"context"
 	"sync"
 
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // GroupPublisher renders and sends an agent response stream to one concrete

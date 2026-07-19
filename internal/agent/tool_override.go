@@ -3,7 +3,7 @@ package agent
 import (
 	"context"
 
-	"github.com/CherryHQ/stella/internal/agent/sandbox"
+	"github.com/limideck/teamforge/internal/agent/sandbox"
 )
 
 const (

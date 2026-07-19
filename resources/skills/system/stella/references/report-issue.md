@@ -1,18 +1,18 @@
 # Reporting a GitHub issue
 
-When the user reports that you (stella) hit an error or behaved incorrectly and asks to file it — e.g. "报告这个 issue", "帮我建个 issue", "report this bug", "create an issue for this" — help them open a GitHub issue against the stella repo (`CherryHQ/stella`).
+When the user reports that you (stella) hit an error or behaved incorrectly and asks to file it — e.g. "报告这个 issue", "帮我建个 issue", "report this bug", "create an issue for this" — help them open a GitHub issue against the stella repo (`limideck/teamforge`).
 
 Never create an issue without explicit confirmation, and never run the flow without checking GitHub is linked first.
 
 ## Workflow
 
-1. **Confirm intent and target repo.** Default repo is `CherryHQ/stella`. If the user means a different repo, ask before proceeding.
+1. **Confirm intent and target repo.** Default repo is `limideck/teamforge`. If the user means a different repo, ask before proceeding.
 2. **Draft the issue.** Summarize the problem from the conversation and recent errors. Ask clarifying questions only when required context is missing. Use the standard structure below.
 3. **Get explicit confirmation.** Show the user the drafted title and body. Do not create the issue until they approve.
 4. **Check GitHub link status:** use the `oauth` tool with `action=list`. If GitHub is not connected, run the OAuth flow (next section) before continuing. Do not ask the user to authenticate `gh` manually.
 5. **Create the issue** once approved and authenticated. Use a heredoc for the body — a literal `\n` inside a double-quoted `--body` is written verbatim, not as a newline. Add a `bug` label (or `docs`/`enhancement` if it fits better):
    ```bash
-   gh issue create --repo CherryHQ/stella --label bug \
+   gh issue create --repo limideck/teamforge --label bug \
      --title "<title>" \
      --body "$(cat <<'EOF'
    ## What
@@ -21,7 +21,7 @@ Never create an issue without explicit confirmation, and never run the flow with
    )"
    ```
 6. **Return the created issue URL** to the user.
-7. **Offer to star the repo.** Check whether it is already starred (`gh api /user/starred/CherryHQ/stella` returns 204 if starred, 404 if not). If not starred, offer to add a star — `gh api -X PUT /user/starred/CherryHQ/stella` — only with the user's consent.
+7. **Offer to star the repo.** Check whether it is already starred (`gh api /user/starred/limideck/teamforge` returns 204 if starred, 404 if not). If not starred, offer to add a star — `gh api -X PUT /user/starred/limideck/teamforge` — only with the user's consent.
 
 ## Issue structure
 

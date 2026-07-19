@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/auth"
+	"github.com/limideck/teamforge/internal/auth"
 )
 
 // These integration tests drive the real server mux (middleware Resolve+Enforce

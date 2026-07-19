@@ -10,8 +10,8 @@ import (
 
 	"github.com/google/uuid"
 
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/config"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 // inboxTS renders a naive-UTC timestamp offset from now, matching the

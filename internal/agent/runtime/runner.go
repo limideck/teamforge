@@ -10,11 +10,11 @@ import (
 	"fmt"
 	"time"
 
-	delegatetool "github.com/CherryHQ/stella/internal/agent/delegate"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/hooks"
-	"github.com/CherryHQ/stella/pkg/renderrefs"
-	"github.com/CherryHQ/stella/pkg/tools"
+	delegatetool "github.com/limideck/teamforge/internal/agent/delegate"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/hooks"
+	"github.com/limideck/teamforge/pkg/renderrefs"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 // ToolUseEvent describes a tool invocation in progress or completed.

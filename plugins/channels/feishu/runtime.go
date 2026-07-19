@@ -5,8 +5,8 @@ import (
 	"log/slog"
 	"time"
 
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 type FeishuRuntimeDeps struct {

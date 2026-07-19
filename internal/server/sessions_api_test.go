@@ -8,7 +8,7 @@ import (
 
 	"github.com/google/uuid"
 
-	apitypes "github.com/CherryHQ/stella/api/types"
+	apitypes "github.com/limideck/teamforge/api/types"
 )
 
 func TestUpdateAndDeleteSession(t *testing.T) {

@@ -14,10 +14,10 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/riverqueue/river"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/authz"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/authz"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // ErrOneTimeJobPast is returned by scheduleJob when a one-time job's timestamp

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 // Env var names, retained for the group-constraint and dialect error messages.

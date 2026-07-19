@@ -3,7 +3,7 @@ package goal
 import (
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // Readiness states. dispatchable is the only state the dispatcher claims on;

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 func TestCapabilityProbeCreateRejectsRequiredDeterministicWithoutSandbox(t *testing.T) {

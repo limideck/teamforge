@@ -33,7 +33,7 @@ import (
 	semconv "go.opentelemetry.io/otel/semconv/v1.26.0"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/CherryHQ/stella/internal/version"
+	"github.com/limideck/teamforge/internal/version"
 )
 
 // Config holds OTel settings derived from standard environment variables.

@@ -3,10 +3,10 @@ package main
 import (
 	"context"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/internal/pluginhost"
-	coreagent "github.com/CherryHQ/stella/pkg/agent"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/internal/pluginhost"
+	coreagent "github.com/limideck/teamforge/pkg/agent"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // lazyServiceManager resolves the underlying ServiceManager at call time.

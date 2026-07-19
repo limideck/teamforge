@@ -302,6 +302,36 @@ type ChannelIdentity struct {
 	UpdatedAt  time.Time `json:"updated_at"`
 }
 
+type CodeChunk struct {
+	ID          string    `json:"id"`
+	RepoID      string    `json:"repo_id"`
+	Path        string    `json:"path"`
+	StartLine   int32     `json:"start_line"`
+	EndLine     int32     `json:"end_line"`
+	Content     string    `json:"content"`
+	ContentHash string    `json:"content_hash"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
+}
+
+type CodeChunkEmbedding struct {
+	ChunkID     string             `json:"chunk_id"`
+	Model       string             `json:"model"`
+	ContentHash []byte             `json:"content_hash"`
+	Embedding   pgvector_go.Vector `json:"embedding"`
+	CreatedAt   time.Time          `json:"created_at"`
+	UpdatedAt   time.Time          `json:"updated_at"`
+}
+
+type CodeRepo struct {
+	ID         string             `json:"id"`
+	RootPath   string             `json:"root_path"`
+	ChunkCount int32              `json:"chunk_count"`
+	IndexedAt  pgtype.Timestamptz `json:"indexed_at"`
+	CreatedAt  time.Time          `json:"created_at"`
+	UpdatedAt  time.Time          `json:"updated_at"`
+}
+
 type CtxAgentMemory struct {
 	UserID         string          `json:"user_id"`
 	AgentID        string          `json:"agent_id"`

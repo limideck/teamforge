@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/CherryHQ/stella/plugins/sandbox/docker/dockerclient"
+	"github.com/limideck/teamforge/plugins/sandbox/docker/dockerclient"
 )
 
 // PreflightConfig configures a Preflight check.

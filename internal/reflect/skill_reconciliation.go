@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 type skillWritePlanOperation string

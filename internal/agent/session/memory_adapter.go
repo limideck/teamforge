@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/memory"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/memory"
 )
 
 // memoryAdapter implements store over memory.SessionManager.

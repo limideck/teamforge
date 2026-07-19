@@ -8,10 +8,10 @@ import (
 
 	"github.com/google/uuid"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	apitypes "github.com/CherryHQ/stella/api/types"
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/channel"
+	apiserver "github.com/limideck/teamforge/api/server"
+	apitypes "github.com/limideck/teamforge/api/types"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/channel"
 )
 
 // Documented page_size ceilings for the group list endpoints. The handler

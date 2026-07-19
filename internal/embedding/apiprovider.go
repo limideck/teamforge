@@ -8,7 +8,7 @@ import (
 	openai "github.com/openai/openai-go"
 	"github.com/openai/openai-go/option"
 
-	"github.com/CherryHQ/stella/pkg/httpclient"
+	"github.com/limideck/teamforge/pkg/httpclient"
 )
 
 // APIConfig configures an OpenAI-compatible embedding API provider.

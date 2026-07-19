@@ -28,7 +28,7 @@ import (
 	"testing"
 )
 
-const blobImportPath = "github.com/CherryHQ/stella/internal/blob"
+const blobImportPath = "github.com/limideck/teamforge/internal/blob"
 
 // blobLocalName returns the identifier a file uses for the internal/blob import
 // (honoring an explicit alias), or "" if it does not import it.

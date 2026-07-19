@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/config"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/config"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 type mockChannel struct {

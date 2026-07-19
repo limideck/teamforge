@@ -4,9 +4,9 @@ import (
 	"net/http"
 	"time"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/auth/account"
+	apiserver "github.com/limideck/teamforge/api/server"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/auth/account"
 )
 
 // --- Auth User Management API (admin-only) ---

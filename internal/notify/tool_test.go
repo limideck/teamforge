@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/internal/authz"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 type mockNotifier struct {

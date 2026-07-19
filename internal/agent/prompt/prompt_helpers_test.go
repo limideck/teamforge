@@ -3,7 +3,7 @@ package prompt_test
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/agent/prompt"
+	"github.com/limideck/teamforge/internal/agent/prompt"
 )
 
 func TestDefaultSystemPrompt(t *testing.T) {

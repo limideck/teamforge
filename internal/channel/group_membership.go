@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 // ValidateGroupMembership checks that a reply_channel_id belongs to the

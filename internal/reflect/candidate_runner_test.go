@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/providers"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/providers"
 )
 
 func TestFactCandidateRunnerGeneratesEvaluatesAndGates(t *testing.T) {

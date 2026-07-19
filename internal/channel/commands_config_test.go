@@ -8,11 +8,11 @@ import (
 	"filippo.io/age"
 	"github.com/google/uuid"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/vault"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/auth"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/vault"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 func testVaultService(t *testing.T) (*vault.Service, string) {

@@ -3,7 +3,7 @@ package tools
 import (
 	"context"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 // Definition is a callable tool definition exposed to a model.

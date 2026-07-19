@@ -3,7 +3,7 @@ package server
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/auth"
+	"github.com/limideck/teamforge/internal/auth"
 )
 
 func TestAuthInfoAuthorityUsesEffectiveAdminGate(t *testing.T) {

@@ -19,7 +19,7 @@ import (
 	"strings"
 	"sync"
 
-	sandboxpkg "github.com/CherryHQ/stella/pkg/sandbox"
+	sandboxpkg "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 const seatbeltExecPath = "/usr/bin/sandbox-exec"

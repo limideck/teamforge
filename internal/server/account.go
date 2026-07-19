@@ -4,7 +4,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/CherryHQ/stella/internal/auth/account"
+	"github.com/limideck/teamforge/internal/auth/account"
 )
 
 // accountError maps an Account service typed error to its HTTP status and client

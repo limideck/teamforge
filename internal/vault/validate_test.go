@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/vault"
+	"github.com/limideck/teamforge/internal/vault"
 )
 
 func TestValidateName(t *testing.T) {

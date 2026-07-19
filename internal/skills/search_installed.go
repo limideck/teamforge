@@ -7,8 +7,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/CherryHQ/stella/internal/searchrank"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/searchrank"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 type installedSkillSearchResult struct {

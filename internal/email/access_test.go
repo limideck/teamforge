@@ -6,12 +6,12 @@ import (
 	"errors"
 	"testing"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/email"
-	"github.com/CherryHQ/stella/internal/vault"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/email"
+	"github.com/limideck/teamforge/internal/vault"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 func seedEmailConfig(t *testing.T, vaultSvc *vault.Service, userID string) {

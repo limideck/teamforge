@@ -12,14 +12,14 @@ import (
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/CherryHQ/stella/internal/agent/agentctx"
-	"github.com/CherryHQ/stella/internal/agent/agenterr"
-	"github.com/CherryHQ/stella/internal/agent/session"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/hooks"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/internal/agent/agentctx"
+	"github.com/limideck/teamforge/internal/agent/agenterr"
+	"github.com/limideck/teamforge/internal/agent/session"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/hooks"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 // ErrChatTimeout is emitted when a chat turn exceeds its deadline.

@@ -21,7 +21,7 @@ Downloads a stable release from GitHub for your platform (the latest by default,
 ### Go install
 
 ```bash
-go install github.com/CherryHQ/stella/cmd/stellad@latest
+go install github.com/limideck/teamforge/cmd/stellad@latest
 ```
 
 ### From source
@@ -36,7 +36,7 @@ mise run build
 
 ### GitHub releases
 
-Download the latest binary from https://github.com/CherryHQ/stella/releases
+Download the latest binary from https://github.com/limideck/teamforge/releases
 
 Binaries available for: linux/darwin/windows x amd64/arm64.
 

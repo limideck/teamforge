@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/agent/sandbox"
-	"github.com/CherryHQ/stella/pkg/ai"
-	pkgtools "github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/internal/agent/sandbox"
+	"github.com/limideck/teamforge/pkg/ai"
+	pkgtools "github.com/limideck/teamforge/pkg/tools"
 )
 
 type staticTool struct{ name string }

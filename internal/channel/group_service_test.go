@@ -7,11 +7,11 @@ import (
 	"sync"
 	"testing"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/eventlog"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/eventlog"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // authorizeAllAgentStore authorizes any agent id as a usable system agent. Paired

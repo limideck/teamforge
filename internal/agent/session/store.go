@@ -3,7 +3,7 @@ package session
 import (
 	"context"
 
-	"github.com/CherryHQ/stella/internal/memory"
+	"github.com/limideck/teamforge/internal/memory"
 )
 
 // store is the private persistence interface used by Registry.

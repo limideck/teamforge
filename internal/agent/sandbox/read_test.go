@@ -14,10 +14,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/ai"
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
-	pkgtools "github.com/CherryHQ/stella/pkg/tools"
-	localplugin "github.com/CherryHQ/stella/plugins/sandbox/local"
+	"github.com/limideck/teamforge/pkg/ai"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
+	pkgtools "github.com/limideck/teamforge/pkg/tools"
+	localplugin "github.com/limideck/teamforge/plugins/sandbox/local"
 )
 
 func writePNG(t *testing.T, path string, w, h int) {

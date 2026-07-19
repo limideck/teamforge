@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/memory"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 const (

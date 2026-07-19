@@ -13,7 +13,7 @@ agent, and work iterates through a bounded convergence loop until accepted.
 > acceptance fold, derived completion, handoff) — is shipped and is what carries most of the
 > SDLC value today. The **composite / recursive** path (decomposition → materialize → child
 > execution → parent rollup) is modeled here but not yet wired end-to-end; closing that loop is
-> a tracked follow-up ([#542](https://github.com/CherryHQ/stella/issues/542)). Read the
+> a tracked follow-up ([#542](https://github.com/limideck/teamforge/issues/542)). Read the
 > recursion sections below as the target design, not shipped behavior.
 
 ## Why a recursive Goal, not a pipeline

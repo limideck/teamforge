@@ -10,32 +10,33 @@ import (
 
 	"filippo.io/age"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	"github.com/CherryHQ/stella/internal/agent"
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	sessionaccess "github.com/CherryHQ/stella/internal/agent/session/access"
-	"github.com/CherryHQ/stella/internal/asset"
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/auth/account"
-	authoidc "github.com/CherryHQ/stella/internal/auth/oidc"
-	"github.com/CherryHQ/stella/internal/auth/oidc/local"
-	"github.com/CherryHQ/stella/internal/channel"
-	"github.com/CherryHQ/stella/internal/connections"
-	"github.com/CherryHQ/stella/internal/controlplane"
-	"github.com/CherryHQ/stella/internal/credential"
-	"github.com/CherryHQ/stella/internal/email"
-	"github.com/CherryHQ/stella/internal/goal"
-	"github.com/CherryHQ/stella/internal/inbox"
-	"github.com/CherryHQ/stella/internal/mcp"
-	memprofile "github.com/CherryHQ/stella/internal/memory/profile"
-	"github.com/CherryHQ/stella/internal/oidc"
-	"github.com/CherryHQ/stella/internal/pluginhost"
-	"github.com/CherryHQ/stella/internal/recally"
-	"github.com/CherryHQ/stella/internal/scheduler"
-	sharepkg "github.com/CherryHQ/stella/internal/share"
-	"github.com/CherryHQ/stella/internal/skillaccess"
-	"github.com/CherryHQ/stella/internal/vault"
-	workflowpkg "github.com/CherryHQ/stella/internal/workflow"
+	apiserver "github.com/limideck/teamforge/api/server"
+	"github.com/limideck/teamforge/internal/agent"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	sessionaccess "github.com/limideck/teamforge/internal/agent/session/access"
+	"github.com/limideck/teamforge/internal/asset"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/auth/account"
+	authoidc "github.com/limideck/teamforge/internal/auth/oidc"
+	"github.com/limideck/teamforge/internal/auth/oidc/local"
+	"github.com/limideck/teamforge/internal/channel"
+	"github.com/limideck/teamforge/internal/codeintel"
+	"github.com/limideck/teamforge/internal/connections"
+	"github.com/limideck/teamforge/internal/controlplane"
+	"github.com/limideck/teamforge/internal/credential"
+	"github.com/limideck/teamforge/internal/email"
+	"github.com/limideck/teamforge/internal/goal"
+	"github.com/limideck/teamforge/internal/inbox"
+	"github.com/limideck/teamforge/internal/mcp"
+	memprofile "github.com/limideck/teamforge/internal/memory/profile"
+	"github.com/limideck/teamforge/internal/oidc"
+	"github.com/limideck/teamforge/internal/pluginhost"
+	"github.com/limideck/teamforge/internal/recally"
+	"github.com/limideck/teamforge/internal/scheduler"
+	sharepkg "github.com/limideck/teamforge/internal/share"
+	"github.com/limideck/teamforge/internal/skillaccess"
+	"github.com/limideck/teamforge/internal/vault"
+	workflowpkg "github.com/limideck/teamforge/internal/workflow"
 )
 
 // Server provides HTTP handlers for the admin API and embedded web UI.
@@ -100,6 +101,9 @@ type Server struct {
 	// readiness backs the /healthz and /readyz infrastructure probes and carries
 	// the graceful-drain signal streaming handlers watch.
 	readiness *readiness
+	// codeintel is the shared hybrid code indexer (Huginn engine). Nil disables
+	// the code-intel HTTP API and agent tools.
+	codeintel *codeintel.Indexer
 }
 
 // Deps is the immutable, validated dependency set for the admin Server. The
@@ -202,6 +206,9 @@ type Deps struct {
 	Scheduler      *scheduler.Service
 	Goal           *goal.Service
 	Workflow       *workflowpkg.Service
+	// CodeIntel is the shared hybrid code indexer (Huginn engine). When nil the
+	// code-intel HTTP API and agent tools are disabled (503 / not registered).
+	CodeIntel *codeintel.Indexer
 }
 
 // OIDCDeps groups the login-authentication components produced by oidc.Setup.
@@ -310,6 +317,7 @@ func New(ctx context.Context, deps Deps) (*Server, error) {
 		schedulerSvc:    deps.Scheduler,
 		goalSvc:         deps.Goal,
 		workflowSvc:     deps.Workflow,
+		codeintel:       deps.CodeIntel,
 		groupSvc:        deps.Group,
 		assets:          deps.Assets,
 		authProviders:   deps.OIDC.Providers,

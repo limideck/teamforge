@@ -7,9 +7,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/hooks"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/hooks"
 )
 
 // Unwrap returns the innermost Provider by recursively unwrapping traced layers.

@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
+	apiserver "github.com/limideck/teamforge/api/server"
 )
 
 func ptr(s string) *string { return &s }

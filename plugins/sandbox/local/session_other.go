@@ -3,7 +3,7 @@
 package local
 
 import (
-	sandboxpkg "github.com/CherryHQ/stella/pkg/sandbox"
+	sandboxpkg "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // resolveSandboxRoot returns the sandbox-space root and the real host root.

@@ -7,7 +7,7 @@ import (
 
 	larkim "github.com/larksuite/oapi-sdk-go/v3/service/im/v1"
 
-	"github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/pkg/channel"
 )
 
 // newThreadRoutingBot builds a Bot wired to a handler that records the

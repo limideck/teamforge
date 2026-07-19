@@ -7,10 +7,10 @@ import (
 
 	"github.com/google/uuid"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/memory"
-	memprofile "github.com/CherryHQ/stella/internal/memory/profile"
+	apiserver "github.com/limideck/teamforge/api/server"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/memory"
+	memprofile "github.com/limideck/teamforge/internal/memory/profile"
 )
 
 const maxKnowledgePageSize = 100

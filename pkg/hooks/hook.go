@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 // HookPoint identifies where in the engine loop a hook fires.

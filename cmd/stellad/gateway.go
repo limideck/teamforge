@@ -21,29 +21,33 @@ import (
 
 	"golang.org/x/sync/errgroup"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/agent/prompt"
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/auth/account"
-	"github.com/CherryHQ/stella/internal/auth/oidc"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/channel"
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/credential"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/eventlog"
-	"github.com/CherryHQ/stella/internal/inbox"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/memory/memorywrite"
-	memprofile "github.com/CherryHQ/stella/internal/memory/profile"
-	"github.com/CherryHQ/stella/internal/observability"
-	oauthserver "github.com/CherryHQ/stella/internal/oidc"
-	"github.com/CherryHQ/stella/internal/pluginhost"
-	"github.com/CherryHQ/stella/internal/scheduler"
-	"github.com/CherryHQ/stella/internal/server"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	"github.com/CherryHQ/stella/pkg/providers"
+	"github.com/limideck/teamforge/internal/agent"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/agent/prompt"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/auth/account"
+	"github.com/limideck/teamforge/internal/auth/oidc"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/channel"
+	"github.com/limideck/teamforge/internal/codeintel"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/credential"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/embedding"
+	"github.com/limideck/teamforge/internal/eventlog"
+	"github.com/limideck/teamforge/internal/inbox"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/memory/memorywrite"
+	memprofile "github.com/limideck/teamforge/internal/memory/profile"
+	"github.com/limideck/teamforge/internal/observability"
+	oauthserver "github.com/limideck/teamforge/internal/oidc"
+	"github.com/limideck/teamforge/internal/pluginhost"
+	"github.com/limideck/teamforge/internal/scheduler"
+	"github.com/limideck/teamforge/internal/server"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	"github.com/limideck/teamforge/pkg/providers"
+
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 const defaultAdminPort = 25678
@@ -448,6 +452,7 @@ func runServer(ctx context.Context, s *setupResult, loginConfig oidc.LoginConfig
 		Scheduler:           s.schedulerSvc,
 		Goal:                s.goalSvc,
 		Workflow:            s.workflowSvc,
+		CodeIntel:           newCodeIntelIndexer(s.db, s.embeddingSvc),
 		OIDC: server.OIDCDeps{
 			Providers:  oidcResult.Providers,
 			AuthSvc:    oidcResult.AuthSvc,
@@ -925,5 +930,17 @@ func newSemanticGroupArbiter(store config.Store, ph *pluginhost.Host) *channel.L
 			return store.Snapshot(ctx, agentID)
 		},
 		intentClassifierStreamFuncBuilder(ph),
+	)
+}
+
+// newCodeIntelIndexer builds the shared code-intelligence indexer backed by
+// Stella's embedding.Service and a PostgreSQL (pgvector) store. When the
+// embedding lane is disabled the embedder reports unavailable and the indexer
+// degrades to BM25-only; persistence simply logs a warning on each index.
+func newCodeIntelIndexer(db *pgxpool.Pool, embSvc *embedding.Service) *codeintel.Indexer {
+	return codeintel.NewIndexerWithStore(
+		codeintel.NewStellaEmbedder(embSvc),
+		codeintel.NewPGStore(db),
+		"",
 	)
 }

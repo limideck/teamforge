@@ -11,8 +11,8 @@ import (
 
 	larkim "github.com/larksuite/oapi-sdk-go/v3/service/im/v1"
 
-	"github.com/CherryHQ/stella/pkg/channel"
-	"github.com/CherryHQ/stella/pkg/goldmark/feishucard"
+	"github.com/limideck/teamforge/pkg/channel"
+	"github.com/limideck/teamforge/pkg/goldmark/feishucard"
 )
 
 // textContent builds the JSON content string for a Feishu text message.

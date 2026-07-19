@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/CherryHQ/stella/internal/skills"
+	"github.com/limideck/teamforge/internal/skills"
 )
 
 // The on-disk layout is user-first (#442): a principal — a user, or a channel

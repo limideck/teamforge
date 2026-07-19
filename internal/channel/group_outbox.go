@@ -3,7 +3,7 @@ package channel
 import (
 	"encoding/json"
 
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // GroupOutboxEnvelope stores dispatch metadata that must be decided at ingest

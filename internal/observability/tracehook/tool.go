@@ -12,7 +12,7 @@ import (
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/CherryHQ/stella/pkg/hooks"
+	"github.com/limideck/teamforge/pkg/hooks"
 )
 
 // Credential shapes scrubbed out of tool input/result before they become span

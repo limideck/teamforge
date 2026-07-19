@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/db/dbtest"
 )
 
 func TestMain(m *testing.M) { dbtest.Main(m) }

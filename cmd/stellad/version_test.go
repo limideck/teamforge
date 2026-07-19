@@ -417,15 +417,15 @@ func TestFindChecksumAsset(t *testing.T) {
 
 func TestFetchRelease(t *testing.T) {
 	mux := http.NewServeMux()
-	mux.HandleFunc("/repos/CherryHQ/stella/releases/latest", func(w http.ResponseWriter, _ *http.Request) {
+	mux.HandleFunc("/repos/limideck/teamforge/releases/latest", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		_, _ = io.WriteString(w, `{"tag_name":"v9.9.9"}`)
 	})
-	mux.HandleFunc("/repos/CherryHQ/stella/releases/tags/v1.2.3", func(w http.ResponseWriter, _ *http.Request) {
+	mux.HandleFunc("/repos/limideck/teamforge/releases/tags/v1.2.3", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		_, _ = io.WriteString(w, `{"tag_name":"v1.2.3"}`)
 	})
-	mux.HandleFunc("/repos/CherryHQ/stella/releases/tags/v0.0.0", func(w http.ResponseWriter, _ *http.Request) {
+	mux.HandleFunc("/repos/limideck/teamforge/releases/tags/v0.0.0", func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusNotFound)
 	})
 	srv := httptest.NewServer(mux)

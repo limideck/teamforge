@@ -8,9 +8,9 @@ import (
 	"sort"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/memory/memorywrite"
-	"github.com/CherryHQ/stella/internal/skills"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/memory/memorywrite"
+	"github.com/limideck/teamforge/internal/skills"
 )
 
 const (

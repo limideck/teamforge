@@ -5,10 +5,10 @@ import (
 	"errors"
 	"testing"
 
-	agentruntime "github.com/CherryHQ/stella/internal/agent/runtime"
-	"github.com/CherryHQ/stella/internal/agent/session"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/memory/memorytest"
+	agentruntime "github.com/limideck/teamforge/internal/agent/runtime"
+	"github.com/limideck/teamforge/internal/agent/session"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/memory/memorytest"
 )
 
 // compactSpy wraps the fake memory provider and counts Compact invocations so a

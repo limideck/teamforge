@@ -19,9 +19,9 @@ import (
 	larkim "github.com/larksuite/oapi-sdk-go/v3/service/im/v1"
 	larkws "github.com/larksuite/oapi-sdk-go/v3/ws"
 
-	internalchannel "github.com/CherryHQ/stella/internal/channel"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/channel"
+	internalchannel "github.com/limideck/teamforge/internal/channel"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/channel"
 )
 
 const feishuMaxMessageLen = 4000

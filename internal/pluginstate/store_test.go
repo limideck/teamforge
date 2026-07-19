@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 func TestMain(m *testing.M) { dbtest.Main(m) }

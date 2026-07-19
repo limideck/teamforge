@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"strings"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/email"
+	apiserver "github.com/limideck/teamforge/api/server"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/email"
 )
 
 // maxEmailRequestBytes caps the JSON body of email write endpoints. Attachments

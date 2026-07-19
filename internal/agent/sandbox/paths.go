@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 // Paths is the path set sandbox policy creation and tool registration depend on.

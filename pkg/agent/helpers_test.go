@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 // simpleTool is a minimal tools.Tool implementation.

@@ -4,8 +4,8 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/controlplane"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/controlplane"
 )
 
 // beginControlPlane derives the trusted Authority for the authenticated caller.

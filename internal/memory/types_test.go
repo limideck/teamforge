@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 func TestEstimateTokens(t *testing.T) {

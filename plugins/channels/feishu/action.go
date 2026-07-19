@@ -7,7 +7,7 @@ import (
 
 	"github.com/larksuite/oapi-sdk-go/v3/event/dispatcher/callback"
 
-	"github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/pkg/channel"
 )
 
 // onCardAction handles Feishu card action callbacks (button clicks, etc.).

@@ -3,8 +3,8 @@ package server
 import (
 	"net/http"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	"github.com/CherryHQ/stella/internal/connections"
+	apiserver "github.com/limideck/teamforge/api/server"
+	"github.com/limideck/teamforge/internal/connections"
 )
 
 // GetOAuthProviderConfig handles GET /api/admin/oauth-providers/{id}/config.

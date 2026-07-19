@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/connections"
-	"github.com/CherryHQ/stella/internal/pluginhost"
+	"github.com/limideck/teamforge/internal/connections"
+	"github.com/limideck/teamforge/internal/pluginhost"
 )
 
 // credAccess derives the trusted Authority for the authenticated caller and

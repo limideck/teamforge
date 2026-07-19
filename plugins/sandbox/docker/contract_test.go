@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	dockerplugin "github.com/CherryHQ/stella/plugins/sandbox/docker"
-	dockerclient "github.com/CherryHQ/stella/plugins/sandbox/docker/dockerclient"
+	dockerplugin "github.com/limideck/teamforge/plugins/sandbox/docker"
+	dockerclient "github.com/limideck/teamforge/plugins/sandbox/docker/dockerclient"
 
-	sandbox "github.com/CherryHQ/stella/pkg/sandbox"
+	sandbox "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // dockerAvailable probes whether the docker daemon is reachable.

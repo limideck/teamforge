@@ -9,8 +9,8 @@ import (
 
 	mcpskills "github.com/vaayne/mcphub/pkg/skills"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/authz"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // skillSearchResult is a normalized result combining both search providers.

@@ -3,7 +3,7 @@ package auth_test
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/auth"
+	"github.com/limideck/teamforge/internal/auth"
 )
 
 func TestHashPassword(t *testing.T) {

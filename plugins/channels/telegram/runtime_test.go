@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	internalnotify "github.com/CherryHQ/stella/internal/notify"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	internalnotify "github.com/limideck/teamforge/internal/notify"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 type fakeTelegramChannel struct {

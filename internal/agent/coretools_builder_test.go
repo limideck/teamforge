@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 type fakeSession struct {

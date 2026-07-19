@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"sort"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/controlplane"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/controlplane"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // channelView is the JSON shape the admin frontend expects for channel objects.

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	internalchannel "github.com/CherryHQ/stella/internal/channel"
+	internalchannel "github.com/limideck/teamforge/internal/channel"
 )
 
 func (b *Bot) Publish(ctx context.Context, req internalchannel.GroupPublishRequest) error {

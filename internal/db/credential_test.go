@@ -7,7 +7,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/CherryHQ/stella/internal/auth"
+	"github.com/limideck/teamforge/internal/auth"
 )
 
 func setupOIDCStore(t *testing.T) (*OIDCStore, context.Context) {

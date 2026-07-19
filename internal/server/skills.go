@@ -9,8 +9,8 @@ import (
 
 	mcpskills "github.com/vaayne/mcphub/pkg/skills"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	"github.com/CherryHQ/stella/internal/skills"
+	apiserver "github.com/limideck/teamforge/api/server"
+	"github.com/limideck/teamforge/internal/skills"
 )
 
 // skillView is the JSON representation of a skill returned by the API.

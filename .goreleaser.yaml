@@ -11,7 +11,7 @@ builds:
     main: ./cmd/stellad
     binary: stellad
     ldflags:
-      - -s -w -X github.com/CherryHQ/stella/internal/version.Version={{ .Version }} -X github.com/CherryHQ/stella/internal/version.Commit={{ .ShortCommit }} -X github.com/CherryHQ/stella/internal/version.BuildDate={{ .Date }}
+      - -s -w -X github.com/limideck/teamforge/internal/version.Version={{ .Version }} -X github.com/limideck/teamforge/internal/version.Commit={{ .ShortCommit }} -X github.com/limideck/teamforge/internal/version.BuildDate={{ .Date }}
     env:
       - CGO_ENABLED=0
     goos:
@@ -93,4 +93,4 @@ release:
   prerelease: auto
   footer: |
     ---
-    **Full Changelog**: See [Changelog](https://github.com/CherryHQ/stella/blob/main/docs/content/docs/changelog.mdx) for categorized details.
+    **Full Changelog**: See [Changelog](https://github.com/limideck/teamforge/blob/main/docs/content/docs/changelog.mdx) for categorized details.

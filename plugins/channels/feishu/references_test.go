@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/renderrefs"
+	"github.com/limideck/teamforge/pkg/renderrefs"
 )
 
 func TestAppendReferenceSectionGroupMinimal(t *testing.T) {

@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 // TestIdentityToAuthority proves the legacy runtime Identity maps to the correct

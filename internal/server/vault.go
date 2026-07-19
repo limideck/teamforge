@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/authz"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	"github.com/CherryHQ/stella/internal/email"
-	"github.com/CherryHQ/stella/internal/vault"
+	apiserver "github.com/limideck/teamforge/api/server"
+	"github.com/limideck/teamforge/internal/email"
+	"github.com/limideck/teamforge/internal/vault"
 )
 
 // vaultEntryResponse is the JSON shape returned by ListVaultEntries.

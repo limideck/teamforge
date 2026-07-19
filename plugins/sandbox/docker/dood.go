@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/CherryHQ/stella/plugins/sandbox/docker/dockerclient"
+	"github.com/limideck/teamforge/plugins/sandbox/docker/dockerclient"
 )
 
 const dockerSandboxModeEnv = "STELLA_DOCKER_SANDBOX_MODE"

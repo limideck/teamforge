@@ -1,8 +1,8 @@
 package sandbox
 
 import (
-	"github.com/CherryHQ/stella/internal/config"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/config"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 func init() {

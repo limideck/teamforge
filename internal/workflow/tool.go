@@ -8,8 +8,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 type Tool struct{ svc *Service }

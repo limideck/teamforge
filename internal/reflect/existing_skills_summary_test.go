@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	skillstool "github.com/CherryHQ/stella/internal/skills"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	skillstool "github.com/limideck/teamforge/internal/skills"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // summaryFakeStore is a SkillStore whose List returns a fixed set; other methods

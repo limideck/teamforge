@@ -9,9 +9,9 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/controlplane"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/controlplane"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 const weixinRegistrationPollInterval = 2

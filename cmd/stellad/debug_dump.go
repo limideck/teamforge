@@ -12,7 +12,7 @@ import (
 	"runtime/pprof"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 // startDiagnostics wires runtime introspection for diagnosing hangs:

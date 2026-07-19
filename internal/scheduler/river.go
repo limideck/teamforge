@@ -12,7 +12,7 @@ import (
 	"github.com/riverqueue/river/rivertype"
 	cron "github.com/robfig/cron/v3"
 
-	appdb "github.com/CherryHQ/stella/internal/db"
+	appdb "github.com/limideck/teamforge/internal/db"
 )
 
 const (

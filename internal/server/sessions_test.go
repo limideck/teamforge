@@ -9,10 +9,10 @@ import (
 
 	"github.com/google/uuid"
 
-	agentsession "github.com/CherryHQ/stella/internal/agent/session"
-	sessionaccess "github.com/CherryHQ/stella/internal/agent/session/access"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	sqlc "github.com/CherryHQ/stella/pkg/db/sqlc"
+	agentsession "github.com/limideck/teamforge/internal/agent/session"
+	sessionaccess "github.com/limideck/teamforge/internal/agent/session/access"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	sqlc "github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 func TestToSessionResponse(t *testing.T) {

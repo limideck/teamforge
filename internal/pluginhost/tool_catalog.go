@@ -4,7 +4,7 @@ import (
 	"context"
 	"sort"
 
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // EnabledToolSpecs returns metadata for plugin tools that are visible in the

@@ -6,12 +6,12 @@ import (
 	"net/http"
 	"testing"
 
-	apitypes "github.com/CherryHQ/stella/api/types"
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/scheduler"
-	"github.com/CherryHQ/stella/internal/server"
-	storepkg "github.com/CherryHQ/stella/internal/store"
+	apitypes "github.com/limideck/teamforge/api/types"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/scheduler"
+	"github.com/limideck/teamforge/internal/server"
+	storepkg "github.com/limideck/teamforge/internal/store"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )

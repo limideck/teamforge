@@ -16,7 +16,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/CherryHQ/stella/internal/skills"
+	"github.com/limideck/teamforge/internal/skills"
 )
 
 const (

@@ -5,10 +5,10 @@ import (
 	"net/http"
 	"time"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/memory"
-	memprofile "github.com/CherryHQ/stella/internal/memory/profile"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/memory"
+	memprofile "github.com/limideck/teamforge/internal/memory/profile"
 )
 
 // profileMemoryResponse is the JSON shape for a (user, agent) memory resource. It

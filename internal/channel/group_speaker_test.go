@@ -3,10 +3,10 @@ package channel
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/eventlog"
-	"github.com/CherryHQ/stella/internal/memory"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/eventlog"
+	"github.com/limideck/teamforge/internal/memory"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 func TestPlatformGroupSpeaker_Linked(t *testing.T) {

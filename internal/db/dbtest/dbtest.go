@@ -24,7 +24,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	appdb "github.com/CherryHQ/stella/internal/db"
+	appdb "github.com/limideck/teamforge/internal/db"
 )
 
 // templateDB is migrated once per process; every test database is a fast

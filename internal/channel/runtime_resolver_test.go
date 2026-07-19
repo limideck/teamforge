@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 type resolverFakeStore struct {

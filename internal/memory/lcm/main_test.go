@@ -3,7 +3,7 @@ package lcm
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/db/dbtest"
 )
 
 func TestMain(m *testing.M) { dbtest.Main(m) }

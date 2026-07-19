@@ -3,7 +3,7 @@ package agent
 import (
 	"path/filepath"
 
-	"github.com/CherryHQ/stella/internal/agent/sandbox"
+	"github.com/limideck/teamforge/internal/agent/sandbox"
 )
 
 // resolveToolsBinDir always returns empty for docker: the container image has

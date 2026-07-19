@@ -6,11 +6,11 @@ import (
 	"log/slog"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/internal/memory"
-	skillstool "github.com/CherryHQ/stella/internal/skills"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	"github.com/CherryHQ/stella/pkg/providers"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/internal/memory"
+	skillstool "github.com/limideck/teamforge/internal/skills"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	"github.com/limideck/teamforge/pkg/providers"
 )
 
 const (

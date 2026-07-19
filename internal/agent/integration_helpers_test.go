@@ -4,8 +4,8 @@ import (
 	"os"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/providers"
-	anthropicprovider "github.com/CherryHQ/stella/plugins/providers/anthropic"
+	"github.com/limideck/teamforge/pkg/providers"
+	anthropicprovider "github.com/limideck/teamforge/plugins/providers/anthropic"
 )
 
 func skipWithoutAnthropicKey(t *testing.T) {

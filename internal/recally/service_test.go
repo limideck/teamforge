@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 func TestServiceSaveStoresBodyInDBAndDedups(t *testing.T) {

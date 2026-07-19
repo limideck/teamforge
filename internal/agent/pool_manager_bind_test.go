@@ -13,12 +13,12 @@ import (
 	"context"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	oauth "github.com/CherryHQ/stella/internal/connections/oauth"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	cfgstore "github.com/CherryHQ/stella/internal/store"
-	"github.com/CherryHQ/stella/internal/vault"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/internal/authz"
+	oauth "github.com/limideck/teamforge/internal/connections/oauth"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	cfgstore "github.com/limideck/teamforge/internal/store"
+	"github.com/limideck/teamforge/internal/vault"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 type fakeBuiltinTool struct{ name string }

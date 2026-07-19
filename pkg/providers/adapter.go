@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 // ProviderAdapter defines the provider adapter contract.

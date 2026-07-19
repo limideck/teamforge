@@ -1,6 +1,6 @@
 package goal
 
-import "github.com/CherryHQ/stella/pkg/db/sqlc"
+import "github.com/limideck/teamforge/pkg/db/sqlc"
 
 // RollupVerdict is the decision RollupComposite returns over a composite
 // parent's required child tally. The service acts on exactly one.

@@ -7,7 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/CherryHQ/stella/internal/goal"
+	"github.com/limideck/teamforge/internal/goal"
 )
 
 const PayloadFormatFrozenV0 = "frozen/v0"

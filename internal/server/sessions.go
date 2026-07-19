@@ -15,14 +15,14 @@ import (
 
 	"github.com/google/uuid"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/internal/agent/session"
-	sessionaccess "github.com/CherryHQ/stella/internal/agent/session/access"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/renderrefs"
+	apiserver "github.com/limideck/teamforge/api/server"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/internal/agent/session"
+	sessionaccess "github.com/limideck/teamforge/internal/agent/session/access"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/renderrefs"
 )
 
 func (s *Server) CreateSession(w http.ResponseWriter, r *http.Request, agentID string) {

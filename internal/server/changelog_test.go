@@ -9,14 +9,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/agent/prompt"
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/memory/memorywrite"
-	memprofile "github.com/CherryHQ/stella/internal/memory/profile"
-	"github.com/CherryHQ/stella/internal/server"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/agent/prompt"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/memory/memorywrite"
+	memprofile "github.com/limideck/teamforge/internal/memory/profile"
+	"github.com/limideck/teamforge/internal/server"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 type changelogAPIEntry struct {

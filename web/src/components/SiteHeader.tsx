@@ -393,7 +393,7 @@ function GithubLink() {
   const { t } = useI18n();
   return (
     <a
-      href="https://github.com/CherryHQ/stella"
+      href="https://github.com/limideck/teamforge"
       target="_blank"
       rel="noopener noreferrer"
       className="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
@@ -459,7 +459,7 @@ export function UserMenu() {
           <DropdownMenuItem
             render={
               <a
-                href="https://github.com/CherryHQ/stella"
+                href="https://github.com/limideck/teamforge"
                 target="_blank"
                 rel="noopener noreferrer"
               />

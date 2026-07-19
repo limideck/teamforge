@@ -4,11 +4,11 @@ import (
 	"context"
 	"sort"
 
-	"github.com/CherryHQ/stella/pkg/hooks"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	"github.com/CherryHQ/stella/pkg/providers"
-	"github.com/CherryHQ/stella/pkg/tools"
-	pluginhooks "github.com/CherryHQ/stella/plugins/hooks"
+	"github.com/limideck/teamforge/pkg/hooks"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	"github.com/limideck/teamforge/pkg/providers"
+	"github.com/limideck/teamforge/pkg/tools"
+	pluginhooks "github.com/limideck/teamforge/plugins/hooks"
 )
 
 func (h *Host) BuildEnabledTools(ctx context.Context, bc pkgplugins.ToolBuildContext) []tools.Tool {

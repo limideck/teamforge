@@ -28,7 +28,7 @@ import (
 
 	"github.com/zitadel/oidc/v3/pkg/oidc"
 
-	"github.com/CherryHQ/stella/internal/credential"
+	"github.com/limideck/teamforge/internal/credential"
 )
 
 // Default token lifetimes.

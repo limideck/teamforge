@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/skills"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/skills"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // stubSkillAuthorizer is the test double for the Skill write authorizer: it

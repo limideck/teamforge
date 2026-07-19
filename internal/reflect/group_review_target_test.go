@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/memory"
+	"github.com/limideck/teamforge/internal/memory"
 )
 
 // TestUnreviewedTarget_GroupSessionExcluded proves that a durable GroupID keeps

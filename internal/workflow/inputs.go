@@ -5,7 +5,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/CherryHQ/stella/internal/goal"
+	"github.com/limideck/teamforge/internal/goal"
 )
 
 type InputSpec struct {

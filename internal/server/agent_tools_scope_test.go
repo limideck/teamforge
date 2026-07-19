@@ -6,9 +6,9 @@ import (
 	"net/http"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/internal/server"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/internal/server"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 func TestUpdateAgentToolWritesEachScope(t *testing.T) {

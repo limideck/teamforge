@@ -7,9 +7,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/hooks"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/hooks"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 // run executes the agent loop: repeatedly generating assistant responses

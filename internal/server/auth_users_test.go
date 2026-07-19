@@ -8,8 +8,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	appdb "github.com/CherryHQ/stella/internal/db"
+	"github.com/limideck/teamforge/internal/auth"
+	appdb "github.com/limideck/teamforge/internal/db"
 )
 
 func TestListAuthUsers(t *testing.T) {

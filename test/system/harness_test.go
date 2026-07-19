@@ -26,9 +26,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/pgruntime"
-	"github.com/CherryHQ/stella/internal/vault"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/pgruntime"
+	"github.com/limideck/teamforge/internal/vault"
 )
 
 const (

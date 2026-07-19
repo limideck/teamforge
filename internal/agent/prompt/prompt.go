@@ -9,10 +9,10 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	"github.com/CherryHQ/stella/pkg/sandbox"
-	"github.com/CherryHQ/stella/resources"
+	"github.com/limideck/teamforge/internal/memory"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	"github.com/limideck/teamforge/pkg/sandbox"
+	"github.com/limideck/teamforge/resources"
 )
 
 type SectionsBuilder func(ctx context.Context, build pkgplugins.SystemPromptContext) ([]pkgplugins.SystemPromptSection, error)

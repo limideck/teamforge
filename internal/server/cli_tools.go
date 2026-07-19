@@ -3,8 +3,8 @@ package server
 import (
 	"net/http"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	"github.com/CherryHQ/stella/api/types"
+	apiserver "github.com/limideck/teamforge/api/server"
+	"github.com/limideck/teamforge/api/types"
 )
 
 // SearchCliToolRegistry searches the mise tool registry so the UI can add a CLI

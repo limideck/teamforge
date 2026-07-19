@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	oauth "github.com/CherryHQ/stella/internal/connections/oauth"
-	"github.com/CherryHQ/stella/internal/vault"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	oauth "github.com/limideck/teamforge/internal/connections/oauth"
+	"github.com/limideck/teamforge/internal/vault"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 type staticVaultEnv struct {

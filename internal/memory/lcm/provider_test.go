@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/memory/lcm"
-	"github.com/CherryHQ/stella/internal/memory/memorytest"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/memory/lcm"
+	"github.com/limideck/teamforge/internal/memory/memorytest"
 )
 
 func TestConformance(t *testing.T) {

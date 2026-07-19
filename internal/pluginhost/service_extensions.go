@@ -4,9 +4,9 @@ import (
 	"context"
 	"sync"
 
-	"github.com/CherryHQ/stella/internal/skills"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/skills"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // WithNotificationService injects the narrow notification service available to plugins.

@@ -15,7 +15,7 @@ Use these coordinates directly — do not re-resolve or guess:
 
 | Project                                                        | Repo              | Number | Node ID                |
 | -------------------------------------------------------------- | ----------------- | ------ | ---------------------- |
-| [Stella](https://github.com/orgs/CherryHQ/projects/14/views/1) | `CherryHQ/stella` | 14     | `PVT_kwDOCzFCf84BXEej` |
+| [Stella](https://github.com/orgs/CherryHQ/projects/14/views/1) | `limideck/teamforge` | 14     | `PVT_kwDOCzFCf84BXEej` |
 
 ### Project fields (Stella #14)
 
@@ -64,7 +64,7 @@ gh project item-list 14 --owner CherryHQ
 ```bash
 # 1. create the issue. Use a heredoc for the body — a "\n" inside a
 #    double-quoted --body is written literally, not as a newline.
-gh issue create --repo CherryHQ/stella \
+gh issue create --repo limideck/teamforge \
   --title "feat: ..." \
   --milestone "v0.42.0" \
   --body "$(cat <<'EOF'
@@ -139,23 +139,23 @@ gh project item-edit \
 ### View a specific issue
 
 ```bash
-gh issue view <number> --repo CherryHQ/stella
-gh issue view <number> --repo CherryHQ/stella --json state,labels,assignees,milestone,projectItems
+gh issue view <number> --repo limideck/teamforge
+gh issue view <number> --repo limideck/teamforge --json state,labels,assignees,milestone,projectItems
 ```
 
 ### List open issues
 
 ```bash
-gh issue list --repo CherryHQ/stella
-gh issue list --repo CherryHQ/stella --label "bug" --assignee "@me"
+gh issue list --repo limideck/teamforge
+gh issue list --repo limideck/teamforge --label "bug" --assignee "@me"
 ```
 
 ### Update an issue
 
 ```bash
-gh issue edit <number> --repo CherryHQ/stella --add-label "priority:p0"
-gh issue edit <number> --repo CherryHQ/stella --add-assignee vaayne
-gh issue close <number> --repo CherryHQ/stella
+gh issue edit <number> --repo limideck/teamforge --add-label "priority:p0"
+gh issue edit <number> --repo limideck/teamforge --add-assignee vaayne
+gh issue close <number> --repo limideck/teamforge
 ```
 
 ## Issue conventions
@@ -184,7 +184,7 @@ scope what ships in a release:
 
 ```
 Plan:    gh issue edit #123 --milestone v0.42.0
-Track:   gh issue list --repo CherryHQ/stella --milestone v0.42.0
+Track:   gh issue list --repo limideck/teamforge --milestone v0.42.0
 Release: /release → tag + changelog → close milestone
 ```
 
@@ -195,9 +195,9 @@ Release mechanics live in [`release.md`](./release.md).
 When creating an issue, **always ask the user** for:
 
 1. **Title and description** — draft from context if available, confirm before creating.
-2. **Milestone** — list open milestones (`gh api repos/CherryHQ/stella/milestones --jq '.[].title'`)
+2. **Milestone** — list open milestones (`gh api repos/limideck/teamforge/milestones --jq '.[].title'`)
    and ask which one to assign. If the list is empty or none fit, ask whether to
-   create one (`gh api repos/CherryHQ/stella/milestones -f title=vX.Y.Z`) or skip
+   create one (`gh api repos/limideck/teamforge/milestones -f title=vX.Y.Z`) or skip
    (allow "none" for un-scoped work).
 3. **Status** — default Backlog; ask if it should be Todo or In Progress.
 4. **Week** — ask if it should be tagged to the current week.

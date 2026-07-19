@@ -3,7 +3,7 @@ package reflect
 import (
 	"testing"
 
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 func TestValidateSkillReconciliationPlanAcceptsCreateAndPatch(t *testing.T) {

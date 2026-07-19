@@ -4,10 +4,10 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/CherryHQ/stella/pkg/channel"
-	"github.com/CherryHQ/stella/pkg/hooks"
-	"github.com/CherryHQ/stella/pkg/providers"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/pkg/channel"
+	"github.com/limideck/teamforge/pkg/hooks"
+	"github.com/limideck/teamforge/pkg/providers"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 // ToolSpec declares a tool capability owned by a plugin.

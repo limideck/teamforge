@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/CherryHQ/stella/internal/observability"
+	"github.com/limideck/teamforge/internal/observability"
 )
 
 // redirectRoot sends unauthenticated users to /login, admins to /providers,

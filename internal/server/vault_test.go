@@ -8,13 +8,13 @@ import (
 
 	"filippo.io/age"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/email"
-	"github.com/CherryHQ/stella/internal/server"
-	storepkg "github.com/CherryHQ/stella/internal/store"
-	"github.com/CherryHQ/stella/internal/vault"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/email"
+	"github.com/limideck/teamforge/internal/server"
+	storepkg "github.com/limideck/teamforge/internal/store"
+	"github.com/limideck/teamforge/internal/vault"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // oidcVaultDB wraps OIDCStore.GetVaultUser with sqlc.Queries for vault entry operations.

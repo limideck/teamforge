@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/config"
-	oauth "github.com/CherryHQ/stella/internal/connections/oauth"
-	"github.com/CherryHQ/stella/internal/vault"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
+	"github.com/limideck/teamforge/internal/config"
+	oauth "github.com/limideck/teamforge/internal/connections/oauth"
+	"github.com/limideck/teamforge/internal/vault"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // stubVaultLoader is a test-only VaultEnvLoader that returns a fixed map.

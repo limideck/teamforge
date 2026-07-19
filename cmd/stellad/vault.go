@@ -5,7 +5,7 @@ import (
 
 	ucli "github.com/urfave/cli/v2"
 
-	"github.com/CherryHQ/stella/internal/vault"
+	"github.com/limideck/teamforge/internal/vault"
 )
 
 func vaultCommand() *ucli.Command {

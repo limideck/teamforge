@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // sessionQueue enforces a per-session FIFO execution order for incoming

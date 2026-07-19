@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/auth"
+	"github.com/limideck/teamforge/internal/auth"
 )
 
 func TestOAuthProviderFeishuLoginAndCallback(t *testing.T) {

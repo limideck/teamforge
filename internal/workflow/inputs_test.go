@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/goal"
+	"github.com/limideck/teamforge/internal/goal"
 )
 
 func TestResolveInputsAndSubstitution(t *testing.T) {

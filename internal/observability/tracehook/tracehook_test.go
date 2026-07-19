@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/hooks"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/hooks"
 )
 
 func TestSessionKey(t *testing.T) {

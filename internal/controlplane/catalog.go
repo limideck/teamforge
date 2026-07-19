@@ -4,8 +4,8 @@ import (
 	"context"
 	"sort"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 // Non-admin catalog reads.

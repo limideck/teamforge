@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 func (r candidateLineReviewer) discoverKnowledgeRelations(ctx context.Context, bundle knowledgeRelatedBundle) ([]knowledgeRelatedSelection, error) {

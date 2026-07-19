@@ -5,9 +5,9 @@ import (
 	"errors"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/ai"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	"github.com/CherryHQ/stella/pkg/hooks"
+	"github.com/limideck/teamforge/pkg/ai"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	"github.com/limideck/teamforge/pkg/hooks"
 )
 
 // toolCallbacks emits progress events around tool execution.

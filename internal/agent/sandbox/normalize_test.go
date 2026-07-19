@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 func TestFormatToolDuration(t *testing.T) {

@@ -159,7 +159,7 @@ socket）。
   > 用户**密钥与 token 的主密钥——以及 `STELLA_DATABASE_URL`。`secretKeyRef` 和
   > `extraEnv` 防护都挡不住这条路径。只有当每个能驱动 agent 的用户都完全可信时
   > （例如单运维者的私有部署）才用 `none`，绝不要用于多用户或公开部署。加固 `none`
-  > 后端本身的工作追踪在 [#705](https://github.com/CherryHQ/stella/issues/705)。
+  > 后端本身的工作追踪在 [#705](https://github.com/limideck/teamforge/issues/705)。
 
   正因如此，`none` 还要求 `sandbox.allowUnsafeHostExecution=true` 才能渲染。这种模式
   下 chart 仍会为容器 drop 所有 Linux capability 并禁止提权，但这并不能恢复密钥暴露

@@ -4,9 +4,9 @@ import (
 	"errors"
 	"net/http"
 
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/credential"
-	"github.com/CherryHQ/stella/internal/oidc"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/credential"
+	"github.com/limideck/teamforge/internal/oidc"
 )
 
 // OAuth2 client-management and authorized-apps API (issue #613). These are

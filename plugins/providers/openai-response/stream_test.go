@@ -5,7 +5,7 @@ import (
 
 	"github.com/openai/openai-go/responses"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 func newItemToCall() map[string]string { return make(map[string]string) }

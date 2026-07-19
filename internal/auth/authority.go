@@ -3,7 +3,7 @@ package auth
 import (
 	"fmt"
 
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 // Migration adapter: auth.Subject -> authz.Authority.

@@ -13,11 +13,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/internal/agent/sandbox"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/config"
-	sharepkg "github.com/CherryHQ/stella/internal/share"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/internal/agent/sandbox"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/config"
+	sharepkg "github.com/limideck/teamforge/internal/share"
 )
 
 var (

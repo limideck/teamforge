@@ -9,8 +9,8 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/internal/credential"
-	sqlc "github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/credential"
+	sqlc "github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // PostgresStore adapts the sqlc queries to both credential.OAuthAccessStore (the

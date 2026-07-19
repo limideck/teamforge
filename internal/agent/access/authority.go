@@ -1,6 +1,6 @@
 package access
 
-import "github.com/CherryHQ/stella/internal/authz"
+import "github.com/limideck/teamforge/internal/authz"
 
 // WorkerAgentAuthority reconstructs the sole authority shape permitted for a
 // persisted user-owned worker: its durable owner and exact executor agent.

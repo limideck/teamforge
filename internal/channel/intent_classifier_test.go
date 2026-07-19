@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/pkg/ai"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	"github.com/CherryHQ/stella/pkg/providers"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/pkg/ai"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	"github.com/limideck/teamforge/pkg/providers"
 )
 
 func TestClassifyCandidateText(t *testing.T) {

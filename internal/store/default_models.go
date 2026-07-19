@@ -1,6 +1,6 @@
 package store
 
-import "github.com/CherryHQ/stella/internal/config"
+import "github.com/limideck/teamforge/internal/config"
 
 const (
 	defaultAnthropicModelID      = "claude-sonnet-4-6"

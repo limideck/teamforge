@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"github.com/CherryHQ/stella/internal/pgruntime"
+	"github.com/limideck/teamforge/internal/pgruntime"
 )
 
 const (

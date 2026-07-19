@@ -5,13 +5,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	agentruntime "github.com/CherryHQ/stella/internal/agent/runtime"
-	"github.com/CherryHQ/stella/internal/agent/session"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/memory/memorytest"
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/internal/agent"
+	agentruntime "github.com/limideck/teamforge/internal/agent/runtime"
+	"github.com/limideck/teamforge/internal/agent/session"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/memory/memorytest"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 // --- fake runner for service tests ------------------------------------------

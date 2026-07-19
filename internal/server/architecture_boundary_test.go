@@ -225,7 +225,7 @@ func TestNoNewServerWiringSetters(t *testing.T) {
 // ---------------------------------------------------------------------------
 
 const (
-	serverSQLCImportPath    = "github.com/CherryHQ/stella/pkg/db/sqlc"
+	serverSQLCImportPath    = "github.com/limideck/teamforge/pkg/db/sqlc"
 	serverPgxpoolImportPath = "github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -274,14 +274,14 @@ var (
 )
 
 var broadTypeMarkers = map[string]map[string]string{
-	"github.com/CherryHQ/stella/internal/auth": {
+	"github.com/limideck/teamforge/internal/auth": {
 		"AuthStore": "auth.AuthStore", "UserStore": "auth.UserStore",
 		"SessionStore": "auth.SessionStore", "CredentialStore": "auth.CredentialStore",
 		"LoginIdentityStore": "auth.LoginIdentityStore", "ChannelIdentityStore": "auth.ChannelIdentityStore",
 	},
-	"github.com/CherryHQ/stella/internal/blob":   {"Store": "blob.Store"},
-	"github.com/CherryHQ/stella/internal/config": {"Store": "config.Store"},
-	"github.com/CherryHQ/stella/internal/memory": {
+	"github.com/limideck/teamforge/internal/blob":   {"Store": "blob.Store"},
+	"github.com/limideck/teamforge/internal/config": {"Store": "config.Store"},
+	"github.com/limideck/teamforge/internal/memory": {
 		"Provider": "memory.Provider", "SessionManager": "memory.SessionManager",
 	},
 	serverPgxpoolImportPath: {"Pool": "pgxpool.Pool"},
@@ -724,7 +724,7 @@ func (s *Server) Shadow() { func(s struct{ q int }) { _ = s.q }(struct{ q int }{
 		t.Fatalf("Server reference alias escaped inventory: %#v", aliases)
 	}
 	nested := parseFixture("nested.go", `package server
-import ( cfg "github.com/CherryHQ/stella/internal/config"; sq "github.com/CherryHQ/stella/pkg/db/sqlc" )
+import ( cfg "github.com/limideck/teamforge/internal/config"; sq "github.com/limideck/teamforge/pkg/db/sqlc" )
 type rawQueries = sq.Queries
 type serverAlias = Server
 type serverDefinition Server
@@ -745,7 +745,7 @@ func helperWithWrapper(s *serverWrapper) { _ = s.q.ListProjects }
 		t.Fatalf("Server/broad-persistence type indirection escaped inventory: %#v", indirections)
 	}
 	dtoOnly := parseFixture("dto.go", `package server
-import sq "github.com/CherryHQ/stella/pkg/db/sqlc"
+import sq "github.com/limideck/teamforge/pkg/db/sqlc"
 func Encode(row sq.Goal) {}
 `)
 	imports := serverPersistenceImportInventory([]serverFile{dtoOnly})
@@ -756,7 +756,7 @@ func Encode(row sq.Goal) {}
 		t.Fatalf("DTO-only sqlc import was misclassified as Server query authority: %#v", uses)
 	}
 	dotImport := parseFixture("dot.go", `package server
-import . "github.com/CherryHQ/stella/pkg/db/sqlc"
+import . "github.com/limideck/teamforge/pkg/db/sqlc"
 `)
 	if imports := serverPersistenceDotImportInventory([]serverFile{dotImport}); !imports["dot.go:"+serverSQLCImportPath] {
 		t.Fatalf("dot import escaped inventory: %#v", imports)
@@ -794,10 +794,10 @@ func TestWorkspaceHandlersStayTransportOnly(t *testing.T) {
 		"UploadWorkspaceFile":        true,
 	}
 	forbiddenPkgs := map[string]map[string]bool{
-		localImportName(sessions.file, "github.com/CherryHQ/stella/internal/agent"):         {"SetupUserWorkspace": true},
-		localImportName(sessions.file, "github.com/CherryHQ/stella/internal/agent/sandbox"): {"UserDataViewFor": true, "WorkspaceViewFor": true},
-		localImportName(sessions.file, "github.com/CherryHQ/stella/internal/config"):        {"StellaHome": true, "Store": true},
-		localImportName(sessions.file, "github.com/CherryHQ/stella/internal/share"):         {"SafePath": true},
+		localImportName(sessions.file, "github.com/limideck/teamforge/internal/agent"):         {"SetupUserWorkspace": true},
+		localImportName(sessions.file, "github.com/limideck/teamforge/internal/agent/sandbox"): {"UserDataViewFor": true, "WorkspaceViewFor": true},
+		localImportName(sessions.file, "github.com/limideck/teamforge/internal/config"):        {"StellaHome": true, "Store": true},
+		localImportName(sessions.file, "github.com/limideck/teamforge/internal/share"):         {"SafePath": true},
 		"os":       {"Stat": true, "ReadFile": true, "MkdirAll": true, "Remove": true, "RemoveAll": true, "Rename": true, "WriteFile": true},
 		"filepath": {"WalkDir": true, "Join": true, "Rel": true, "ToSlash": true, "Base": true, "Ext": true, "Clean": true},
 	}
@@ -888,10 +888,10 @@ func TestSessionTransportHasNoBroadDomainCapabilities(t *testing.T) {
 		t.Fatal("sessions.go not found")
 	}
 	forbiddenImports := map[string]bool{
-		"github.com/CherryHQ/stella/pkg/db/sqlc":     true,
-		"github.com/CherryHQ/stella/internal/memory": true,
-		"github.com/CherryHQ/stella/internal/config": true,
-		"github.com/CherryHQ/stella/internal/asset":  true,
+		"github.com/limideck/teamforge/pkg/db/sqlc":     true,
+		"github.com/limideck/teamforge/internal/memory": true,
+		"github.com/limideck/teamforge/internal/config": true,
+		"github.com/limideck/teamforge/internal/asset":  true,
 	}
 	for _, imp := range sessions.file.Imports {
 		path := strings.Trim(imp.Path.Value, "`\"")
@@ -938,7 +938,7 @@ func TestSendAndStreamHandlersStayTransportOnly(t *testing.T) {
 	}
 
 	handlers := map[string]bool{"SendSessionMessage": true, "StreamSessionEvents": true}
-	memoryName := localImportName(sessions.file, "github.com/CherryHQ/stella/internal/memory")
+	memoryName := localImportName(sessions.file, "github.com/limideck/teamforge/internal/memory")
 	for _, decl := range sessions.file.Decls {
 		fd, ok := decl.(*ast.FuncDecl)
 		if !ok || !handlers[fd.Name.Name] {
@@ -986,12 +986,12 @@ func TestSystemPromptHandlerStaysTransportOnly(t *testing.T) {
 	}
 
 	forbiddenImports := map[string]map[string]bool{
-		localImportName(sessions.file, "github.com/CherryHQ/stella/internal/agent"):        {"SetupUserWorkspace": true},
-		localImportName(sessions.file, "github.com/CherryHQ/stella/internal/agent/prompt"): {"BuildSystemPromptFromDB": true},
-		localImportName(sessions.file, "github.com/CherryHQ/stella/internal/config"):       {"StellaHome": true, "Agent": true, "Store": true},
-		localImportName(sessions.file, "github.com/CherryHQ/stella/internal/memory"):       {"SessionManager": true},
-		localImportName(sessions.file, "github.com/CherryHQ/stella/internal/pluginhost"):   {"NewSkillStoreAdapter": true},
-		localImportName(sessions.file, "github.com/CherryHQ/stella/internal/skills"):       {"BuildPromptSection": true},
+		localImportName(sessions.file, "github.com/limideck/teamforge/internal/agent"):        {"SetupUserWorkspace": true},
+		localImportName(sessions.file, "github.com/limideck/teamforge/internal/agent/prompt"): {"BuildSystemPromptFromDB": true},
+		localImportName(sessions.file, "github.com/limideck/teamforge/internal/config"):       {"StellaHome": true, "Agent": true, "Store": true},
+		localImportName(sessions.file, "github.com/limideck/teamforge/internal/memory"):       {"SessionManager": true},
+		localImportName(sessions.file, "github.com/limideck/teamforge/internal/pluginhost"):   {"NewSkillStoreAdapter": true},
+		localImportName(sessions.file, "github.com/limideck/teamforge/internal/skills"):       {"BuildPromptSection": true},
 		"os": {"UserHomeDir": true},
 	}
 	delete(forbiddenImports, "")
@@ -1030,7 +1030,7 @@ func TestSystemPromptHandlerStaysTransportOnly(t *testing.T) {
 // frozen per (file, plugin import path).
 // ---------------------------------------------------------------------------
 
-const pluginImplPrefix = "github.com/CherryHQ/stella/plugins/"
+const pluginImplPrefix = "github.com/limideck/teamforge/plugins/"
 
 // serverPluginImportAllowlist is empty: issue #712 Item 4 removed every
 // internal/server import of a platform plugin implementation. The webhook config

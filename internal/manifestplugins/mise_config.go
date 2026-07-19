@@ -12,7 +12,7 @@ import (
 
 	"github.com/pelletier/go-toml/v2"
 
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // builtinScope is the scope name for the global base config.

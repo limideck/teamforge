@@ -13,8 +13,8 @@ package greet
 import (
     "context"
 
-    pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-    "github.com/CherryHQ/stella/pkg/tools"
+    pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+    "github.com/limideck/teamforge/pkg/tools"
 )
 
 const PluginID = "tool/greet"

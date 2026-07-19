@@ -6,10 +6,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/agent"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/providers"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/pkg/agent"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/providers"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 const (

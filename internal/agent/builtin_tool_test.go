@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 type namedTool string

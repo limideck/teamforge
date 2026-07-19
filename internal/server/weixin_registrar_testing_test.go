@@ -1,7 +1,7 @@
 package server
 
 import (
-	weixin "github.com/CherryHQ/stella/plugins/channels/weixin"
+	weixin "github.com/limideck/teamforge/plugins/channels/weixin"
 )
 
 // weixinTestEndpoint is the iLink base URL the test registrar dials. Tests point

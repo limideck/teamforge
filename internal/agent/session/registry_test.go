@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/memory"
+	"github.com/limideck/teamforge/internal/memory"
 )
 
 // fakeStore is an in-memory store for tests.

@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/pluginstate"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/pluginstate"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 func TestMain(m *testing.M) { dbtest.Main(m) }

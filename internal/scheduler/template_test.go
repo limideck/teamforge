@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 // ---------------------------------------------------------------------------

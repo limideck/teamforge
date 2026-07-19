@@ -11,8 +11,8 @@ import (
 
 	ucli "github.com/urfave/cli/v2"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/pgruntime"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/pgruntime"
 )
 
 func postgresCommand() *ucli.Command {

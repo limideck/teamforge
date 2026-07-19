@@ -8,7 +8,7 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	sqlc "github.com/CherryHQ/stella/pkg/db/sqlc"
+	sqlc "github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // AgentActivityStore is the conversation-activity read model backing the Agent

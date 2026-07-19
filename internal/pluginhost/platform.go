@@ -4,8 +4,8 @@ import (
 	"context"
 	"log/slog"
 
-	"github.com/CherryHQ/stella/internal/skills"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/skills"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // skillStoreAdapter adapts internal/skills.Store to the plugin-facing skill API.

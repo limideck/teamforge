@@ -8,8 +8,8 @@ import (
 	"context"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/renderrefs"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/renderrefs"
 )
 
 // Platform identifiers for each messaging channel.

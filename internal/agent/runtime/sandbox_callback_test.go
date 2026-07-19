@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/agent/session"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/sandbox"
+	"github.com/limideck/teamforge/internal/agent/session"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/sandbox"
 )
 
 type sandboxRunner struct {

@@ -11,9 +11,9 @@ import (
 
 	"github.com/google/uuid"
 
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/memory"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/memory"
 )
 
 // offsetToken mirrors the server's opaque page-token encoding.

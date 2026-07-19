@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 type bashSecretSession struct {

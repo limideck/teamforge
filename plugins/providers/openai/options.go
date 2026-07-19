@@ -5,7 +5,7 @@ import (
 	"github.com/openai/openai-go/packages/param"
 	"github.com/openai/openai-go/shared"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 func buildParams(model ai.Model, ctx ai.Context, opts ai.StreamOptions) sdk.ChatCompletionNewParams {

@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/memory/lcm"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/memory/lcm"
 )
 
 func TestProviderChangelogPageProjectsIdentityReplacementAcrossKeysetPages(t *testing.T) {

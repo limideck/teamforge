@@ -7,18 +7,18 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/config"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	lcmmemory "github.com/CherryHQ/stella/internal/memory/lcm"
-	"github.com/CherryHQ/stella/internal/notify"
-	"github.com/CherryHQ/stella/internal/pluginhost"
-	cfgstore "github.com/CherryHQ/stella/internal/store"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	weixinplugin "github.com/CherryHQ/stella/plugins/channels/weixin"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/config"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	lcmmemory "github.com/limideck/teamforge/internal/memory/lcm"
+	"github.com/limideck/teamforge/internal/notify"
+	"github.com/limideck/teamforge/internal/pluginhost"
+	cfgstore "github.com/limideck/teamforge/internal/store"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	weixinplugin "github.com/limideck/teamforge/plugins/channels/weixin"
 )
 
 type weixinNoopChannel struct{}

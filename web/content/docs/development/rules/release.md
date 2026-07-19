@@ -42,12 +42,12 @@ GoReleaser auto-detects pre-release suffixes (`-rc.1`, `-beta.1`).
 
    ```bash
    # warn about any issue still open in the milestone before tagging
-   gh issue list --repo CherryHQ/stella --milestone vX.Y.Z --state open
+   gh issue list --repo limideck/teamforge --milestone vX.Y.Z --state open
 
    # label every issue in the milestone with release:vX.Y.Z (--add-label is idempotent)
-   gh issue list --repo CherryHQ/stella --milestone vX.Y.Z --state all \
+   gh issue list --repo limideck/teamforge --milestone vX.Y.Z --state all \
      --json number --jq '.[].number' \
-   | xargs -I{} gh issue edit {} --repo CherryHQ/stella --add-label "release:vX.Y.Z"
+   | xargs -I{} gh issue edit {} --repo limideck/teamforge --add-label "release:vX.Y.Z"
    ```
 
    Filter the project board by the `release:vX.Y.Z` label to confirm the release scope.
@@ -72,8 +72,8 @@ Apply to both changelog files:
 1. Rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD`
 2. Add fresh `[Unreleased]` section above
 3. Categorize: `✨ Features`, `🐛 Bug Fixes`, `♻️ Refactoring`, `📝 Documentation`, `📦 Dependencies`
-4. Link PRs: `([#123](https://github.com/CherryHQ/stella/pull/123))`
-5. Append: `**Full Changelog**: [vPREV...vX.Y.Z](https://github.com/CherryHQ/stella/compare/vPREV...vX.Y.Z)`
+4. Link PRs: `([#123](https://github.com/limideck/teamforge/pull/123))`
+5. Append: `**Full Changelog**: [vPREV...vX.Y.Z](https://github.com/limideck/teamforge/compare/vPREV...vX.Y.Z)`
 
 ## Validate and Test
 

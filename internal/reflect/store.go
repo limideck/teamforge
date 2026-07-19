@@ -3,7 +3,7 @@ package reflect
 import (
 	"context"
 
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 // Store is the read-only subset of config.Store reflect needs to run a

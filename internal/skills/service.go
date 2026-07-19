@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // Service provides unified skill resolution across all 4 levels

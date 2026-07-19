@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 // --- test helpers ---

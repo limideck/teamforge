@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/authz"
-	sharepkg "github.com/CherryHQ/stella/internal/share"
+	apiserver "github.com/limideck/teamforge/api/server"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/authz"
+	sharepkg "github.com/limideck/teamforge/internal/share"
 )
 
 func (s *Server) ListShares(w http.ResponseWriter, r *http.Request, params apiserver.ListSharesParams) {

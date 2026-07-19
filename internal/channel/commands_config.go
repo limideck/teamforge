@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/CherryHQ/stella/internal/vault"
+	"github.com/limideck/teamforge/internal/vault"
 )
 
 // handleConfig processes the /config KEY VALUE command. It is the only

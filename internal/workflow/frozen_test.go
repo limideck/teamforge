@@ -3,7 +3,7 @@ package workflow
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/goal"
+	"github.com/limideck/teamforge/internal/goal"
 )
 
 func TestFrozenPlanValidateFullyFrozenHash(t *testing.T) {

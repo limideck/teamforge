@@ -10,10 +10,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/auth/oidc/local"
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/server"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/auth/oidc/local"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/server"
 )
 
 // --- Integration tests: cross-cutting auth & lifecycle flows ---

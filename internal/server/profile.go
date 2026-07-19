@@ -4,9 +4,9 @@ import (
 	"net/http"
 	"strings"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	"github.com/CherryHQ/stella/internal/memory"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	apiserver "github.com/limideck/teamforge/api/server"
+	"github.com/limideck/teamforge/internal/memory"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // ListProfileIdentities handles GET /api/users/me/identities.

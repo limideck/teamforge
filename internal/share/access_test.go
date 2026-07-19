@@ -7,13 +7,13 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/memory/memorytest"
-	"github.com/CherryHQ/stella/internal/recally"
-	sharepkg "github.com/CherryHQ/stella/internal/share"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/memory/memorytest"
+	"github.com/limideck/teamforge/internal/recally"
+	sharepkg "github.com/limideck/teamforge/internal/share"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // saveArticle stores a recally article for userID and returns its id.

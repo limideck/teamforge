@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/db/dbtest"
 )
 
 func TestMain(m *testing.M) { dbtest.Main(m) }

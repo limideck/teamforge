@@ -1,8 +1,8 @@
 package sandbox
 
 import (
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
-	pkgtools "github.com/CherryHQ/stella/pkg/tools"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
+	pkgtools "github.com/limideck/teamforge/pkg/tools"
 )
 
 // NewTools returns the four standard sandbox-backed tools (bash, read, write, edit).

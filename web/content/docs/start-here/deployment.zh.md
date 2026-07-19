@@ -14,7 +14,7 @@ brew install CherryHQ/tap/stella
 
 ### Linux 软件包（.deb / .rpm）
 
-预构建的安装包可在 [Releases](https://github.com/CherryHQ/stella/releases) 页面获取。`bubblewrap` 已声明为依赖项，会自动安装。
+预构建的安装包可在 [Releases](https://github.com/limideck/teamforge/releases) 页面获取。`bubblewrap` 已声明为依赖项，会自动安装。
 
 ```bash
 # Debian / Ubuntu
@@ -28,11 +28,11 @@ sudo dnf install ./stella_*_linux_amd64.rpm
 
 ### 二进制文件
 
-从 [GitHub Releases](https://github.com/CherryHQ/stella/releases) 下载适用于 linux、macOS 或 Windows（amd64/arm64）的预编译二进制文件，然后将其放置在 `$PATH` 中。
+从 [GitHub Releases](https://github.com/limideck/teamforge/releases) 下载适用于 linux、macOS 或 Windows（amd64/arm64）的预编译二进制文件，然后将其放置在 `$PATH` 中。
 
 ```bash
 # 示例：Linux amd64
-curl -LO https://github.com/CherryHQ/stella/releases/latest/download/stella_linux_amd64.tar.gz
+curl -LO https://github.com/limideck/teamforge/releases/latest/download/stella_linux_amd64.tar.gz
 tar xzf stella_linux_amd64.tar.gz
 chmod +x stellad
 sudo mv stellad /usr/local/bin/
@@ -41,9 +41,9 @@ sudo mv stellad /usr/local/bin/
 ### Go
 
 ```bash
-go install github.com/CherryHQ/stella/cmd/stellad@latest
+go install github.com/limideck/teamforge/cmd/stellad@latest
 # 或
-git clone https://github.com/CherryHQ/stella.git
+git clone https://github.com/limideck/teamforge.git
 cd stella && go build -o dist/bin/stellad ./cmd/stellad/
 ```
 

@@ -4,12 +4,12 @@ import (
 	"context"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/config"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	feishuplugin "github.com/CherryHQ/stella/plugins/channels/feishu"
-	qqplugin "github.com/CherryHQ/stella/plugins/channels/qq"
-	weixinplugin "github.com/CherryHQ/stella/plugins/channels/weixin"
+	"github.com/limideck/teamforge/internal/config"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	feishuplugin "github.com/limideck/teamforge/plugins/channels/feishu"
+	qqplugin "github.com/limideck/teamforge/plugins/channels/qq"
+	weixinplugin "github.com/limideck/teamforge/plugins/channels/weixin"
 )
 
 func TestRegisterMetadataPanicsOnDuplicate(t *testing.T) {

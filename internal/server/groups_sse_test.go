@@ -14,17 +14,17 @@ import (
 
 	"github.com/google/uuid"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	apitypes "github.com/CherryHQ/stella/api/types"
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/channel"
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/eventlog"
-	cfgstore "github.com/CherryHQ/stella/internal/store"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	apiserver "github.com/limideck/teamforge/api/server"
+	apitypes "github.com/limideck/teamforge/api/types"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/channel"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/eventlog"
+	cfgstore "github.com/limideck/teamforge/internal/store"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // fakeGroupRunner counts synchronous dispatches so the SSE tests can prove the

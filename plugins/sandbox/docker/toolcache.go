@@ -21,8 +21,8 @@ import (
 	"github.com/pelletier/go-toml/v2"
 	"golang.org/x/sync/singleflight"
 
-	"github.com/CherryHQ/stella/internal/manifestplugins"
-	"github.com/CherryHQ/stella/plugins/sandbox/docker/dockerclient"
+	"github.com/limideck/teamforge/internal/manifestplugins"
+	"github.com/limideck/teamforge/plugins/sandbox/docker/dockerclient"
 )
 
 const (

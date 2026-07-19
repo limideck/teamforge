@@ -8,7 +8,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/db/dbtest"
 )
 
 // recally_*.user_id columns are PG uuid, so test users need valid uuids.

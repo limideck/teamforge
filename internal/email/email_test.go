@@ -5,7 +5,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/email"
+	"github.com/limideck/teamforge/internal/email"
 )
 
 func repeat(s string, n int) string {

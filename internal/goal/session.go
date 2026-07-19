@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	"github.com/CherryHQ/stella/internal/agent/session"
+	"github.com/limideck/teamforge/internal/agent"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	"github.com/limideck/teamforge/internal/agent/session"
 )
 
 // RegistrySessionMinter mints a goal's worker (execution) session through

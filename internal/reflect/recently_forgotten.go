@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 const (

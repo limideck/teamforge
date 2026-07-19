@@ -9,8 +9,8 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
 
-	agentsession "github.com/CherryHQ/stella/internal/agent/session"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	agentsession "github.com/limideck/teamforge/internal/agent/session"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 var ErrSummaryNotFound = errors.New("session summary not found")

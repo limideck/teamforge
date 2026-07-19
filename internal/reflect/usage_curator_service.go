@@ -6,8 +6,8 @@ import (
 
 	"go.opentelemetry.io/otel/attribute"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/memory"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 const usageCuratorStateKeyPrefix = "curator_last_success:"

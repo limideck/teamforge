@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/sandbox"
+	"github.com/limideck/teamforge/pkg/sandbox"
 )
 
 type execSession struct {

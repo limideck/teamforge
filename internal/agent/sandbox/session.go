@@ -8,11 +8,11 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/CherryHQ/stella/internal/config"
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
-	dockerplugin "github.com/CherryHQ/stella/plugins/sandbox/docker"
-	localplugin "github.com/CherryHQ/stella/plugins/sandbox/local"
-	noneplugin "github.com/CherryHQ/stella/plugins/sandbox/none"
+	"github.com/limideck/teamforge/internal/config"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
+	dockerplugin "github.com/limideck/teamforge/plugins/sandbox/docker"
+	localplugin "github.com/limideck/teamforge/plugins/sandbox/local"
+	noneplugin "github.com/limideck/teamforge/plugins/sandbox/none"
 )
 
 // SyncSession copies changed files from the session overlay back to the source

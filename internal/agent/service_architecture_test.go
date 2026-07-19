@@ -5,13 +5,13 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	delegatetool "github.com/CherryHQ/stella/internal/agent/delegate"
-	agentruntime "github.com/CherryHQ/stella/internal/agent/runtime"
-	"github.com/CherryHQ/stella/internal/agent/session"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/memory"
+	"github.com/limideck/teamforge/internal/agent"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	delegatetool "github.com/limideck/teamforge/internal/agent/delegate"
+	agentruntime "github.com/limideck/teamforge/internal/agent/runtime"
+	"github.com/limideck/teamforge/internal/agent/session"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/memory"
 )
 
 // TestService_Chat_ResumeOnlyUnknownSessionID verifies that Chat with an unknown

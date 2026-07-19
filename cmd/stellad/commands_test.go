@@ -7,14 +7,14 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/pluginhost"
-	cfgstore "github.com/CherryHQ/stella/internal/store"
-	"github.com/CherryHQ/stella/pkg/ai"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	"github.com/CherryHQ/stella/pkg/providers"
-	"github.com/CherryHQ/stella/resources/binaries"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/pluginhost"
+	cfgstore "github.com/limideck/teamforge/internal/store"
+	"github.com/limideck/teamforge/pkg/ai"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	"github.com/limideck/teamforge/pkg/providers"
+	"github.com/limideck/teamforge/resources/binaries"
 )
 
 func TestMain(m *testing.M) { dbtest.Main(m) }

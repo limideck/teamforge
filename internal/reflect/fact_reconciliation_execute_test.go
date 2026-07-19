@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/memory/memorywrite"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/memory/memorywrite"
 )
 
 func TestExecuteFactReconciliationPlanWritesReflectFactBatch(t *testing.T) {

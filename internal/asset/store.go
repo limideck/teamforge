@@ -34,7 +34,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/blob"
+	"github.com/limideck/teamforge/internal/blob"
 )
 
 var ErrDestinationExists = errors.New("asset destination already exists")

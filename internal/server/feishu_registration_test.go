@@ -8,9 +8,9 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/server"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/server"
 )
 
 func TestBeginFeishuRegistrationProxiesDeviceFlow(t *testing.T) {

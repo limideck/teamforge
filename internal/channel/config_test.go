@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/config"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/internal/config"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 type mockPluginStore struct {

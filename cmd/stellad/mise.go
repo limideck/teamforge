@@ -6,8 +6,8 @@ import (
 
 	ucli "github.com/urfave/cli/v2"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/manifestplugins"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/manifestplugins"
 )
 
 func miseCommand() *ucli.Command {

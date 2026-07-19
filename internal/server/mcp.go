@@ -3,9 +3,9 @@ package server
 import (
 	"net/http"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/mcp"
+	apiserver "github.com/limideck/teamforge/api/server"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/mcp"
 )
 
 // mcpServerResponse converts a domain registration into the API shape. It never

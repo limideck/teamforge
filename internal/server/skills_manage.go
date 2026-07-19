@@ -4,10 +4,10 @@ import (
 	"errors"
 	"net/http"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/skillaccess"
-	"github.com/CherryHQ/stella/internal/skills"
+	apiserver "github.com/limideck/teamforge/api/server"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/skillaccess"
+	"github.com/limideck/teamforge/internal/skills"
 )
 
 // writeConflictOrInternal maps caller-correctable Skill mutations before using

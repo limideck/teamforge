@@ -23,7 +23,7 @@ ARG VERSION=dev
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build \
-    -ldflags="-X github.com/CherryHQ/stella/internal/version.Version=${VERSION}" \
+    -ldflags="-X github.com/limideck/teamforge/internal/version.Version=${VERSION}" \
     -o /out/stellad ./cmd/stellad
 
 FROM debian:13-slim

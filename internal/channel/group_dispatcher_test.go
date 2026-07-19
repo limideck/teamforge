@@ -12,10 +12,10 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	cfgstore "github.com/CherryHQ/stella/internal/store"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	cfgstore "github.com/limideck/teamforge/internal/store"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 type recordingGroupPublisher struct {

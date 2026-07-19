@@ -1,8 +1,8 @@
 package main
 
 import (
-	"github.com/CherryHQ/stella/internal/server"
-	"github.com/CherryHQ/stella/plugins/channels/weixin"
+	"github.com/limideck/teamforge/internal/server"
+	"github.com/limideck/teamforge/plugins/channels/weixin"
 )
 
 // weixinRegistrar adapts the weixin plugin's iLink client to the narrow

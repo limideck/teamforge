@@ -6,8 +6,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/manifestplugins"
-	"github.com/CherryHQ/stella/internal/pluginhost"
+	"github.com/limideck/teamforge/internal/manifestplugins"
+	"github.com/limideck/teamforge/internal/pluginhost"
 )
 
 func TestRequestOriginUsesOriginHeader(t *testing.T) {

@@ -9,8 +9,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/CherryHQ/stella/internal/channel"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/internal/channel"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 type webGroupPublisher struct {

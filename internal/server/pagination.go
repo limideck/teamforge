@@ -8,9 +8,9 @@ import (
 	"math"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	memprofile "github.com/CherryHQ/stella/internal/memory/profile"
-	"github.com/CherryHQ/stella/internal/skills"
+	"github.com/limideck/teamforge/internal/memory"
+	memprofile "github.com/limideck/teamforge/internal/memory/profile"
+	"github.com/limideck/teamforge/internal/skills"
 )
 
 const (

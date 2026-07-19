@@ -7,9 +7,9 @@ import (
 
 	pgvector "github.com/pgvector/pgvector-go"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/memory/lcm"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/memory/lcm"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // fakeQueryEmbedder always embeds a query as the same fixed direction in one

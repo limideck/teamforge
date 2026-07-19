@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/internal/agent"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // HandleCommand processes common bot commands shared across all channels.

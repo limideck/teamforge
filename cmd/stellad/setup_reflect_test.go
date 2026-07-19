@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/reflect"
+	"github.com/limideck/teamforge/internal/reflect"
 )
 
 func TestResolveUsageCuratorSettingsDefaultShadow(t *testing.T) {

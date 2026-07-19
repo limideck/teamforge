@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/internal/memory/memorytest"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/internal/memory/memorytest"
 )
 
 // snapshotSpy records every AdvanceSessionSnapshot call so tests can assert which

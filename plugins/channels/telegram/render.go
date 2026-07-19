@@ -9,7 +9,7 @@ import (
 	"github.com/yuin/goldmark/parser"
 	tele "gopkg.in/telebot.v4"
 
-	"github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/pkg/channel"
 )
 
 // goldmarkMD is the interface satisfied by the goldmark Markdown converter.

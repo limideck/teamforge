@@ -7,9 +7,9 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/auth/oidc/local"
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/auth/oidc/local"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 // SetupParams contains dependencies for OIDC setup.

@@ -6,9 +6,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/embedding"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/embedding"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // fakeEmbedder returns a fixed vector per input in a fixed space, counting calls

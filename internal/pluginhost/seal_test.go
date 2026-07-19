@@ -8,8 +8,8 @@ package pluginhost
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/manifestplugins"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/manifestplugins"
 )
 
 func TestSealFreezesStaticRegistrationsButKeepsDynamic(t *testing.T) {

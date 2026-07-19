@@ -10,7 +10,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/auth"
+	"github.com/limideck/teamforge/internal/auth"
 )
 
 const (

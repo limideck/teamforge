@@ -3,7 +3,7 @@ package store_test
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 func TestManifestPluginOverrideRoundtrip(t *testing.T) {

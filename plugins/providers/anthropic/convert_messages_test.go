@@ -3,7 +3,7 @@ package anthropic
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 func TestConvertMessagesEmpty(t *testing.T) {

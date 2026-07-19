@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"runtime"
 
-	"github.com/CherryHQ/stella/internal/config"
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
+	"github.com/limideck/teamforge/internal/config"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // SkillView describes how host skill roots map to the model-visible paths the

@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/config"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/config"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // runtimeKey identifies a managed runtime instance.

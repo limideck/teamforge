@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/auth"
+	"github.com/limideck/teamforge/internal/auth"
 )
 
 type OAuthProvider struct {

@@ -8,8 +8,8 @@ import (
 
 	tele "gopkg.in/telebot.v4"
 
-	internalchannel "github.com/CherryHQ/stella/internal/channel"
-	"github.com/CherryHQ/stella/pkg/channel"
+	internalchannel "github.com/limideck/teamforge/internal/channel"
+	"github.com/limideck/teamforge/pkg/channel"
 )
 
 func (b *Bot) Publish(ctx context.Context, req internalchannel.GroupPublishRequest) error {

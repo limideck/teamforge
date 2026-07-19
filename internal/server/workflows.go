@@ -8,10 +8,10 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/goal"
-	workflowpkg "github.com/CherryHQ/stella/internal/workflow"
+	apiserver "github.com/limideck/teamforge/api/server"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/goal"
+	workflowpkg "github.com/limideck/teamforge/internal/workflow"
 )
 
 func (s *Server) workflowsReady() bool { return s.workflowSvc != nil }

@@ -10,7 +10,7 @@ import (
 
 	tele "gopkg.in/telebot.v4"
 
-	"github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/pkg/channel"
 )
 
 // streamEditInterval controls how often we edit the message during streaming.

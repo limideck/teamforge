@@ -3,7 +3,7 @@ package plugins
 import (
 	"context"
 
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // Notifier exposes user-visible notification delivery through the host.

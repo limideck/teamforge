@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	sandboxpkg "github.com/CherryHQ/stella/pkg/sandbox"
-	"github.com/CherryHQ/stella/plugins/sandbox/docker/dockerclient"
+	sandboxpkg "github.com/limideck/teamforge/pkg/sandbox"
+	"github.com/limideck/teamforge/plugins/sandbox/docker/dockerclient"
 )
 
 // TestToContainerPath verifies host→container path translation.

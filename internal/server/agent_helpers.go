@@ -4,8 +4,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/CherryHQ/stella/internal/agent/prompt"
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/agent/prompt"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 // slugify converts a name to a URL-safe agent ID.

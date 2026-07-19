@@ -3,9 +3,9 @@ package controlplane
 import (
 	"context"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/connections"
-	"github.com/CherryHQ/stella/internal/manifestplugins"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/connections"
+	"github.com/limideck/teamforge/internal/manifestplugins"
 )
 
 // EmbeddingUpdate carries a validated embedding-settings write. APIKey is nil to

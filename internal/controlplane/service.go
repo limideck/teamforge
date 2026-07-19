@@ -19,10 +19,10 @@ import (
 	"errors"
 	"log/slog"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/connections"
-	"github.com/CherryHQ/stella/internal/pluginhost"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/connections"
+	"github.com/limideck/teamforge/internal/pluginhost"
 )
 
 // Service owns the control-plane resources: the persistence and runtime handles a

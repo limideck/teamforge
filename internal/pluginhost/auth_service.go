@@ -3,8 +3,8 @@ package pluginhost
 import (
 	"context"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/auth"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 type pluginAuthStore interface {

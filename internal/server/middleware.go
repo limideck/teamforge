@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/auth"
-	"github.com/CherryHQ/stella/internal/credential"
+	"github.com/limideck/teamforge/internal/auth"
+	"github.com/limideck/teamforge/internal/credential"
 )
 
 // contextKey is used for storing auth info in request context.

@@ -3,7 +3,7 @@ package webhook
 import (
 	"fmt"
 
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // DecodeConfig parses the persisted webhook channel config.

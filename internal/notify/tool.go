@@ -4,10 +4,10 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	pkgtools "github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/internal/authz"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	pkgtools "github.com/limideck/teamforge/pkg/tools"
 )
 
 // NewTool creates a notify tool with the given notifier service.

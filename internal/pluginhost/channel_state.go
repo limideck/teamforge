@@ -3,8 +3,8 @@ package pluginhost
 import (
 	"context"
 
-	"github.com/CherryHQ/stella/internal/config"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/config"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 func (h *Host) ListChannels(ctx context.Context) ([]config.Channel, error) {

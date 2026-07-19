@@ -11,12 +11,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/internal/agent/agenterr"
-	"github.com/CherryHQ/stella/internal/channel"
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/credential"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/internal/agent/agenterr"
+	"github.com/limideck/teamforge/internal/channel"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/credential"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // --- in-memory PATStore (only the methods Resolve/CreatePAT touch matter) ---

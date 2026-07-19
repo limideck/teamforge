@@ -10,10 +10,10 @@ import (
 	"regexp"
 	"strings"
 
-	oauth "github.com/CherryHQ/stella/internal/connections/oauth"
-	"github.com/CherryHQ/stella/internal/manifestplugins"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
+	oauth "github.com/limideck/teamforge/internal/connections/oauth"
+	"github.com/limideck/teamforge/internal/manifestplugins"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 func runnerFilesystemPolicy(paths Paths, cfg Config) pkgsandbox.FilesystemPolicy {

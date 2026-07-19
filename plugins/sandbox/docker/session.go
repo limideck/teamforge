@@ -16,8 +16,8 @@ import (
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/trace"
 
-	sandboxpkg "github.com/CherryHQ/stella/pkg/sandbox"
-	"github.com/CherryHQ/stella/plugins/sandbox/docker/dockerclient"
+	sandboxpkg "github.com/limideck/teamforge/pkg/sandbox"
+	"github.com/limideck/teamforge/plugins/sandbox/docker/dockerclient"
 )
 
 // workspaceMount is the agent's per-agent workspace root inside the container —

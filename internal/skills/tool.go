@@ -13,9 +13,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/authz"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/internal/authz"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 var skillsInputSchema = func() map[string]any {

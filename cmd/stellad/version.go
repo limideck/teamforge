@@ -21,13 +21,13 @@ import (
 	ucli "github.com/urfave/cli/v2"
 	"golang.org/x/term"
 
-	"github.com/CherryHQ/stella/internal/version"
-	"github.com/CherryHQ/stella/pkg/httpclient"
+	"github.com/limideck/teamforge/internal/version"
+	"github.com/limideck/teamforge/pkg/httpclient"
 )
 
 const (
-	githubOwner = "CherryHQ"
-	githubRepo  = "stella"
+	githubOwner = "limideck"
+	githubRepo  = "teamforge"
 
 	// maxArchiveBytes caps the total decompressed size of a release archive
 	// to defend against decompression bombs or CDN compromise. Release archives

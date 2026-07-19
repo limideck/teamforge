@@ -10,7 +10,7 @@ import (
 	"runtime"
 	"sort"
 
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // miseToolsDir returns the MISE_DATA_DIR path for isolated mise installs. The

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/auth"
+	"github.com/limideck/teamforge/internal/auth"
 )
 
 func TestLogout(t *testing.T) {

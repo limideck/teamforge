@@ -4,11 +4,11 @@ import (
 	"context"
 	"testing"
 
-	appdb "github.com/CherryHQ/stella/internal/db"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	lcmmemory "github.com/CherryHQ/stella/internal/memory/lcm"
-	"github.com/CherryHQ/stella/internal/pluginhost"
-	cfgstore "github.com/CherryHQ/stella/internal/store"
+	appdb "github.com/limideck/teamforge/internal/db"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	lcmmemory "github.com/limideck/teamforge/internal/memory/lcm"
+	"github.com/limideck/teamforge/internal/pluginhost"
+	cfgstore "github.com/limideck/teamforge/internal/store"
 )
 
 // TestNewUsesInjectedInstances proves the server holds the exact shared

@@ -9,7 +9,7 @@ import (
 
 	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
 
-	pkgtools "github.com/CherryHQ/stella/pkg/tools"
+	pkgtools "github.com/limideck/teamforge/pkg/tools"
 )
 
 // defaultConnectTimeout bounds how long connecting to a single server (dial +

@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 func (h *Host) ListRegisteredPlugins() []pkgplugins.PluginInfo {

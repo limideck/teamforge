@@ -15,9 +15,9 @@ import (
 	defuddle "github.com/vaayne/go-defuddle"
 	"golang.org/x/net/html"
 
-	"github.com/CherryHQ/stella/pkg/httpclient"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/pkg/httpclient"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 func init() {

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // fakeBotChannel is a minimal channel whose Start blocks on the poll context, so

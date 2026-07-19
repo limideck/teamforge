@@ -3,7 +3,7 @@ package authz_test
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 // TestActionCatalog covers uniqueness, validity of every member, string

@@ -8,11 +8,11 @@ import (
 
 	"github.com/google/uuid"
 
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/server"
-	workflowpkg "github.com/CherryHQ/stella/internal/workflow"
-	"github.com/CherryHQ/stella/pkg/db/pgnull"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/server"
+	workflowpkg "github.com/limideck/teamforge/internal/workflow"
+	"github.com/limideck/teamforge/pkg/db/pgnull"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 func setupWorkflowEnv(t *testing.T) *testEnv {

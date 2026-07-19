@@ -11,9 +11,9 @@ import (
 
 	tele "gopkg.in/telebot.v4"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/channel"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/channel"
 )
 
 // atoiOr converts a string to int, returning fallback on error.

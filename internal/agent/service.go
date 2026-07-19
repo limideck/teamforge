@@ -6,15 +6,15 @@ import (
 	"fmt"
 	"strings"
 
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	delegatetool "github.com/CherryHQ/stella/internal/agent/delegate"
-	agentruntime "github.com/CherryHQ/stella/internal/agent/runtime"
-	"github.com/CherryHQ/stella/internal/agent/session"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/sandbox"
-	"github.com/CherryHQ/stella/pkg/tools"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	delegatetool "github.com/limideck/teamforge/internal/agent/delegate"
+	agentruntime "github.com/limideck/teamforge/internal/agent/runtime"
+	"github.com/limideck/teamforge/internal/agent/session"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/sandbox"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 // ErrGroupCompactionUnsupported is returned by CompactSession for a group

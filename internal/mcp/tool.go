@@ -4,7 +4,7 @@ import (
 	"context"
 	"sync"
 
-	pkgtools "github.com/CherryHQ/stella/pkg/tools"
+	pkgtools "github.com/limideck/teamforge/pkg/tools"
 )
 
 // toolProxy adapts one remote MCP tool to Stella's Tool interface. The

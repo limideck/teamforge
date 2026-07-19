@@ -3,7 +3,7 @@ package runtime
 import (
 	"context"
 
-	"github.com/CherryHQ/stella/pkg/sandbox"
+	"github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // SandboxSessionCallback is invoked with a live runner-owned sandbox immediately

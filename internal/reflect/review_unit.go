@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 type ReviewSkipReason string

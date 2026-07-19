@@ -4,7 +4,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/CherryHQ/stella/internal/config"
+	"github.com/limideck/teamforge/internal/config"
 )
 
 // Config holds the configuration for a generic OIDC provider.

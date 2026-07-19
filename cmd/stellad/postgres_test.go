@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/pgruntime"
+	"github.com/limideck/teamforge/internal/pgruntime"
 )
 
 func TestPostgresDownloadRuntimeHelp(t *testing.T) {

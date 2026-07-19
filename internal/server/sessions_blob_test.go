@@ -15,24 +15,24 @@ import (
 	"strings"
 	"testing"
 
-	apiserver "github.com/CherryHQ/stella/api/server"
-	apitypes "github.com/CherryHQ/stella/api/types"
-	"github.com/CherryHQ/stella/internal/agent"
-	agentaccess "github.com/CherryHQ/stella/internal/agent/access"
-	sessionaccess "github.com/CherryHQ/stella/internal/agent/session/access"
-	"github.com/CherryHQ/stella/internal/asset"
-	"github.com/CherryHQ/stella/internal/authz"
-	"github.com/CherryHQ/stella/internal/blob"
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/db/dbtest"
-	"github.com/CherryHQ/stella/internal/memory"
-	cfgstore "github.com/CherryHQ/stella/internal/store"
-	sqlc "github.com/CherryHQ/stella/pkg/db/sqlc"
+	apiserver "github.com/limideck/teamforge/api/server"
+	apitypes "github.com/limideck/teamforge/api/types"
+	"github.com/limideck/teamforge/internal/agent"
+	agentaccess "github.com/limideck/teamforge/internal/agent/access"
+	sessionaccess "github.com/limideck/teamforge/internal/agent/session/access"
+	"github.com/limideck/teamforge/internal/asset"
+	"github.com/limideck/teamforge/internal/authz"
+	"github.com/limideck/teamforge/internal/blob"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/db/dbtest"
+	"github.com/limideck/teamforge/internal/memory"
+	cfgstore "github.com/limideck/teamforge/internal/store"
+	sqlc "github.com/limideck/teamforge/pkg/db/sqlc"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgtype"
 
-	"github.com/CherryHQ/stella/internal/memory/memorytest"
+	"github.com/limideck/teamforge/internal/memory/memorytest"
 )
 
 // assetServer builds a Server backed by an asset store whose durable authority

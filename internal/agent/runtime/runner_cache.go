@@ -8,13 +8,13 @@ import (
 	"sync"
 	"time"
 
-	delegatetool "github.com/CherryHQ/stella/internal/agent/delegate"
-	"github.com/CherryHQ/stella/internal/agent/session"
-	"github.com/CherryHQ/stella/internal/memory"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/hooks"
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
-	"github.com/CherryHQ/stella/pkg/tools"
+	delegatetool "github.com/limideck/teamforge/internal/agent/delegate"
+	"github.com/limideck/teamforge/internal/agent/session"
+	"github.com/limideck/teamforge/internal/memory"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/hooks"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 // cachedSession holds one active runner and its metadata.

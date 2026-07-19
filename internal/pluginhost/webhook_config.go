@@ -1,7 +1,7 @@
 package pluginhost
 
 import (
-	webhookplugin "github.com/CherryHQ/stella/plugins/channels/webhook"
+	webhookplugin "github.com/limideck/teamforge/plugins/channels/webhook"
 )
 
 // WebhookRunConfig is the behaviour-only view of a webhook channel's persisted

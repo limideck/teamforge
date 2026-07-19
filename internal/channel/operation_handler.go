@@ -3,7 +3,7 @@ package channel
 import (
 	"context"
 
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
 )
 
 // operationHandlerSurface is the full capability surface the managed channel

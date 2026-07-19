@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/manifestplugins"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/manifestplugins"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 type stubStore struct{ plugins map[string]config.Plugin }

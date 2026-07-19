@@ -3,7 +3,7 @@ package providers
 import (
 	"sync"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 // AssistantEventStream provides ordered assistant events.

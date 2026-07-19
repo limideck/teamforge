@@ -3,8 +3,8 @@ package reflect
 import (
 	"context"
 
-	"github.com/CherryHQ/stella/internal/config"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/config"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 const reviewAgentCursorStateKey = "reflect_review_agent_cursor"

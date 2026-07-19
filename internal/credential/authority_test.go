@@ -3,7 +3,7 @@ package credential
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/authz"
+	"github.com/limideck/teamforge/internal/authz"
 )
 
 // TestPrincipalAuthority proves a resolved bearer principal maps to an ordinary

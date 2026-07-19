@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	sandboxpkg "github.com/CherryHQ/stella/pkg/sandbox"
+	sandboxpkg "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 func TestFactory_basics(t *testing.T) {

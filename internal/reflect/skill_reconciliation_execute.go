@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/CherryHQ/stella/internal/skills"
+	"github.com/limideck/teamforge/internal/skills"
 )
 
 type reflectSkillWriter interface {

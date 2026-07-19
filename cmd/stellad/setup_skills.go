@@ -3,9 +3,9 @@ package main
 import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/internal/config"
-	skills "github.com/CherryHQ/stella/internal/skills"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/internal/config"
+	skills "github.com/limideck/teamforge/internal/skills"
 )
 
 const cliSkillsUserID = "1"

@@ -1,8 +1,8 @@
 package goal
 
 import (
-	"github.com/CherryHQ/stella/pkg/db/pgnull"
-	"github.com/CherryHQ/stella/pkg/db/sqlc"
+	"github.com/limideck/teamforge/pkg/db/pgnull"
+	"github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // Judgment routing (contract §4.2). A judgment AcceptanceItem is resolved by a

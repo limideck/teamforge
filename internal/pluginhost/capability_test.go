@@ -10,9 +10,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/config"
-	"github.com/CherryHQ/stella/internal/manifestplugins"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/internal/config"
+	"github.com/limideck/teamforge/internal/manifestplugins"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 // TestPlatformExposesOnlyDeclaredCapabilities proves both directions: a declared

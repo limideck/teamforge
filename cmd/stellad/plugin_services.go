@@ -6,8 +6,8 @@ import (
 	"maps"
 	"reflect"
 
-	internalscheduler "github.com/CherryHQ/stella/internal/scheduler"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	internalscheduler "github.com/limideck/teamforge/internal/scheduler"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 type schedulerServiceAdapter struct {

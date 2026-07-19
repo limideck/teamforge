@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	sandboxpkg "github.com/CherryHQ/stella/pkg/sandbox"
+	sandboxpkg "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // TestWrapCommand_linux_networkDisabled verifies that wrapCommand on Linux

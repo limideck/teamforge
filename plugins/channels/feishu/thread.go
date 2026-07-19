@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"github.com/CherryHQ/stella/pkg/channel"
-	"github.com/CherryHQ/stella/pkg/renderrefs"
+	"github.com/limideck/teamforge/pkg/channel"
+	"github.com/limideck/teamforge/pkg/renderrefs"
 )
 
 var errCardContentBuild = errors.New("build Feishu card content")

@@ -480,7 +480,7 @@ function HeroSection({ lang }: { lang: Lang }) {
                   <ArrowRight aria-hidden className="size-4" />
                 </Link>
                 <a
-                  href="https://github.com/CherryHQ/stella"
+                  href="https://github.com/limideck/teamforge"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="home-btn home-btn-ghost"
@@ -882,7 +882,7 @@ const INSTALL_TABS: InstallTab[] = [
   {
     id: "go",
     name: "Go install",
-    code: "go install github.com/CherryHQ/stella/cmd/stellad@latest\nstellad server",
+    code: "go install github.com/limideck/teamforge/cmd/stellad@latest\nstellad server",
   },
 ];
 

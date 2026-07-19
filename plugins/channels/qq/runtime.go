@@ -5,9 +5,9 @@ import (
 	"log/slog"
 	"time"
 
-	internalchannel "github.com/CherryHQ/stella/internal/channel"
-	pkgchannel "github.com/CherryHQ/stella/pkg/channel"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	internalchannel "github.com/limideck/teamforge/internal/channel"
+	pkgchannel "github.com/limideck/teamforge/pkg/channel"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 type QQRuntimeDeps struct {

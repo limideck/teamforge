@@ -6,8 +6,8 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/CherryHQ/stella/pkg/hooks"
-	pkgplugins "github.com/CherryHQ/stella/pkg/plugins"
+	"github.com/limideck/teamforge/pkg/hooks"
+	pkgplugins "github.com/limideck/teamforge/pkg/plugins"
 )
 
 func init() {

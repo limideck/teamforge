@@ -15,10 +15,10 @@ import (
 
 const (
 	RuntimeVersion     = "pg18.4-pgvector0.8.2-pgsearch0.24.1"
-	DefaultRuntimeRepo = "CherryHQ/stella-pg-runtime"
+	DefaultRuntimeRepo = "limideck/teamforge-pg-runtime"
 
 	supportedLinuxRuntimeSources = "bookworm, noble, trixie"
-	stellaIssueURL               = "https://github.com/CherryHQ/stella/issues/new"
+	stellaIssueURL               = "https://github.com/limideck/teamforge/issues/new"
 )
 
 // MissingRuntimeHint explains why automatic PostgreSQL runtime selection failed.

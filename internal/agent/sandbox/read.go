@@ -19,9 +19,9 @@ import (
 	"golang.org/x/image/draw"
 	_ "golang.org/x/image/webp" // register webp decoder for image.Decode
 
-	"github.com/CherryHQ/stella/pkg/ai"
-	pkgsandbox "github.com/CherryHQ/stella/pkg/sandbox"
-	pkgtools "github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/pkg/ai"
+	pkgsandbox "github.com/limideck/teamforge/pkg/sandbox"
+	pkgtools "github.com/limideck/teamforge/pkg/tools"
 )
 
 const (

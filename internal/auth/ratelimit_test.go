@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/auth"
+	"github.com/limideck/teamforge/internal/auth"
 )
 
 func TestRateLimiterIPBasic(t *testing.T) {

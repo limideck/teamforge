@@ -3,7 +3,7 @@ package sandbox
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/internal/version"
+	"github.com/limideck/teamforge/internal/version"
 )
 
 func TestDockerImage(t *testing.T) {

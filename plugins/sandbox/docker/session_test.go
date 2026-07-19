@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	sandboxpkg "github.com/CherryHQ/stella/pkg/sandbox"
+	sandboxpkg "github.com/limideck/teamforge/pkg/sandbox"
 )
 
 // pointToUnreachableDaemon steers the moby SDK at a socket path that cannot

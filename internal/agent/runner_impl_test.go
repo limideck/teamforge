@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/agent/sandbox"
-	coreagent "github.com/CherryHQ/stella/pkg/agent"
-	"github.com/CherryHQ/stella/pkg/ai"
-	"github.com/CherryHQ/stella/pkg/providers"
-	"github.com/CherryHQ/stella/pkg/renderrefs"
-	"github.com/CherryHQ/stella/pkg/tools"
+	"github.com/limideck/teamforge/internal/agent/sandbox"
+	coreagent "github.com/limideck/teamforge/pkg/agent"
+	"github.com/limideck/teamforge/pkg/ai"
+	"github.com/limideck/teamforge/pkg/providers"
+	"github.com/limideck/teamforge/pkg/renderrefs"
+	"github.com/limideck/teamforge/pkg/tools"
 )
 
 type stubProvider struct{}

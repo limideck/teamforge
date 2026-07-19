@@ -6,8 +6,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"github.com/CherryHQ/stella/internal/agent"
-	"github.com/CherryHQ/stella/internal/vault"
+	"github.com/limideck/teamforge/internal/agent"
+	"github.com/limideck/teamforge/internal/vault"
 )
 
 type emailConfigMetaGetter interface {

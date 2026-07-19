@@ -8,7 +8,7 @@ import (
 
 	"golang.org/x/crypto/bcrypt"
 
-	"github.com/CherryHQ/stella/internal/credential"
+	"github.com/limideck/teamforge/internal/credential"
 )
 
 // Refresh tokens share the opaque wire format with credential.MintOpaque

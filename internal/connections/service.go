@@ -11,9 +11,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	oauth "github.com/CherryHQ/stella/internal/connections/oauth"
-	"github.com/CherryHQ/stella/internal/vault"
-	pkgdb "github.com/CherryHQ/stella/pkg/db/sqlc"
+	oauth "github.com/limideck/teamforge/internal/connections/oauth"
+	"github.com/limideck/teamforge/internal/vault"
+	pkgdb "github.com/limideck/teamforge/pkg/db/sqlc"
 )
 
 // Service is the shared host-side credential manager. It owns vault secret

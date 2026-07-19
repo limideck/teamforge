@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 type contextKey string

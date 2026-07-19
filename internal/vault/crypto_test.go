@@ -5,7 +5,7 @@ import (
 
 	"filippo.io/age"
 
-	"github.com/CherryHQ/stella/internal/vault"
+	"github.com/limideck/teamforge/internal/vault"
 )
 
 func TestParsesMasterIdentity(t *testing.T) {

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CherryHQ/stella/internal/memory"
+	"github.com/limideck/teamforge/internal/memory"
 )
 
 func res(srcType, id string, score float64, at time.Time) memory.SearchResult {

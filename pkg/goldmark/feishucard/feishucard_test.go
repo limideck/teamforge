@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/goldmark/feishucard"
+	"github.com/limideck/teamforge/pkg/goldmark/feishucard"
 )
 
 func convert(t *testing.T, input string) string {

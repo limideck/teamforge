@@ -3,7 +3,7 @@ package agent
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 func TestMessageTextString(t *testing.T) {

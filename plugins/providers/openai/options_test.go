@@ -3,7 +3,7 @@ package openai
 import (
 	"testing"
 
-	"github.com/CherryHQ/stella/pkg/ai"
+	"github.com/limideck/teamforge/pkg/ai"
 )
 
 func TestBuildParamsBasic(t *testing.T) {
